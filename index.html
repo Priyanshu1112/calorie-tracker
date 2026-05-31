@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00ff88">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DietLog">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Diet Tracker</title>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-brand">DIET<span>LOG</span></div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button onclick="changeDate(-1)" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text2);width:28px;height:28px;cursor:pointer;font-size:14px">‹</button>
+    <div class="nav-date" id="nav-date">Today</div>
+    <button onclick="changeDate(1)" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text2);width:28px;height:28px;cursor:pointer;font-size:14px">›</button>
+  </div>
+</nav>
+
+<!-- AUTHENTICATION STATUS -->
+<div class="auth-panel">
+  <span id="auth-status" style="color:var(--text2)">Loading Supabase...</span>
+  <button id="auth-btn" onclick="currentUser ? logout() : loginOrSignup()" style="background:var(--green);color:#000;border:none;padding:6px 12px;border-radius:6px;font-weight:600;cursor:pointer;font-size:11px">Login</button>
+</div>
+
+<div id="config-warning" style="display:none;background:var(--red-dim);border:1px solid var(--red);color:var(--red);padding:12px 14px;margin:8px 14px;border-radius:8px;font-size:12px">
+  ⚠️ <strong>Configure Supabase keys first!</strong> Check app.js.
+</div>
+
+<!-- ==================== PAGE: LOG ==================== -->
+<div class="page active" id="page-log">
+
+  <!-- Soy limit warning banner -->
+  <div id="soy-warning" class="warning-banner" style="display:none">
+    <span>⚠️</span>
+    <div>
+      <strong>Soy Limit Exceeded!</strong>
+      <div style="font-size:11px;opacity:0.8;margin-top:2px" id="soy-warning-text">Logged: 0g (Max: 50g/day to prevent gyno/estrogen spikes).</div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <div class="summary-val kcal" id="sum-kcal">0</div>
+      <div class="summary-label">kcal</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val protein" id="sum-p">0g</div>
+      <div class="summary-label">protein</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val carbs" id="sum-c">0g</div>
+      <div class="summary-label">carbs</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-val fat" id="sum-f">0g</div>
+      <div class="summary-label">fats</div>
+    </div>
+  </div>
+
+  <!-- Calorie progress and surplus/deficit description -->
+  <div class="surplus-bar">
+    <div style="flex:1">
+      <div class="surplus-label" id="surplus-label">0 / 3400 kcal</div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="surplus-val under" id="surplus-val" style="margin-left:16px;text-align:right">0 kcal</div>
+  </div>
+
+  <!-- Macro Progress Visuals -->
+  <div class="macro-progress-container">
+    <div class="macro-progress-row">
+      <div class="macro-progress-label"><span style="color:var(--blue)">●</span> Protein</div>
+      <div class="macro-progress-bar-bg"><div id="progress-bar-p" class="macro-progress-bar-fill p" style="width:0%"></div></div>
+      <div class="macro-progress-values" id="macro-vals-p">0 / 140g</div>
+    </div>
+    <div class="macro-progress-row">
+      <div class="macro-progress-label"><span style="color:var(--yellow)">●</span> Carbs</div>
+      <div class="macro-progress-bar-bg"><div id="progress-bar-c" class="macro-progress-bar-fill c" style="width:0%"></div></div>
+      <div class="macro-progress-values" id="macro-vals-c">0 / 420g</div>
+    </div>
+    <div class="macro-progress-row">
+      <div class="macro-progress-label"><span style="color:var(--red)">●</span> Fats</div>
+      <div class="macro-progress-bar-bg"><div id="progress-bar-f" class="macro-progress-bar-fill f" style="width:0%"></div></div>
+      <div class="macro-progress-values" id="macro-vals-f">0 / 95g</div>
+    </div>
+  </div>
+
+  <!-- Critical Rules Checklist and Logs -->
+  <div class="section-title">⚡ Daily Health Rules</div>
+  <div class="habits-grid">
+    <!-- Water Tracker Card -->
+    <div class="habit-card">
+      <div class="habit-title">💧 Water Target (3.5L)</div>
+      <div class="water-tracker">
+        <div class="water-amount" id="water-display">0.0 L</div>
+        <div class="water-buttons">
+          <button class="adjust-btn" onclick="adjustWater(-250)">-250ml</button>
+          <button class="adjust-btn" onclick="adjustWater(250)">+250ml</button>
+        </div>
+      </div>
+      <!-- Water Cups Visual Grid -->
+      <div class="water-cups-grid" id="water-cups">
+        <!-- Generated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Sleep Logger Card -->
+    <div class="habit-card">
+      <div class="habit-title">🛌 Sleep Target (8h)</div>
+      <div class="sleep-tracker">
+        <div class="sleep-amount" id="sleep-display">0.0 hrs</div>
+        <div class="sleep-buttons">
+          <button class="adjust-btn" onclick="adjustSleep(-0.5)">-0.5h</button>
+          <button class="adjust-btn" onclick="adjustSleep(0.5)">+0.5h</button>
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--text2);margin-top:14px;line-height:1.3" id="sleep-status">Target: 8 hours minimum</div>
+    </div>
+  </div>
+
+  <!-- Lemon Checklist Card -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="habit-title">🍋 Iron Absorption Boost</div>
+    <div class="lemon-checkboxes">
+      <label class="lemon-item">
+        <input type="checkbox" id="lemon-lunch" onchange="toggleLemon('lunch', this.checked)">
+        <span>½ Lemon with Lunch Dal/Sabzi (doubles iron absorption)</span>
+      </label>
+      <label class="lemon-item">
+        <input type="checkbox" id="lemon-dinner" onchange="toggleLemon('dinner', this.checked)">
+        <span>½ Lemon with Dinner Dal/Sabzi (doubles iron absorption)</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Meals List -->
+  <div class="section-title">🍽 Daily Meal Log</div>
+  <div id="meal-groups"></div>
+
+</div>
+
+<!-- ==================== PAGE: FOODS LIBRARY ==================== -->
+<div class="page" id="page-foods">
+  <div class="section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-title" style="margin:0">Food Library</div>
+      <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:12px" onclick="openAddFoodForm()">+ Add Food</button>
+    </div>
+    <input class="search-input" placeholder="Search foods..." oninput="filterFoodsLib(this.value)">
+    <div id="foods-list"></div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: TEMPLATES ==================== -->
+<div class="page" id="page-templates">
+  <div class="section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-title" style="margin:0">Meal Templates</div>
+      <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:12px" onclick="openNewTemplateModal()">+ New</button>
+    </div>
+    <div id="templates-list"></div>
+  </div>
+</div>
+
+<!-- ==================== PAGE: PROGRESS ==================== -->
+<div class="page" id="page-progress">
+
+  <!-- Weight tracker -->
+  <div class="section">
+    <div class="section-title">Weight Log</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <input id="weight-input" class="form-input" type="number" placeholder="Today's weight (kg)" step="0.1" min="30" max="200" style="flex:1">
+      <button onclick="logWeight()" class="btn btn-primary" style="width:auto;padding:10px 16px">Log</button>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat-card">
+        <div class="stat-card-val" style="color:var(--green)" id="stat-current">—</div>
+        <div class="stat-card-label">Current</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-val" style="color:var(--blue)" id="stat-gained">—</div>
+        <div class="stat-card-label">Gained (total)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-val" style="color:var(--yellow)" id="stat-goal">75 kg</div>
+        <div class="stat-card-label">Goal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-val" style="color:var(--red)" id="stat-pct">—</div>
+        <div class="stat-card-label">Progress</div>
+      </div>
+    </div>
+
+    <div id="weight-list"></div>
+  </div>
+
+  <!-- Calorie target setting -->
+  <div class="section">
+    <div class="section-title">Settings</div>
+    <div class="card">
+      <div class="form-group" style="margin-bottom:10px">
+        <label class="form-label">Daily Calorie Target</label>
+        <div style="display:flex;gap:8px">
+          <input id="target-input" class="form-input" type="number" placeholder="3400" value="3400" style="flex:1">
+          <button onclick="saveTarget()" class="btn btn-primary" style="width:auto;padding:10px 16px">Save</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text2)">Target: 3400 kcal/day (140g Protein, 420g Carbs, 95g Fats)</div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="section">
+    <div class="section-title">7-Day History</div>
+    <div id="history-list"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM TABS NAV -->
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="log" onclick="switchTab('log')">
+    <span class="tab-icon">📋</span>
+    <span>Log</span>
+  </button>
+  <button class="tab-btn" data-tab="foods" onclick="switchTab('foods')">
+    <span class="tab-icon">🥦</span>
+    <span>Foods</span>
+  </button>
+  <button class="tab-btn" data-tab="templates" onclick="switchTab('templates')">
+    <span class="tab-icon">⚡</span>
+    <span>Templates</span>
+  </button>
+  <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')">
+    <span class="tab-icon">📊</span>
+    <span>Progress</span>
+  </button>
+</nav>
+
+<!-- MODAL: ADD FOOD TO LOG -->
+<div class="modal-overlay" id="add-food-modal">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="add-modal-title">Add Food</span>
+      <button class="modal-close" onclick="closeModal('add-food-modal')">✕</button>
+    </div>
+    <input class="search-input" id="add-food-search" placeholder="Search food library..." oninput="renderSearchResults(this.value)" autofocus>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT FOOD FORM -->
+<div class="modal-overlay" id="food-form-modal">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="food-form-title">Add Food</span>
+      <button class="modal-close" onclick="closeModal('food-form-modal')">✕</button>
+    </div>
+    <form id="food-form" onsubmit="event.preventDefault(); saveFoodForm()">
+      <div class="form-group">
+        <label class="form-label">Food Name</label>
+        <input class="form-input" id="ff-name" placeholder="e.g. Paneer (100g)" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Unit</label>
+        <input class="form-input" id="ff-unit" placeholder="e.g. 100g, 1 cup, 1 tbsp" required>
+      </div>
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Calories (kcal)</label>
+          <input class="form-input" id="ff-kcal" type="number" min="0" step="0.1" placeholder="kcal" required>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Protein (g)</label>
+          <input class="form-input" id="ff-protein" type="number" min="0" step="0.1" placeholder="g">
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Carbs (g)</label>
+          <input class="form-input" id="ff-carbs" type="number" min="0" step="0.1" placeholder="g">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Fats (g)</label>
+          <input class="form-input" id="ff-fat" type="number" min="0" step="0.1" placeholder="g">
+        </div>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:8px;margin-top:10px;margin-bottom:10px">
+        <input type="checkbox" id="ff-general" style="width:18px;height:18px;cursor:pointer" onchange="toggleFormCategory(this.checked)" checked>
+        <label for="ff-general" style="font-size:11.5px;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;cursor:pointer">General Food (fits any category)</label>
+      </div>
+      <div class="form-group" id="form-cat-group" style="display:none">
+        <label class="form-label">Category (Meal Fit)</label>
+        <select class="form-select" id="ff-cat">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Shake">Protein Shake</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Pre-workout">Pre-workout</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Bedtime">Bedtime</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:8px">Save Food</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD/EDIT TEMPLATE -->
+<div class="modal-overlay" id="template-form-modal">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="tmpl-form-title">New Template</span>
+      <button class="modal-close" onclick="closeModal('template-form-modal')">✕</button>
+    </div>
+    <div class="form-row" style="margin-bottom:14px">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Template Name</label>
+        <input class="form-input" id="tmpl-name" placeholder="e.g. Breakfast">
+      </div>
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Emoji</label>
+        <input class="form-input" id="tmpl-emoji" value="🍽" maxlength="2">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Meal Type</label>
+      <select class="form-select" id="tmpl-meal">
+        <option value="Breakfast">Breakfast</option>
+        <option value="Shake">Protein Shake</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Pre-workout">Pre-workout</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Bedtime">Bedtime</option>
+      </select>
+    </div>
+    <div class="section-title" style="margin:14px 0 8px">Food Items</div>
+    <div id="tmpl-items-list"></div>
+    <button onclick="addTemplateItemRow()" class="btn btn-secondary" style="margin-bottom:14px">+ Add Item</button>
+    <button onclick="saveTemplateForm()" class="btn btn-primary">Save Template</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  function filterFoodsLib(query) {
+    const q = query.toLowerCase();
+    const all = document.querySelectorAll('#foods-list .food-lib-item');
+    all.forEach(el => {
+      const name = el.querySelector('.food-lib-name').textContent.toLowerCase();
+      el.style.display = name.includes(q) ? '' : 'none';
+    });
+  }
+
+  function toggleFormCategory(isGeneral) {
+    const group = document.getElementById('form-cat-group');
+    if (isGeneral) {
+      group.style.display = 'none';
+    } else {
+      group.style.display = 'block';
+    }
+  }
+
+  function openNewTemplateModal() {
+    if (!currentUser) { showToast('Login first'); return; }
+    const id = 'template-form-modal';
+    state.templateModal = { open: true, editId: null };
+    document.getElementById('tmpl-form-title').textContent = 'New Template';
+    document.getElementById('tmpl-name').value = '';
+    document.getElementById('tmpl-emoji').value = '🍽';
+    document.getElementById('tmpl-meal').value = 'Breakfast';
+    document.getElementById('tmpl-items-list').innerHTML = '';
+    addTemplateItemRow();
+    openModal(id);
+  }
+
+  function addTemplateItemRow(item = null) {
+    const list = document.getElementById('tmpl-items-list');
+    const row = document.createElement('div');
+    row.className = 'form-row';
+    row.style.marginBottom = '8px';
+    const foodOptions = state.foods.map(f => `<option value="${f.name}" ${item && item.foodname === f.name ? 'selected' : ''}>${f.name}</option>`).join('');
+    row.innerHTML = `
+      <select class="form-select tmpl-food-select" style="font-size:11px">${foodOptions}</select>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input class="form-input tmpl-qty" type="number" value="${item ? item.qty : 1}" min="0" step="0.5" placeholder="Qty" style="flex:1">
+        <button onclick="this.closest('.form-row').remove()" style="background:var(--red-dim);border:1px solid var(--red);color:var(--red);border-radius:6px;width:32px;height:38px;cursor:pointer;font-size:14px;flex-shrink:0">✕</button>
+      </div>
+    `;
+    list.appendChild(row);
+  }
+
+  async function saveTemplateForm() {
+    const name = document.getElementById('tmpl-name').value.trim();
+    const emoji = document.getElementById('tmpl-emoji').value.trim() || '🍽';
+    const meal = document.getElementById('tmpl-meal').value;
+    if (!name) { showToast('Name required'); return; }
+
+    const rows = document.querySelectorAll('#tmpl-items-list .form-row');
+    const items = [];
+    rows.forEach(row => {
+      const foodName = row.querySelector('.tmpl-food-select').value;
+      const qty = parseFloat(row.querySelector('.tmpl-qty').value) || 1;
+      if (foodName) items.push({ foodname: foodName, qty });
+    });
+    if (items.length === 0) { showToast('Add at least one item'); return; }
+
+    try {
+      if (state.templateModal.editId) {
+        await supabase.from('templates').update({ name, emoji, meal, items }).eq('id', state.templateModal.editId);
+        showToast('Updated ✓');
+      } else {
+        await supabase.from('templates').insert([{ user_id: currentUser.id, name, emoji, meal, items }]);
+        showToast('Template saved ✓');
+      }
+      await loadAll();
+      renderTemplatesPage();
+      renderLogPage();
+      closeModal('template-form-modal');
+    } catch (err) {
+      showToast('Error: ' + err.message);
+    }
+  }
+
+  async function openEditTemplateModal(id) {
+    const t = state.templates.find(x => x.id === id);
+    if (!t) return;
+    state.templateModal = { open: true, editId: id };
+    document.getElementById('tmpl-form-title').textContent = 'Edit Template';
+    document.getElementById('tmpl-name').value = t.name;
+    document.getElementById('tmpl-emoji').value = t.emoji;
+    document.getElementById('tmpl-meal').value = t.meal;
+    document.getElementById('tmpl-items-list').innerHTML = '';
+    for (const item of (t.items || [])) addTemplateItemRow(item);
+    openModal('template-form-modal');
+  }
+</script>
+
+</body>
+</html>

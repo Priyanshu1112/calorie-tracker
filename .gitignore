@@ -1,0 +1,12 @@
+# Local database wipe/seeding scripts containing credentials
+fix_db.js
+
+# Dependency directories
+node_modules/
+
+# OS/IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
