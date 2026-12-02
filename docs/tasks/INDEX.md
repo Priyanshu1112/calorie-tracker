@@ -16,7 +16,7 @@
 | T-11 | Logic: trend + adaptive | AI | T-04, T-10 | DONE — EMA trend, LSQ slope, weeklyAdjust steps 0-12 + 11b (merge 8b97af9) |
 | T-12 | Logic: portion units (UNITS, toGrams, nutritionFor, availableUnits) | AI | T-01 | DONE (d3623c0) |
 | T-13 | Auth + routing | AI | T-05, T-06 | DONE — magic-link + Google login, session/profile guards, AppShell+BottomNav routing, touchActive once/day, DEV-only /dev/components, playwright loads .env.local (merge 50053bc) |
-| T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | TODO |
+| T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | DONE |
 | T-15 | Onboarding + safety screen | AI | T-13, T-14 | TODO |
 | T-16 | Indian dishes (150, estimated from USDA recipes) | AI | T-07, T-12, T-30, T-31 | TODO |
 | T-17 | Today page + add food | AI | T-15, T-16 | TODO |

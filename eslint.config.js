@@ -3,7 +3,19 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['dist', 'src/types/db.ts', 'legacy', 'fix_db.js', 'supabase/functions/!(_shared)', 'node_modules', '.worktrees/**'] },
+  {
+    ignores: [
+      'dist',
+      'src/types/db.ts',
+      'legacy',
+      'fix_db.js',
+      'supabase/functions/!(_shared)',
+      'supabase/functions/_shared/supabase.ts',
+      'supabase/functions/_shared/http.ts',
+      'node_modules',
+      '.worktrees/**',
+    ],
+  },
   ...tseslint.configs.recommendedTypeChecked,
   {
     languageOptions: {

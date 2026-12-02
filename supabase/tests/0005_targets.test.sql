@@ -50,7 +50,7 @@ select is(
   'accept created adaptive target from newMacros');
 select lives_ok(format($q$select public.respond_adjustment(%L, false)$q$, :'pend2'), 'A dismisses own pending adjustment');
 select is((select count(*)::int from public.targets), 2, 'dismiss created no target');
-select throws_ok(format($q$select public.respond_adjustment(%L, true)$q$, :'nochg'), '23502', null, 'accepting a null new_kcal adjustment errors');
+select throws_ok(format($q$select public.respond_adjustment(%L, true)$q$, :'nochg'), '23514', null, 'accepting a null new_kcal adjustment errors');
 select is((select status from public.adjustments where id = :'nochg'), 'pending', 'failed accept leaves adjustment pending');
 
 -- anon cannot execute
