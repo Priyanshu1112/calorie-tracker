@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(24);
+select plan(26);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -83,6 +83,13 @@ select throws_ok($j$select public.save_recipe('{
   "items": [{"id": "00000000-0000-0000-0000-0000000000d1", "food_id": "00000000-0000-0000-0000-0000000000f1", "user_food_id": null, "qty": 1, "unit": "g", "grams": 1}],
   "food": {"id": "00000000-0000-0000-0000-0000000000e7", "name": "Mine", "kcal_100g": 1, "protein_100g": 1, "fat_100g": 1, "carbs_100g": 1, "fiber_100g": null, "portions": []}
 }'::jsonb)$j$, '42501', 'NOT_OWNER', 'B with A item id -> NOT_OWNER');
+-- A's rows unchanged after B's failed calls
+reset role;
+select tests.as_user(:'a');
+select is((select name || ':' || servings || ':' || user_food_id from public.recipes where id = '00000000-0000-0000-0000-0000000000c1'),
+  'Dal:4:00000000-0000-0000-0000-0000000000e1', 'A recipe unchanged after B attempts');
+select is((select name || ':' || recipe_id || ':' || (select count(*) from public.recipe_items) from public.user_foods where id = '00000000-0000-0000-0000-0000000000e1'),
+  'Dal (recipe):00000000-0000-0000-0000-0000000000c1:2', 'A user_food and items unchanged after B attempts');
 -- anon cannot execute
 reset role;
 select is(has_function_privilege('anon', 'public.save_recipe(jsonb)', 'execute'), false, 'anon cannot execute save_recipe');
