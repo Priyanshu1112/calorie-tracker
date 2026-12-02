@@ -17,7 +17,7 @@
 | T-12 | Logic: portion units (UNITS, toGrams, nutritionFor, availableUnits) | AI | T-01 | DONE (d3623c0) |
 | T-13 | Auth + routing | AI | T-05, T-06 | DONE — magic-link + Google login, session/profile guards, AppShell+BottomNav routing, touchActive once/day, DEV-only /dev/components, playwright loads .env.local (merge 50053bc) |
 | T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | DONE — targets (override, hidden=nulls) + weekly-adjust (idempotent per weekStart) Edge Functions, 0011 nullable hidden targets (merge 30cba58) |
-| T-15 | Onboarding + safety screen | AI | T-13, T-14 | REVIEW — onboarding 5 steps + safety screen, 3 E2E cases (2815 kcal, under-18, flag), 360px screenshots (40c7f6e) |
+| T-15 | Onboarding + safety screen | AI | T-13, T-14 | DONE — onboarding 5 steps (default goal per physique, auto timezone), safety screen hides kcal for flags, under-18 block incl. DB AGE_UNDER_18; 3 E2E cases (merge a630c9a) |
 | T-16 | Indian dishes (150, estimated from USDA recipes) | AI | T-07, T-12, T-30, T-31 | TODO |
 | T-17 | Today page + add food | AI | T-15, T-16 | TODO |
 | T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | TODO |
