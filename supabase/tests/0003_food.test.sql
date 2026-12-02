@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(38);
+select plan(41);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -58,6 +58,11 @@ reset role;
 select tests.as_user(:'b');
 select throws_ok($q$insert into public.food_logs (date, user_food_id, name_snapshot, qty, unit, grams, kcal, protein_g, fat_g, carbs_g)
   values ('2026-01-01', '00000000-0000-0000-0000-0000000000a1', 'x', 1, 'g', 1, 1, 1, 1, 1)$q$, '23503', null, 'B cannot log against A user_food');
+select throws_ok($q$insert into public.meal_template_items (template_id, food_id, qty, unit, grams)
+  values ('00000000-0000-0000-0000-0000000000a4', '00000000-0000-0000-0000-0000000000f1', 1, 'g', 1)$q$, '23503', null, 'B cannot add item to A template');
+select lives_ok($q$insert into public.meal_templates (id, name) values ('00000000-0000-0000-0000-0000000000b4', 'B tpl')$q$, 'B inserts own template');
+select throws_ok($q$insert into public.meal_template_items (template_id, user_food_id, qty, unit, grams)
+  values ('00000000-0000-0000-0000-0000000000b4', '00000000-0000-0000-0000-0000000000a1', 1, 'g', 1)$q$, '23503', null, 'B template item cannot use A user_food');
 select throws_ok($q$insert into public.food_logs (date, food_id, quick_kcal, name_snapshot, qty, unit, grams, kcal, protein_g, fat_g, carbs_g)
   values ('2026-01-01', '00000000-0000-0000-0000-0000000000f1', 100, 'x', 1, 'g', 1, 1, 1, 1, 1)$q$, '23514', null, 'two sources in one log rejected');
 select throws_ok($q$insert into public.food_logs (date, name_snapshot, qty, unit, grams, kcal, protein_g, fat_g, carbs_g)
