@@ -5,7 +5,7 @@
 | T-00 | Author tasks (checklist, each item due before a later card) | Author | — | ONGOING |
 | T-01 | Scaffold app + tooling — Vite+React+TS+Tailwind scaffold, old app in legacy/ (merge 7f9a917) | AI | — | DONE |
 | T-02 | CI pipeline (needs GitHub repo from T-00) | AI | T-01 | TODO |
-| T-03 | Local Supabase + DB helpers | AI | T-01 | REVIEW |
+| T-03 | Local Supabase + DB helpers — local stack, set_updated_at, pgTAP helpers via \ir, supabase client + e2e admin (merge 27d65a0) | AI | T-01 | DONE |
 | T-04 | Date utilities | AI | T-01 | TODO |
 | T-05 | UI component kit | AI | T-01 | TODO |
 | T-06 | DB: profiles + age gate | AI | T-03 | TODO |
