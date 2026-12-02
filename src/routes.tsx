@@ -5,6 +5,7 @@ import { useProfile } from './hooks/useProfile';
 import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
+import Onboarding from './pages/Onboarding/Onboarding';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
 
@@ -43,7 +44,7 @@ function OnboardingGate() {
   const { data: profile, isPending } = useProfile(session?.user.id);
   if (isPending) return <Loading />;
   if (profile) return <Navigate to="/today" replace />;
-  return <Placeholder title="Onboarding" />;
+  return <Onboarding />;
 }
 
 function LoginRoute() {
