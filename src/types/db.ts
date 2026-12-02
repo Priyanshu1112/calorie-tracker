@@ -123,6 +123,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"measurements": {
+                  Row: {
+                    "arm_cm": number | null,"chest_cm": number | null,"created_at": string,"date": string,"deleted_at": string | null,"id": string,"shoulder_cm": number | null,"updated_at": string,"user_id": string,"waist_cm": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "arm_cm"?: number | null,"chest_cm"?: number | null,"created_at"?: string,"date": string,"deleted_at"?: string | null,"id"?: string,"shoulder_cm"?: number | null,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                  }
+                  Update: {
+                    "arm_cm"?: number | null,"chest_cm"?: number | null,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"id"?: string,"shoulder_cm"?: number | null,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "activity": string,"allergies": (string)[],"consent_at": string | null,"consent_version": string | null,"created_at": string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"last_active_at": string,"physique_goal": string,"safety_flags": (string)[],"sex": string,"timezone": string,"updated_at": string,"user_id": string,"waist_cm": number | null
@@ -147,6 +161,20 @@ isOneToOne: false
                   }
                   Update: {
                     "carbs_100g"?: number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"weights": {
+                  Row: {
+                    "created_at": string,"date": string,"deleted_at": string | null,"id": string,"kg": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"date": string,"deleted_at"?: string | null,"id"?: string,"kg": number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"date"?: string,"deleted_at"?: string | null,"id"?: string,"kg"?: number,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
