@@ -162,10 +162,10 @@ describe('weeklyAdjust', () => {
         weighIns: weights(45, 0),
       }),
     );
-    expect(r.status).toBe('pending');
-    if (r.status !== 'pending') return;
-    expect(r.newKcal).toBeGreaterThanOrEqual(1200);
-    expect(r.newKcal).toBeGreaterThanOrEqual(1108);
+    // Limits floor the result back to 1200 (>= BMR 1108) -> 11b: no_change ON_TRACK.
+    expect(r).toMatchObject({ status: 'no_change', reason: 'ON_TRACK', oldKcal: 1200 });
+    expect(r.inputs.newKcal as number).toBeGreaterThanOrEqual(1200);
+    expect(r.inputs.newKcal as number).toBeGreaterThanOrEqual(1108);
   });
 
   it('14. safety-flagged -> SAFETY', () => {

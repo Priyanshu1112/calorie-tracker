@@ -34,7 +34,8 @@ export type AdjustResult =
     }
   | {
       status: 'pending';
-      reason: 'GAIN_SLOW' | 'GAIN_FAST' | 'LOSE_SLOW' | 'LOSE_FAST_DELTA' | 'LOSING_TOO_FAST' | 'ADJUST';
+      reason:
+        'GAIN_SLOW' | 'GAIN_FAST' | 'LOSE_SLOW' | 'LOSE_FAST_DELTA' | 'LOSING_TOO_FAST' | 'ADJUST';
       oldKcal: number;
       newKcal: number;
       delta: number;
@@ -137,7 +138,10 @@ export function weeklyAdjust(input: AdjustInput): AdjustResult {
 
   // 9. Loss-rate cap: losing faster than min(1% bodyweight, 1 kg) per week -> +150.
   let tooFast = false;
-  if (profile.goal === 'lose' && weeklyChange < -Math.min(LOSS_CAP_FRACTION * bodyweight, LOSS_CAP_MAX_KG)) {
+  if (
+    profile.goal === 'lose' &&
+    weeklyChange < -Math.min(LOSS_CAP_FRACTION * bodyweight, LOSS_CAP_MAX_KG)
+  ) {
     delta = STEP_CLAMP;
     tooFast = true;
   }
@@ -168,14 +172,33 @@ export function weeklyAdjust(input: AdjustInput): AdjustResult {
     bmi: bmi(bodyweight, profile.heightCm),
     goal: profile.goal,
   }).kcal;
+
+  // 11b. Limits pushed the target back to the current one: nothing to change.
+  if (newKcal === currentTargetKcal) {
+    return {
+      status: 'no_change',
+      reason: 'ON_TRACK',
+      oldKcal: currentTargetKcal,
+      inputs: { ...inputs, newKcal },
+    };
+  }
   const newMacros = macros({ kcal: newKcal, kg: bodyweight });
 
   // 12. Reason.
-  let reason: 'GAIN_SLOW' | 'GAIN_FAST' | 'LOSE_SLOW' | 'LOSE_FAST_DELTA' | 'LOSING_TOO_FAST' | 'ADJUST';
+  let reason:
+    'GAIN_SLOW' | 'GAIN_FAST' | 'LOSE_SLOW' | 'LOSE_FAST_DELTA' | 'LOSING_TOO_FAST' | 'ADJUST';
   if (tooFast) reason = 'LOSING_TOO_FAST';
   else if (profile.goal === 'gain') reason = delta > 0 ? 'GAIN_SLOW' : 'GAIN_FAST';
   else if (profile.goal === 'lose') reason = delta < 0 ? 'LOSE_SLOW' : 'LOSE_FAST_DELTA';
   else reason = 'ADJUST';
 
-  return { status: 'pending', reason, oldKcal: currentTargetKcal, newKcal, delta, newMacros, inputs };
+  return {
+    status: 'pending',
+    reason,
+    oldKcal: currentTargetKcal,
+    newKcal,
+    delta,
+    newMacros,
+    inputs,
+  };
 }
