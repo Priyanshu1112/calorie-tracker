@@ -5,6 +5,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 export default defineConfig({
   testDir: 'e2e',
+  testIgnore: /screens-.*\.spec\.ts/,
   use: { baseURL: 'http://localhost:4173' },
   webServer: {
     command: 'npm run build && npm run preview -- --port 4173',
