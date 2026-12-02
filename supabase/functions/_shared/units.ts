@@ -1,7 +1,7 @@
 // Portion unit conversion. Plain arithmetic: grams = portion grams x quantity;
 // nutrition = per-100 g values scaled by grams / 100.
 
-export const UNITS = ['g', 'ml', 'katori', 'roti', 'piece', 'tbsp', 'cup'] as const;
+export const UNITS = ['g', 'ml', 'katori', 'roti', 'piece', 'tbsp', 'cup', 'serving'] as const;
 export type Unit = (typeof UNITS)[number];
 
 export interface Portion {

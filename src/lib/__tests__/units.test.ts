@@ -9,7 +9,7 @@ const portions = [
 
 describe('UNITS', () => {
   it('lists the supported units', () => {
-    expect([...UNITS]).toEqual(['g', 'ml', 'katori', 'roti', 'piece', 'tbsp', 'cup']);
+    expect([...UNITS]).toEqual(['g', 'ml', 'katori', 'roti', 'piece', 'tbsp', 'cup', 'serving']);
   });
 });
 
@@ -37,6 +37,14 @@ describe('nutritionFor', () => {
   });
   it('zero grams gives zeros', () =>
     expect(nutritionFor({ grams: 0, per100 })).toEqual({ kcal: 0, protein_g: 0, fat_g: 0, carbs_g: 0 }));
+});
+
+describe('serving unit', () => {
+  const sp = [{ unit: 'serving', grams: 115 }];
+  it('serving is a unit', () => expect(UNITS).toContain('serving'));
+  it('2 servings x 115 g = 230', () => expect(toGrams({ qty: 2, unit: 'serving', portions: sp })).toBe(230));
+  it('serving without portion is null', () => expect(toGrams({ qty: 1, unit: 'serving', portions })).toBeNull());
+  it('availableUnits lists serving when present', () => expect(availableUnits(sp)).toEqual(['g', 'serving']));
 });
 
 describe('availableUnits', () => {
