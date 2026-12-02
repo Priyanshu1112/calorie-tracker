@@ -7,7 +7,7 @@
 | T-02 | CI pipeline (needs GitHub repo from T-00) | AI | T-01 | DONE (CI check pending) — ci.yml web/db/e2e + check-secrets.sh; merge f9624ef |
 | T-03 | Local Supabase + DB helpers — local stack, set_updated_at, pgTAP helpers via \ir, supabase client + e2e admin (merge 27d65a0) | AI | T-01 | DONE |
 | T-04 | Date utilities | AI | T-01 | DONE — pure shared date utils + TZ tests (45ee4b8) |
-| T-05 | UI component kit | AI | T-01 | DONE |
+| T-05 | UI component kit | AI | T-01 | DONE — 13 UI components + dev page, tests, screenshots spec; muted light #5B6774 (d68e0b1) |
 | T-06 | DB: profiles + age gate | AI | T-03 | TODO |
 | T-07 | DB: foods + logs + templates | AI | T-06 | TODO |
 | T-08 | DB: weights + measurements | AI | T-06 | TODO |
