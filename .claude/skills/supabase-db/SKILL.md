@@ -39,6 +39,7 @@ create policy weights_delete on public.weights for delete to authenticated using
 
 ## RLS test (required for every new table) — pgTAP in `supabase/tests/`
 Create user A and user B, insert a row as A, then as B assert: select returns 0 rows, update affects 0 rows, delete affects 0 rows, insert with A's user_id fails. Include `supabase/tests/_helpers.psql` (created in T-03, see its test-file shape).
+To switch back to the service role inside a test, use `reset role;` (the `tests` schema is not usable as `authenticated`). `tests.as_user()` is called while still the postgres role.
 
 ## Client
 - Only the anon key in the client, from `import.meta.env.VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
