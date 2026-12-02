@@ -1,0 +1,255 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { upsertProfile } from '../../api/profiles';
+import { computeTarget } from '../../api/functions';
+import type { Target } from '../../api/targets';
+import { upsertWeight } from '../../api/weights';
+import { Button } from '../../components/Button';
+import { Disclaimer } from '../../components/Disclaimer';
+import { useToast } from '../../components/Toast';
+import { useSession } from '../../hooks/useSession';
+import { ageOn, isValidDateString, localToday } from '../../lib/dates';
+import { UNDER_18_MESSAGE, validateOnboarding } from '../../lib/safety';
+import type { Goal, Sex } from '../../lib/safety';
+import type { Activity, PhysiqueGoal } from '../../lib/targets';
+import StepBasics from './StepBasics';
+import StepDiet from './StepDiet';
+import StepGoal from './StepGoal';
+import StepResult from './StepResult';
+import StepSafety from './StepSafety';
+
+export type DietType = 'veg' | 'egg' | 'nonveg' | 'jain';
+export type SafetyFlag = 'medical' | 'pregnancy' | 'eating_disorder';
+
+export interface OnboardingForm {
+  dob: string;
+  sex: Sex;
+  heightCm: string;
+  weightKg: string;
+  activity: Activity;
+  timezone: string;
+  goal: Goal;
+  physique: PhysiqueGoal;
+  waistCm: string;
+  dietType: DietType;
+  allergies: string[];
+  flags: SafetyFlag[];
+}
+
+export type FormErrors = Partial<
+  Record<'dob' | 'heightCm' | 'weightKg' | 'timezone' | 'waistCm' | 'goal', string>
+>;
+
+// Onboarding suggests a default goal per physique (fitness-science): lean -> lose, athletic/general -> maintain, others -> gain.
+export function defaultGoalFor(physique: PhysiqueGoal): Goal {
+  if (physique === 'lean') return 'lose';
+  if (physique === 'athletic' || physique === 'general') return 'maintain';
+  return 'gain';
+}
+
+function validTimezone(tz: string): boolean {
+  try {
+    localToday(tz);
+    return tz.trim() !== '';
+  } catch {
+    return false;
+  }
+}
+
+function inRange(text: string, min: number, max: number): boolean {
+  const n = Number(text);
+  return text.trim() !== '' && Number.isFinite(n) && n >= min && n <= max;
+}
+
+// Ranges match the database checks (height 120-230, weight 25-300, waist 20-250).
+export function validateBasics(f: OnboardingForm, today: string): FormErrors {
+  const errors: FormErrors = {};
+  if (!isValidDateString(f.dob) || f.dob > today) {
+    errors.dob = 'Enter your date of birth.';
+  } else if (ageOn(f.dob, today) < 18) {
+    errors.dob = UNDER_18_MESSAGE;
+  }
+  if (!inRange(f.heightCm, 120, 230)) errors.heightCm = 'Enter your height in cm (120 to 230).';
+  if (!inRange(f.weightKg, 25, 300)) errors.weightKg = 'Enter your weight in kg (25 to 300).';
+  if (!validTimezone(f.timezone)) errors.timezone = 'Enter a valid timezone, like Asia/Kolkata.';
+  return errors;
+}
+
+// Goal step: optional waist, plus the shared low-BMI rule (no weight loss under BMI 18.5).
+export function validateGoal(f: OnboardingForm, today: string): FormErrors {
+  const errors: FormErrors = {};
+  if (f.waistCm.trim() !== '' && !inRange(f.waistCm, 20, 250)) {
+    errors.waistCm = 'Enter your waist in cm (20 to 250), or leave it empty.';
+  }
+  if (isValidDateString(f.dob)) {
+    const result = validateOnboarding({
+      age: ageOn(f.dob, today),
+      kg: Number(f.weightKg),
+      cm: Number(f.heightCm),
+      goal: f.goal,
+    });
+    if (!result.ok && result.errors.goal) {
+      errors.goal =
+        "Your BMI is under 18.5, so we can't suggest losing weight. Pick Maintain or Gain.";
+    }
+  }
+  return errors;
+}
+
+const STEPS = ['Basics', 'Goal', 'Diet', 'Safety', 'Result'] as const;
+
+function browserTimezone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return 'Asia/Kolkata';
+  }
+}
+
+function initialForm(): OnboardingForm {
+  return {
+    dob: '',
+    sex: 'male',
+    heightCm: '',
+    weightKg: '',
+    activity: 'moderate',
+    timezone: browserTimezone(),
+    goal: defaultGoalFor('v_taper'),
+    physique: 'v_taper',
+    waistCm: '',
+    dietType: 'veg',
+    allergies: [],
+    flags: [],
+  };
+}
+
+function isUnder18Error(error: { message?: string } | null): boolean {
+  return Boolean(error?.message?.includes('AGE_UNDER_18'));
+}
+
+export default function Onboarding() {
+  const toast = useToast();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { session } = useSession();
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState<OnboardingForm>(initialForm);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [saving, setSaving] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const [target, setTarget] = useState<Target | null>(null);
+
+  const today = validTimezone(form.timezone) ? localToday(form.timezone) : localToday('UTC');
+  const update = (patch: Partial<OnboardingForm>) => setForm((f) => ({ ...f, ...patch }));
+
+  function back() {
+    setErrors({});
+    setBlocked(false);
+    setStep((s) => Math.max(0, s - 1));
+  }
+
+  function next() {
+    const found =
+      step === 0 ? validateBasics(form, today) : step === 1 ? validateGoal(form, today) : {};
+    setErrors(found);
+    if (found.dob === UNDER_18_MESSAGE) {
+      setBlocked(true);
+      return;
+    }
+    if (Object.keys(found).length > 0) return;
+    setStep((s) => s + 1);
+  }
+
+  async function save() {
+    setSaving(true);
+    try {
+      const { error: pErr } = await upsertProfile({
+        dob: form.dob,
+        sex: form.sex,
+        height_cm: Number(form.heightCm),
+        activity: form.activity,
+        goal: form.goal,
+        physique_goal: form.physique,
+        diet_type: form.dietType,
+        allergies: form.allergies,
+        timezone: form.timezone,
+        waist_cm: form.waistCm.trim() === '' ? null : Number(form.waistCm),
+        safety_flags: form.flags,
+      });
+      if (pErr) {
+        if (isUnder18Error(pErr)) {
+          setBlocked(true);
+          setStep(0);
+        } else {
+          toast.show("Couldn't save. Check internet and try again.", 'error');
+        }
+        return;
+      }
+      const { error: wErr } = await upsertWeight(today, Number(form.weightKg));
+      if (wErr) {
+        toast.show("Couldn't save your weight. Check internet and try again.", 'error');
+        return;
+      }
+      const res = await computeTarget();
+      if (res.error || !res.data) {
+        toast.show("Couldn't work out your targets. Check internet and try again.", 'error');
+        return;
+      }
+      setTarget(res.data.target);
+      setStep(4);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function finish() {
+    await queryClient.invalidateQueries({ queryKey: ['profile', session?.user.id] });
+    void navigate('/today', { replace: true });
+  }
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-4 text-text dark:text-text-dark">
+      <ol aria-label="Progress" className="flex items-center justify-center gap-2">
+        {STEPS.map((name, i) => (
+          <li
+            key={name}
+            aria-current={i === step ? 'step' : undefined}
+            aria-label={`Step ${i + 1} of ${STEPS.length}: ${name}`}
+            className={`h-2 w-2 rounded-full ${i === step ? 'bg-primary' : i < step ? 'bg-primary/50' : 'bg-muted/40'}`}
+          />
+        ))}
+      </ol>
+      {blocked ? (
+        <section className="flex flex-1 flex-col gap-4">
+          <h1 className="text-[28px] font-semibold">Sorry</h1>
+          <p role="alert" className="text-base">
+            {UNDER_18_MESSAGE}
+          </p>
+          <Button variant="secondary" onClick={back}>
+            Back
+          </Button>
+        </section>
+      ) : (
+        <>
+          {step === 0 && <StepBasics form={form} errors={errors} update={update} onNext={next} />}
+          {step === 1 && (
+            <StepGoal form={form} errors={errors} update={update} onNext={next} onBack={back} />
+          )}
+          {step === 2 && <StepDiet form={form} update={update} onNext={next} onBack={back} />}
+          {step === 3 && (
+            <StepSafety
+              form={form}
+              update={update}
+              saving={saving}
+              onNext={() => void save()}
+              onBack={back}
+            />
+          )}
+          {step === 4 && target && <StepResult target={target} onStart={() => void finish()} />}
+        </>
+      )}
+      <Disclaimer />
+    </main>
+  );
+}
