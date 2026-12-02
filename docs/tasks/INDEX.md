@@ -12,7 +12,7 @@
 | T-07 | DB: foods + logs + templates | AI | T-06 | TODO |
 | T-08 | DB: weights + measurements | AI | T-06 | TODO |
 | T-09 | DB: targets + adjustments + RPCs | AI | T-06 | TODO |
-| T-10 | Logic: targets + safety | AI | T-04 | TODO |
+| T-10 | Logic: targets + safety | AI | T-04 | REVIEW (see reports/T-10.md) |
 | T-11 | Logic: trend + adaptive | AI | T-04, T-10 | TODO |
 | T-12 | Logic: portion units | AI | T-01 | TODO |
 | T-13 | Auth + routing | AI | T-05, T-06 | TODO |
