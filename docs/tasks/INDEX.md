@@ -11,7 +11,7 @@
 | T-06 | DB: profiles + age gate | AI | T-03 | DONE — profiles table, 18+ age gate (user tz, +1d), timezone check, 4 RLS policies, pgTAP tests (9b63159) |
 | T-07 | DB: foods + logs + templates — foods (tsvector+GIN, read-only), user_foods, food_logs, day_status, meal_templates(+items), composite FKs, RLS + two-user pgTAP (merge 6256d6c) | AI | T-06 | DONE |
 | T-08 | DB: weights + measurements | AI | T-06 | DONE — weights (skill template) + measurements, partial unique (user_id,date), soft-delete re-insert, two-user RLS pgTAP, api (merge baa1647) |
-| T-09 | DB: targets + adjustments + RPCs | AI | T-06 | TODO |
+| T-09 | DB: targets + adjustments + RPCs | AI | T-06 | REVIEW |
 | T-10 | Logic: targets + safety | AI | T-04 | DONE — BMR/TDEE/goal offsets/macros + hard safety limits, exact-value tests (merge 06b2164) |
 | T-11 | Logic: trend + adaptive | AI | T-04, T-10 | DONE — EMA trend, LSQ slope, weeklyAdjust steps 0-12 + 11b (merge 8b97af9) |
 | T-12 | Logic: portion units (UNITS, toGrams, nutritionFor, availableUnits) | AI | T-01 | DONE (d3623c0) |
