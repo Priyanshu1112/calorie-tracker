@@ -21,7 +21,6 @@ jobs:
       - run: bash scripts/check-secrets.sh
 
   db:
-    if: hashFiles('supabase/config.toml') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +39,6 @@ jobs:
 
   e2e:
     needs: web
-    if: hashFiles('supabase/config.toml') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
