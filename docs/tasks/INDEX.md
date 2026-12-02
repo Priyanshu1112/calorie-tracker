@@ -10,7 +10,7 @@
 | T-05 | UI component kit | AI | T-01 | DONE — 13 UI components + dev page, tests, screenshots spec; muted light #5B6774 (d68e0b1) |
 | T-06 | DB: profiles + age gate | AI | T-03 | DONE — profiles table, 18+ age gate (user tz, +1d), timezone check, 4 RLS policies, pgTAP tests (9b63159) |
 | T-07 | DB: foods + logs + templates — foods (tsvector+GIN, read-only), user_foods, food_logs, day_status, meal_templates(+items), composite FKs, RLS + two-user pgTAP (merge 6256d6c) | AI | T-06 | DONE |
-| T-08 | DB: weights + measurements | AI | T-06 | TODO |
+| T-08 | DB: weights + measurements | AI | T-06 | REVIEW |
 | T-09 | DB: targets + adjustments + RPCs | AI | T-06 | TODO |
 | T-10 | Logic: targets + safety | AI | T-04 | DONE — BMR/TDEE/goal offsets/macros + hard safety limits, exact-value tests (merge 06b2164) |
 | T-11 | Logic: trend + adaptive | AI | T-04, T-10 | TODO |
