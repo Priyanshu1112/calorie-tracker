@@ -18,20 +18,20 @@
 | T-13 | Auth + routing | AI | T-05, T-06 | TODO |
 | T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | TODO |
 | T-15 | Onboarding + safety screen | AI | T-13, T-14 | TODO |
-| T-16 | Food data import (150 foods) | Author + AI | T-07, T-12 | TODO |
+| T-16 | Indian dishes (150, estimated from USDA recipes) | AI | T-07, T-12, T-30, T-31 | TODO |
 | T-17 | Today page + add food | AI | T-15, T-16 | TODO |
 | T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | TODO |
 | T-19 | Weight page + chart | AI | T-08, T-11, T-13 | TODO |
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
 | T-21 | Settings + target override | AI | T-15 | TODO |
 | T-22 | Export + delete account | AI | T-21 | TODO |
-| T-23 | Consent + legal pages | AI + Author | T-15 | TODO |
+| T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | TODO |
 | T-24 | Daily push reminder | AI | T-21 | TODO |
 | T-25 | PWA + offline read | AI | T-17 | TODO |
 | T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
-| T-27 | Migrate old data | AI + Author | T-07, T-08, T-09 | TODO |
+| T-27 | Migrate old data | — | — | SKIPPED (start fresh) |
 | T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
-| T-30 | USDA ingredient import | AI + Author | T-07 | TODO |
+| T-30 | USDA ingredient import | AI | T-07 | TODO |
 | T-31 | DB + logic: recipes | AI | T-07, T-12 | TODO |
 | T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | TODO |
 | T-29 | Release check (E2E, Lighthouse, parity) | Reviewer | all (incl. T-30–T-32) | TODO |

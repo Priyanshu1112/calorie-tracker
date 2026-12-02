@@ -19,3 +19,6 @@ dist
 playwright-report/
 test-results/
 migration-data/
+
+.worktrees/
+data/usda/
