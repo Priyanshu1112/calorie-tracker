@@ -23,7 +23,107 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "profiles": {
+            "day_status": {
+                  Row: {
+                    "complete": boolean,"created_at": string,"date": string,"deleted_at": string | null,"id": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "complete"?: boolean,"created_at"?: string,"date": string,"deleted_at"?: string | null,"id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "complete"?: boolean,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"food_logs": {
+                  Row: {
+                    "carbs_g": number,"created_at": string,"date": string,"deleted_at": string | null,"fat_g": number,"food_id": string | null,"grams": number,"id": string,"kcal": number,"meal": string | null,"name_snapshot": string,"protein_g": number,"qty": number,"quick_kcal": number | null,"unit": string,"unverified": boolean,"updated_at": string,"user_food_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_g": number,"created_at"?: string,"date": string,"deleted_at"?: string | null,"fat_g": number,"food_id"?: string | null,"grams": number,"id"?: string,"kcal": number,"meal"?: string | null,"name_snapshot": string,"protein_g": number,"qty": number,"quick_kcal"?: number | null,"unit": string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "carbs_g"?: number,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"fat_g"?: number,"food_id"?: string | null,"grams"?: number,"id"?: string,"kcal"?: number,"meal"?: string | null,"name_snapshot"?: string,"protein_g"?: number,"qty"?: number,"quick_kcal"?: number | null,"unit"?: string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "food_logs_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "food_logs_user_food_id_user_id_fkey"
+      columns: ["user_food_id","user_id"]
+isOneToOne: false
+      referencedRelation: "user_foods"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
+                },"foods": {
+                  Row: {
+                    "carbs_100g": number,"created_at": string,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"search": unknown,"source": string,"verified": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_100g": number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"search"?: never,"source": string,"verified"?: boolean
+                  }
+                  Update: {
+                    "carbs_100g"?: number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"search"?: never,"source"?: string,"verified"?: boolean
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"meal_template_items": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"food_id": string | null,"grams": number,"id": string,"qty": number,"template_id": string,"unit": string,"updated_at": string,"user_food_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"food_id"?: string | null,"grams": number,"id"?: string,"qty": number,"template_id": string,"unit": string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"food_id"?: string | null,"grams"?: number,"id"?: string,"qty"?: number,"template_id"?: string,"unit"?: string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meal_template_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_template_items_template_id_user_id_fkey"
+      columns: ["template_id","user_id"]
+isOneToOne: false
+      referencedRelation: "meal_templates"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "meal_template_items_user_food_id_user_id_fkey"
+      columns: ["user_food_id","user_id"]
+isOneToOne: false
+      referencedRelation: "user_foods"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
+                },"meal_templates": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"id": string,"name": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"name": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"name"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"profiles": {
                   Row: {
                     "activity": string,"allergies": (string)[],"consent_at": string | null,"consent_version": string | null,"created_at": string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"last_active_at": string,"physique_goal": string,"safety_flags": (string)[],"sex": string,"timezone": string,"updated_at": string,"user_id": string,"waist_cm": number | null
                   }
@@ -33,6 +133,20 @@ export type Database = {
                   }
                   Update: {
                     "activity"?: string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type"?: string,"dob"?: string,"goal"?: string,"height_cm"?: number,"last_active_at"?: string,"physique_goal"?: string,"safety_flags"?: (string)[],"sex"?: string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"user_foods": {
+                  Row: {
+                    "carbs_100g": number,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_100g": number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "carbs_100g"?: number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
