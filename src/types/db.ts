@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "day_status": {
+            "adjustments": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"id": string,"inputs": NonNullable<Json>,"new_kcal": number | null,"old_kcal": number | null,"reason": string,"status": string,"updated_at": string,"user_id": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"inputs": NonNullable<Json>,"new_kcal"?: number | null,"old_kcal"?: number | null,"reason": string,"status"?: string,"updated_at"?: string,"user_id"?: string,"week_start": string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"id"?: string,"inputs"?: NonNullable<Json>,"new_kcal"?: number | null,"old_kcal"?: number | null,"reason"?: string,"status"?: string,"updated_at"?: string,"user_id"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"day_status": {
                   Row: {
                     "complete": boolean,"created_at": string,"date": string,"deleted_at": string | null,"id": string,"updated_at": string,"user_id": string
                   }
@@ -151,6 +165,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"targets": {
+                  Row: {
+                    "carbs_g": number,"created_at": string,"date_from": string,"deleted_at": string | null,"fat_g": number,"hidden": boolean,"id": string,"kcal": number,"protein_g": number,"source": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_g": number,"created_at"?: string,"date_from": string,"deleted_at"?: string | null,"fat_g": number,"hidden"?: boolean,"id"?: string,"kcal": number,"protein_g": number,"source": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "carbs_g"?: number,"created_at"?: string,"date_from"?: string,"deleted_at"?: string | null,"fat_g"?: number,"hidden"?: boolean,"id"?: string,"kcal"?: number,"protein_g"?: number,"source"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"user_foods": {
                   Row: {
                     "carbs_100g": number,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"updated_at": string,"user_id": string
@@ -185,7 +213,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "respond_adjustment":
+{ Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never
