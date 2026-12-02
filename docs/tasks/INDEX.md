@@ -3,7 +3,7 @@
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-00 | Author tasks (checklist, each item due before a later card) | Author | — | ONGOING |
-| T-01 | Scaffold app + tooling | AI | — | REVIEW |
+| T-01 | Scaffold app + tooling — Vite+React+TS+Tailwind scaffold, old app in legacy/ (merge 7f9a917) | AI | — | DONE |
 | T-02 | CI pipeline (needs GitHub repo from T-00) | AI | T-01 | TODO |
 | T-03 | Local Supabase + DB helpers | AI | T-01 | TODO |
 | T-04 | Date utilities | AI | T-01 | TODO |
