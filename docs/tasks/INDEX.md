@@ -14,7 +14,7 @@
 | T-09 | DB: targets + adjustments + RPCs | AI | T-06 | TODO |
 | T-10 | Logic: targets + safety | AI | T-04 | DONE — BMR/TDEE/goal offsets/macros + hard safety limits, exact-value tests (merge 06b2164) |
 | T-11 | Logic: trend + adaptive | AI | T-04, T-10 | TODO |
-| T-12 | Logic: portion units | AI | T-01 | REVIEW |
+| T-12 | Logic: portion units (UNITS, toGrams, nutritionFor, availableUnits) | AI | T-01 | DONE (d3623c0) |
 | T-13 | Auth + routing | AI | T-05, T-06 | TODO |
 | T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | TODO |
 | T-15 | Onboarding + safety screen | AI | T-13, T-14 | TODO |
