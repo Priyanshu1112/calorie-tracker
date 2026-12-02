@@ -1,0 +1,39 @@
+# Task index — Release v0.1 (Nutrition)
+
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-00 | Author tasks (checklist, each item due before a later card) | Author | — | ONGOING |
+| T-01 | Scaffold app + tooling | AI | — | TODO |
+| T-02 | CI pipeline (needs GitHub repo from T-00) | AI | T-01 | TODO |
+| T-03 | Local Supabase + DB helpers | AI | T-01 | TODO |
+| T-04 | Date utilities | AI | T-01 | TODO |
+| T-05 | UI component kit | AI | T-01 | TODO |
+| T-06 | DB: profiles + age gate | AI | T-03 | TODO |
+| T-07 | DB: foods + logs + templates | AI | T-06 | TODO |
+| T-08 | DB: weights + measurements | AI | T-06 | TODO |
+| T-09 | DB: targets + adjustments + RPCs | AI | T-06 | TODO |
+| T-10 | Logic: targets + safety | AI | T-04 | TODO |
+| T-11 | Logic: trend + adaptive | AI | T-04, T-10 | TODO |
+| T-12 | Logic: portion units | AI | T-01 | TODO |
+| T-13 | Auth + routing | AI | T-05, T-06 | TODO |
+| T-14 | Edge Functions: targets + weekly-adjust | AI | T-09, T-10, T-11 | TODO |
+| T-15 | Onboarding + safety screen | AI | T-13, T-14 | TODO |
+| T-16 | Food data import (150 foods) | Author + AI | T-07, T-12 | TODO |
+| T-17 | Today page + add food | AI | T-15, T-16 | TODO |
+| T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | TODO |
+| T-19 | Weight page + chart | AI | T-08, T-11, T-13 | TODO |
+| T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
+| T-21 | Settings + target override | AI | T-15 | TODO |
+| T-22 | Export + delete account | AI | T-21 | TODO |
+| T-23 | Consent + legal pages | AI + Author | T-15 | TODO |
+| T-24 | Daily push reminder | AI | T-21 | TODO |
+| T-25 | PWA + offline read | AI | T-17 | TODO |
+| T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
+| T-27 | Migrate old data | AI + Author | T-07, T-08, T-09 | TODO |
+| T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
+| T-30 | USDA ingredient import | AI + Author | T-07 | TODO |
+| T-31 | DB + logic: recipes | AI | T-07, T-12 | TODO |
+| T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | TODO |
+| T-29 | Release check (E2E, Lighthouse, parity) | Reviewer | all (incl. T-30–T-32) | TODO |
+
+v0.2 (Training) cards will be written after v0.1 ships, from PLAN.md §4 v0.2.
