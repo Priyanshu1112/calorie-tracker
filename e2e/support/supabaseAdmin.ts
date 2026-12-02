@@ -10,8 +10,12 @@ export function adminClient() {
   return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
 }
 
-export async function loginLink(email: string): Promise<string> {
-  const { data, error } = await adminClient().auth.admin.generateLink({ type: 'magiclink', email });
+export async function loginLink(email: string, redirectTo?: string): Promise<string> {
+  const { data, error } = await adminClient().auth.admin.generateLink({
+    type: 'magiclink',
+    email,
+    options: redirectTo ? { redirectTo } : undefined,
+  });
   if (error) throw error;
   return data.properties.action_link;
 }

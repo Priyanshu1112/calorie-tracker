@@ -1,8 +1,18 @@
-import Components from './pages/Dev/Components';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter } from 'react-router-dom';
+import { ToastProvider } from './components/Toast';
+import { AppRoutes } from './routes';
+
+const queryClient = new QueryClient();
 
 export default function App() {
-  if (import.meta.env.DEV && new URLSearchParams(location.search).get('dev') === 'components') {
-    return <Components />;
-  }
-  return <h1 className="text-2xl">Physique Coach</h1>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ToastProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ToastProvider>
+    </QueryClientProvider>
+  );
 }
