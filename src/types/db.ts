@@ -165,6 +165,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"recipe_items": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"food_id": string | null,"grams": number,"id": string,"qty": number,"recipe_id": string,"unit": string,"updated_at": string,"user_food_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"food_id"?: string | null,"grams": number,"id"?: string,"qty": number,"recipe_id": string,"unit": string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"food_id"?: string | null,"grams"?: number,"id"?: string,"qty"?: number,"recipe_id"?: string,"unit"?: string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recipe_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recipe_items_recipe_id_user_id_fkey"
+      columns: ["recipe_id","user_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "recipe_items_user_food_id_user_id_fkey"
+      columns: ["user_food_id","user_id"]
+isOneToOne: false
+      referencedRelation: "user_foods"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
+                },"recipes": {
+                  Row: {
+                    "cooked_weight_g": number | null,"created_at": string,"deleted_at": string | null,"id": string,"name": string,"oil_answered": boolean,"servings": number,"updated_at": string,"user_food_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cooked_weight_g"?: number | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"name": string,"oil_answered"?: boolean,"servings": number,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "cooked_weight_g"?: number | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"name"?: string,"oil_answered"?: boolean,"servings"?: number,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recipes_user_food_id_user_id_fkey"
+      columns: ["user_food_id","user_id"]
+isOneToOne: false
+      referencedRelation: "user_foods"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
                 },"targets": {
                   Row: {
                     "carbs_g": number,"created_at": string,"date_from": string,"deleted_at": string | null,"fat_g": number,"hidden": boolean,"id": string,"kcal": number,"protein_g": number,"source": string,"updated_at": string,"user_id": string
@@ -181,17 +233,23 @@ isOneToOne: false
                   ]
                 },"user_foods": {
                   Row: {
-                    "carbs_100g": number,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"updated_at": string,"user_id": string
+                    "carbs_100g": number,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"recipe_id": string | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "carbs_100g": number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"updated_at"?: string,"user_id"?: string
+                    "carbs_100g": number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"recipe_id"?: string | null,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "carbs_100g"?: number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"updated_at"?: string,"user_id"?: string
+                    "carbs_100g"?: number,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"recipe_id"?: string | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "user_foods_recipe_fk"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"weights": {
                   Row: {
@@ -215,6 +273,9 @@ isOneToOne: false
           Functions: {
             "respond_adjustment":
 { Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
+                           },
+"save_recipe":
+{ Args: { "p": Json }; Returns: string
                            }
           }
           Enums: {
