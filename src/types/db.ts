@@ -167,14 +167,14 @@ isOneToOne: false
                   ]
                 },"targets": {
                   Row: {
-                    "carbs_g": number,"created_at": string,"date_from": string,"deleted_at": string | null,"fat_g": number,"hidden": boolean,"id": string,"kcal": number,"protein_g": number,"source": string,"updated_at": string,"user_id": string
+                    "carbs_g": number | null,"created_at": string,"date_from": string,"deleted_at": string | null,"fat_g": number | null,"hidden": boolean,"id": string,"kcal": number | null,"protein_g": number | null,"source": string,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "carbs_g": number,"created_at"?: string,"date_from": string,"deleted_at"?: string | null,"fat_g": number,"hidden"?: boolean,"id"?: string,"kcal": number,"protein_g": number,"source": string,"updated_at"?: string,"user_id"?: string
+                    "carbs_g"?: number | null,"created_at"?: string,"date_from": string,"deleted_at"?: string | null,"fat_g"?: number | null,"hidden"?: boolean,"id"?: string,"kcal"?: number | null,"protein_g"?: number | null,"source": string,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "carbs_g"?: number,"created_at"?: string,"date_from"?: string,"deleted_at"?: string | null,"fat_g"?: number,"hidden"?: boolean,"id"?: string,"kcal"?: number,"protein_g"?: number,"source"?: string,"updated_at"?: string,"user_id"?: string
+                    "carbs_g"?: number | null,"created_at"?: string,"date_from"?: string,"deleted_at"?: string | null,"fat_g"?: number | null,"hidden"?: boolean,"id"?: string,"kcal"?: number | null,"protein_g"?: number | null,"source"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
