@@ -41,7 +41,7 @@ export function ProgressRing({ value, max, label, size = 160 }: ProgressRingProp
       </svg>
       <div className="absolute flex flex-col items-center text-text dark:text-text-dark">
         <span className="text-3xl tabular-nums">{left}</span>
-        <span className="text-sm text-muted">{label}</span>
+        <span className="text-sm text-muted dark:text-muted-dark">{label}</span>
       </div>
     </div>
   );

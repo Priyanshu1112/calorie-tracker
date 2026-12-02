@@ -11,7 +11,7 @@ export default {
         bg: { DEFAULT: '#FFFFFF', dark: '#0B0F14' },
         surface: { DEFAULT: '#F4F6F8', dark: '#151B23' },
         text: { DEFAULT: '#0B0F14', dark: '#E6EDF3' },
-        muted: '#8B98A5',
+        muted: { DEFAULT: '#5B6774', dark: '#8B98A5' },
         primary: '#22C55E',
         warn: '#F59E0B',
         danger: '#EF4444',

@@ -14,7 +14,7 @@ description: UI/UX rules, design tokens and screen patterns for the Physique Coa
 6. Never block on network: show cached data with "offline" chip; disable save with message "Needs internet".
 
 ## Tokens (Tailwind config, set in T-01)
-- Colours: `bg` #0B0F14 / light #FFFFFF, `surface` #151B23 / #F4F6F8, `text` #E6EDF3 / #0B0F14, `muted` #8B98A5, `primary` #22C55E, `warn` #F59E0B, `danger` #EF4444. Support `prefers-color-scheme` dark + light.
+- Colours: `bg` #0B0F14 / light #FFFFFF, `surface` #151B23 / #F4F6F8, `text` #E6EDF3 / #0B0F14, `muted` #8B98A5 (dark) / #5B6774 (light), `primary` #22C55E, `warn` #F59E0B, `danger` #EF4444. Support `prefers-color-scheme` dark + light.
 - Font: system UI stack. Sizes: 12/14/16/20/28/40.
 - Radius 12 px cards, 999 px chips. Spacing scale 4 px.
 - Contrast ≥ 4.5:1 for text (WCAG AA).

@@ -1,3 +1,3 @@
 export function Disclaimer() {
-  return <p className="text-xs text-muted">Not medical advice.</p>;
+  return <p className="text-xs text-muted dark:text-muted-dark">Not medical advice.</p>;
 }
