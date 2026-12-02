@@ -24,5 +24,6 @@
     "noUncheckedIndexedAccess": true,
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "supabase/functions/_shared"]
+  "include": ["src", "supabase/functions/_shared"],
+  "exclude": ["supabase/functions/_shared/supabase.ts", "supabase/functions/_shared/http.ts"]
 }
