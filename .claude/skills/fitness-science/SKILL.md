@@ -80,12 +80,48 @@ The planner only redistributes the user's OWN current `targets` row (already lim
 - safety_flags non-empty → planner disabled (it is a diet change; doctor message applies). Target hidden or missing → planner disabled.
 - Copy (word for word, on the plan screen): "A suggested day built from foods you eat. Swap anything. Not medical advice."
 
-## Form check (T-62) — counting and range cues only
-STATUS: proposed 2026-12-04; Author must confirm before T-62a starts.
-- Squat depth (IPF Technical Rules, squat: "top surface of the legs at the hip joint lower than the top of the knees"): a rep "reached parallel" when the hip landmark is at or below the knee landmark (image y) at the bottom of the rep. Below-parallel is NOT required: the cue is information only ("Depth: above parallel"), never "wrong".
-- Push-up range: top = elbow angle ≥ 160°; bottom = elbow angle ≤ 90° (ACSM's Guidelines for Exercise Testing and Prescription, push-up test: lower until the elbows reach ~90°). Body line (shoulder–hip–ankle angle) < 160° → cue "Keep your body in a straight line".
-- Rep counted on bottom → top transition only.
-- No injury, pain, posture-diagnosis or "risk" claims. Copy (word for word): "Camera form check counts reps and shows range. It can't judge safety. Stop if you feel pain or dizziness."
+## Form check (T-62) — per-exercise tiers, counting and range cues only
+STATUS: proposed 2026-12-04 (rewritten for all 63 exercises, live + recorded video); Author must confirm before T-62a starts.
+- One phone camera, 2D landmarks (MediaPipe Pose Landmarker lite). Tiers: **A** = rep count + range cues (key joints visible from the stated view and a published standard exists); **B** = rep count (or hold time) only, no cues; **C** = not offered (body occluded by machine/bench, out of frame, or motion too small vs landmark noise).
+- Rule: a cue needs a published source. No source → tier B. Tier-B top/bottom angles are engineering counting thresholds (hysteresis), not form standards, never shown as advice; tune them only with fixtures.
+- Sources: [IPF] IPF Technical Rules, squat: hip crease below top of knee ("top surface of the legs at the hip joint lower than the top of the knees") → 2D proxy hip landmark y ≥ knee landmark y. [ACSM] ACSM's Guidelines for Exercise Testing and Prescription, push-up test: body kept straight, lower until elbows ~90° (modified test from knees). Cues are information, never "wrong".
+- Camera evidence: front/diagonal views beat side views for squat/push-up counting in a smartphone study (JMIR mHealth 2026, e82412); we still use side view where the cue is a sagittal angle — test both views in T-62b and report.
+- Angles: knee = hip–knee–ankle; elbow = shoulder–elbow–wrist; hip = shoulder–hip–knee; line = shoulder–hip–ankle; shoulder = hip–shoulder–elbow.
+
+### Tier A (8) — reps/hold + cues
+| id | view | drive (top / bottom) | cues (threshold, source) |
+|---|---|---|---|
+| barbell_back_squat, front_squat, goblet_squat, bodyweight_squat | side | knee 160 / 120 | depth_parallel if hip y ≥ knee y at bottom, else depth_above_parallel [IPF] |
+| push_up, decline_push_up, knee_push_up (knee: line = shoulder–hip–knee) | side | elbow 160 / 90 | full_range on bottom ≤ 90°; partial_range if 160→>90→160 (not counted); body_line if min line < 160° [ACSM] |
+| plank (hold) | side | line held ≥ 160 | body_line if line < 160° [ACSM push-up body-line criterion applied to the same straight-body position] |
+
+### Tier B (40) — count only (no cues)
+| id | view | drive top / bottom |
+|---|---|---|
+| barbell_bench_press, close_grip_bench_press, dumbbell_bench_press, incline_dumbbell_press, band_chest_press | side | elbow 150 / 100 |
+| overhead_press, dumbbell_shoulder_press, band_shoulder_press, pike_push_up | side (pike: side) | elbow 150 / 100 |
+| barbell_row, dumbbell_row, band_row, inverted_row, seated_cable_row | side | elbow 150 / 100 (top = arm straight) |
+| lat_pulldown, chin_up, assisted_pull_up | front (both_mean) | elbow 150 / 100 |
+| barbell_curl, dumbbell_curl, hammer_curl, cable_curl, band_curl | side | elbow 150 / 70 |
+| triceps_pushdown, band_triceps_pushdown, overhead_triceps_extension | side | elbow 150 / 100 |
+| face_pull | side | elbow 150 / 100 |
+| band_pull_apart | front | wrist distance / shoulder width 1.8 / 1.2 (ratio, not angle) |
+| dumbbell_lateral_raise | front (both_mean) | shoulder abduction 70 / 30 (top = arms up; count low→high→low) |
+| conventional_deadlift, romanian_deadlift, dumbbell_romanian_deadlift, single_leg_rdl | side | hip 160 / 120 |
+| hip_thrust, glute_bridge | side | hip 160 / 130 |
+| hanging_knee_raise | side | hip 160 / 110 |
+| reverse_lunge, bulgarian_split_squat, dumbbell_step_up | side | front knee 160 / 120 |
+| leg_extension | side | knee 150 / 110 (top = knee straight) |
+| side_plank (hold) | front | line held ≥ 160 (time only) |
+
+### Tier C (15) — not offered
+leg_press, leg_curl, chest_press_machine, machine_shoulder_press, pec_deck (machine occludes / body reclined); cable_fly, dumbbell_fly, dumbbell_rear_delt_fly (horizontal-plane arm motion, depth ambiguous in 2D); cable_crunch (spinal flexion not represented by landmarks); standing_calf_raise, seated_calf_raise, single_leg_calf_raise (few-cm ankle motion ≈ landmark jitter); dumbbell_walking_lunge (leaves frame); dead_bug, bird_dog (lying/kneeling, limbs overlap in 2D).
+
+### Rules for both live and recorded video
+- Same rules engine; recorded video processed on the device only (object URL, never uploaded or stored), max 200 MB / 3 min, sampled at 15 fps.
+- Rep counted on bottom → top transition only. Prefill reps/hold seconds; user saves.
+- No injury, pain, posture-diagnosis or "risk" claims. Copy (word for word): "Camera form check counts reps and shows range. It can't judge safety. Stop if you feel pain or dizziness." Tier B adds: "This exercise gets a rep count only, no form cues."
+- Open-source reviewed (2026-12-04), no code adapted: yakupzengin/fitness-trainer-pose-estimation (MIT; idea of YAML per-exercise definitions only — its thresholds are unsourced, not used).
 
 ## Wording rules
 - Say "suggestion", never "prescription". Always show "Not medical advice."
