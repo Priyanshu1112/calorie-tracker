@@ -1,0 +1,12 @@
+name,name_hi,kcal_100g,protein_100g,fat_100g,carbs_100g,fiber_100g,portions,diet_tags,source,verified
+empty-number,,,5,1,20,2,serving:100,veg,Test,false
+kcal-too-high,,950,5,100,0,0,serving:100,veg,Test,false
+negative-macro,,100,-5,1,20,2,serving:100,veg,Test,false
+unknown-unit,,100,5,1,20,2,bucket:100,veg,Test,false
+unknown-tag,,100,5,1,20,2,serving:100,vegan,Test,false
+empty-source,,100,5,1,20,2,serving:100,veg,,false
+Duplicate,,100,5,1,20,2,serving:100,veg,Test,false
+duplicate,,100,5,1,20,2,serving:100,veg,Test,false
+bad-verified,,100,5,1,20,2,serving:100,veg,Test,yes
+energy-error,,200,5,1,20,2,serving:100,veg,Test,false
+energy-warning,,100,5,1,11.5,2,serving:100,veg,Test,false

@@ -1,0 +1,271 @@
+[
+ {
+  "name": "Masala chai",
+  "name_hi": "मसाला चाय",
+  "servings": 1,
+  "cooked_weight_g": 250,
+  "portions": {
+   "ml": 1
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 150
+   },
+   {
+    "fdc_id": 173227,
+    "name": "Beverages, tea, black, brewed, prepared with tap water",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Sweet lassi",
+  "name_hi": "मीठी लस्सी",
+  "servings": 1,
+  "cooked_weight_g": 300,
+  "portions": {
+   "ml": 1.03
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Chaas (salted buttermilk)",
+  "name_hi": "छाछ",
+  "servings": 1,
+  "cooked_weight_g": 250,
+  "portions": {
+   "ml": 1.03
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170874,
+    "name": "Milk, buttermilk, fluid, cultured, lowfat",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Mango lassi",
+  "name_hi": "मैंगो लस्सी",
+  "servings": 1,
+  "cooked_weight_g": 350,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 150
+   },
+   {
+    "fdc_id": 169910,
+    "name": "Mangos, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "name": "Haldi doodh",
+  "name_hi": "हल्दी दूध",
+  "servings": 1,
+  "cooked_weight_g": 250,
+  "portions": {
+   "ml": 1.03
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 2
+   },
+   {
+    "fdc_id": 169640,
+    "name": "Honey",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Cucumber raita",
+  "name_hi": "खीरा रायता",
+  "servings": 3,
+  "cooked_weight_g": 300,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 200
+   },
+   {
+    "fdc_id": 168409,
+    "name": "Cucumber, with peel, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Coconut chutney",
+  "name_hi": "नारियल चटनी",
+  "servings": 4,
+  "cooked_weight_g": 130,
+  "portions": {
+   "tbsp": 15
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Tomato chutney",
+  "name_hi": "टमाटर चटनी",
+  "servings": 4,
+  "cooked_weight_g": 220,
+  "portions": {
+   "tbsp": 15
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 300
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Filter coffee",
+  "name_hi": "फ़िल्टर कॉफ़ी",
+  "servings": 1,
+  "cooked_weight_g": 260,
+  "portions": {
+   "ml": 1
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171890,
+    "name": "Beverages, coffee, brewed, prepared with tap water",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 10
+   }
+  ]
+ }
+]
