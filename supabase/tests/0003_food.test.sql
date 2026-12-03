@@ -10,7 +10,7 @@ values ('00000000-0000-0000-0000-0000000000f1', 'Paneer', 265, 18, 20, 1.2, 'tes
 
 -- public foods: read only
 select tests.as_user(:'a');
-select is((select count(*)::int from public.foods), 1, 'authenticated can select foods');
+select is((select count(*)::int from public.foods where name = 'Paneer'), 1, 'authenticated can select foods');
 select throws_ok($q$insert into public.foods (name, kcal_100g, protein_100g, fat_100g, carbs_100g, source) values ('X', 1, 1, 1, 1, 't')$q$,
   '42501', null, 'authenticated cannot insert foods');
 with u as (update public.foods set name = 'Hacked' returning 1) select is((select count(*)::int from u), 0, 'authenticated cannot update foods');
