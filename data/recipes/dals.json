@@ -1,0 +1,818 @@
+[
+ {
+  "name": "Dal tadka",
+  "name_hi": "दाल तड़का",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Dal fry",
+  "name_hi": "दाल फ्राई",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 174284,
+    "name": "Lentils, pink or red, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 70
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 6
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 4
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Moong dal",
+  "name_hi": "मूंग दाल",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174256,
+    "name": "Mung beans, mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 4
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Masoor dal",
+  "name_hi": "मसूर दाल",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174284,
+    "name": "Lentils, pink or red, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 4
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Chana dal",
+  "name_hi": "चना दाल",
+  "servings": 4,
+  "cooked_weight_g": 550,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Dal makhani",
+  "name_hi": "दाल मखनी",
+  "servings": 4,
+  "cooked_weight_g": 650,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173734,
+    "name": "Beans, black, mature seeds, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 175193,
+    "name": "Beans, kidney, all types, mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 173410,
+    "name": "Butter, salted",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170859,
+    "name": "Cream, fluid, heavy whipping",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 2
+   }
+  ],
+  "note": "Urad dal (black gram) is not in USDA SR Legacy; black turtle beans used as the closest proxy."
+ },
+ {
+  "name": "Rajma masala",
+  "name_hi": "राजमा मसाला",
+  "servings": 4,
+  "cooked_weight_g": 650,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 175193,
+    "name": "Beans, kidney, all types, mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 120
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Chole masala",
+  "name_hi": "छोले मसाला",
+  "servings": 4,
+  "cooked_weight_g": 650,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 110
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 120
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170922,
+    "name": "Spices, coriander seed",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Lobia curry",
+  "name_hi": "लोबिया करी",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173758,
+    "name": "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 70
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Sambar",
+  "name_hi": "सांभर",
+  "servings": 6,
+  "cooked_weight_g": 900,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169232,
+    "name": "Gourd, white-flowered (calabash), raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170922,
+    "name": "Spices, coriander seed",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170929,
+    "name": "Spices, mustard seed, ground",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Rasam",
+  "name_hi": "रसम",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 120
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170931,
+    "name": "Spices, pepper, black",
+    "grams": 2
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 1
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Palak dal",
+  "name_hi": "पालक दाल",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 168462,
+    "name": "Spinach, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Panchmel dal",
+  "name_hi": "पंचमेल दाल",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 174256,
+    "name": "Mung beans, mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 174284,
+    "name": "Lentils, pink or red, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Punjabi kadhi pakora",
+  "name_hi": "पंजाबी कढ़ी पकोड़ा",
+  "servings": 4,
+  "cooked_weight_g": 700,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 200
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 110
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 35
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Matki usal",
+  "name_hi": "मटकी उसल",
+  "servings": 4,
+  "cooked_weight_g": 500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172425,
+    "name": "Mothbeans, mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 70
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ }
+]

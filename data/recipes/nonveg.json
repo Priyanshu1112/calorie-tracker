@@ -1,0 +1,1061 @@
+[
+ {
+  "name": "Butter chicken",
+  "name_hi": "बटर चिकन",
+  "servings": 5,
+  "cooked_weight_g": 900,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 300
+   },
+   {
+    "fdc_id": 173410,
+    "name": "Butter, salted",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170859,
+    "name": "Cream, fluid, heavy whipping",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 80
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Chicken curry",
+  "name_hi": "चिकन करी",
+  "servings": 5,
+  "cooked_weight_g": 900,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 600
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170922,
+    "name": "Spices, coriander seed",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Chicken tikka masala",
+  "name_hi": "चिकन टिक्का मसाला",
+  "servings": 5,
+  "cooked_weight_g": 900,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 300
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170859,
+    "name": "Cream, fluid, heavy whipping",
+    "grams": 60
+   },
+   {
+    "fdc_id": 173410,
+    "name": "Butter, salted",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Tandoori chicken",
+  "name_hi": "तंदूरी चिकन",
+  "servings": 4,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 800
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Chicken biryani",
+  "name_hi": "चिकन बिरयानी",
+  "servings": 5,
+  "cooked_weight_g": 1500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 300
+   },
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 80
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 4
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Mutton curry",
+  "name_hi": "मटन करी",
+  "servings": 4,
+  "cooked_weight_g": 800,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172479,
+    "name": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+    "grams": 600
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Mutton rogan josh",
+  "name_hi": "मटन रोगन जोश",
+  "servings": 4,
+  "cooked_weight_g": 800,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172479,
+    "name": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+    "grams": 600
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171323,
+    "name": "Spices, fennel seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Keema matar",
+  "name_hi": "कीमा मटर",
+  "servings": 4,
+  "cooked_weight_g": 700,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172479,
+    "name": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170419,
+    "name": "Peas, green, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Egg curry",
+  "name_hi": "अंडा करी",
+  "servings": 3,
+  "cooked_weight_g": 700,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173424,
+    "name": "Egg, whole, cooked, hard-boiled",
+    "grams": 300
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Egg bhurji",
+  "name_hi": "अंडा भुर्जी",
+  "servings": 2,
+  "cooked_weight_g": 300,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171287,
+    "name": "Egg, whole, raw, fresh",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Masala omelette",
+  "name_hi": "मसाला ऑमलेट",
+  "servings": 1,
+  "cooked_weight_g": 140,
+  "portions": {
+   "piece": 140
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171287,
+    "name": "Egg, whole, raw, fresh",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Fish curry",
+  "name_hi": "फिश करी",
+  "servings": 4,
+  "cooked_weight_g": 800,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171952,
+    "name": "Fish, carp, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170173,
+    "name": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Fish fry",
+  "name_hi": "फिश फ्राई",
+  "servings": 3,
+  "cooked_weight_g": 380,
+  "portions": {
+   "piece": 127
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171952,
+    "name": "Fish, carp, raw",
+    "grams": 400
+   },
+   {
+    "fdc_id": 169714,
+    "name": "Rice flour, white, unenriched",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "name": "Prawn masala",
+  "name_hi": "प्रॉन मसाला",
+  "servings": 3,
+  "cooked_weight_g": 500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174210,
+    "name": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+    "grams": 400
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Chicken korma",
+  "name_hi": "चिकन कोरमा",
+  "servings": 4,
+  "cooked_weight_g": 850,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170859,
+    "name": "Cream, fluid, heavy whipping",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Kadai chicken",
+  "name_hi": "कड़ाही चिकन",
+  "servings": 4,
+  "cooked_weight_g": 800,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170427,
+    "name": "Peppers, sweet, green, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 200
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 35
+   },
+   {
+    "fdc_id": 170922,
+    "name": "Spices, coriander seed",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Chicken 65",
+  "name_hi": "चिकन 65",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "piece": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171052,
+    "name": "Chicken, broilers or fryers, meat only, raw",
+    "grams": 400
+   },
+   {
+    "fdc_id": 170290,
+    "name": "Corn flour, whole-grain, yellow",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171287,
+    "name": "Egg, whole, raw, fresh",
+    "grams": 25
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Mutton biryani",
+  "name_hi": "मटन बिरयानी",
+  "servings": 5,
+  "cooked_weight_g": 1500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172479,
+    "name": "Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4\" fat, choice, raw",
+    "grams": 500
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 4
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Egg biryani",
+  "name_hi": "अंडा बिरयानी",
+  "servings": 4,
+  "cooked_weight_g": 1100,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 300
+   },
+   {
+    "fdc_id": 173424,
+    "name": "Egg, whole, cooked, hard-boiled",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 80
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170924,
+    "name": "Spices, curry powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ }
+]

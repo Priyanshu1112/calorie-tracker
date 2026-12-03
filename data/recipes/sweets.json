@@ -1,0 +1,545 @@
+[
+ {
+  "name": "Gulab jamun",
+  "name_hi": "गुलाब जामुन",
+  "servings": 12,
+  "cooked_weight_g": 450,
+  "portions": {
+   "piece": 38
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170876,
+    "name": "Milk, dry, whole, with added vitamin D",
+    "grams": 100
+   },
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Rice kheer",
+  "name_hi": "चावल की खीर",
+  "servings": 5,
+  "cooked_weight_g": 850,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 1000
+   },
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 168165,
+    "name": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Gajar halwa",
+  "name_hi": "गाजर का हलवा",
+  "servings": 5,
+  "cooked_weight_g": 700,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 1000
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 500
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 120
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 168165,
+    "name": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Suji halwa",
+  "name_hi": "सूजी का हलवा",
+  "servings": 4,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169715,
+    "name": "Semolina, enriched",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 300
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "name": "Rasgulla",
+  "name_hi": "रसगुल्ला",
+  "servings": 10,
+  "cooked_weight_g": 500,
+  "portions": {
+   "piece": 50
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170845,
+    "name": "Cheese, mozzarella, whole milk",
+    "grams": 180
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   }
+  ],
+  "note": "Chenna (curd cheese) approximated with whole-milk mozzarella; sugar counts only the syrup absorbed."
+ },
+ {
+  "name": "Jalebi",
+  "name_hi": "जलेबी",
+  "servings": 10,
+  "cooked_weight_g": 350,
+  "portions": {
+   "piece": 35
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 130
+   }
+  ]
+ },
+ {
+  "name": "Besan laddu",
+  "name_hi": "बेसन लड्डू",
+  "servings": 12,
+  "cooked_weight_g": 400,
+  "portions": {
+   "piece": 33
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Milk barfi",
+  "name_hi": "दूध की बर्फी",
+  "servings": 12,
+  "cooked_weight_g": 400,
+  "portions": {
+   "piece": 33
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170876,
+    "name": "Milk, dry, whole, with added vitamin D",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 120
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "name": "Rasmalai",
+  "name_hi": "रसमलाई",
+  "servings": 10,
+  "cooked_weight_g": 800,
+  "portions": {
+   "piece": 80
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170845,
+    "name": "Cheese, mozzarella, whole milk",
+    "grams": 200
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 400
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170184,
+    "name": "Nuts, pistachio nuts, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ],
+  "note": "Chenna approximated with whole-milk mozzarella."
+ },
+ {
+  "name": "Kulfi",
+  "name_hi": "कुल्फी",
+  "servings": 6,
+  "cooked_weight_g": 650,
+  "portions": {
+   "piece": 108
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 800
+   },
+   {
+    "fdc_id": 170859,
+    "name": "Cream, fluid, heavy whipping",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170184,
+    "name": "Nuts, pistachio nuts, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Rice payasam",
+  "name_hi": "चावल पायसम",
+  "servings": 6,
+  "cooked_weight_g": 1000,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168833,
+    "name": "Sugars, brown",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170173,
+    "name": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+    "grams": 200
+   },
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 50
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 500
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Mysore pak",
+  "name_hi": "मैसूर पाक",
+  "servings": 10,
+  "cooked_weight_g": 330,
+  "portions": {
+   "piece": 33
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 150
+   }
+  ]
+ },
+ {
+  "name": "Shrikhand",
+  "name_hi": "श्रीखंड",
+  "servings": 3,
+  "cooked_weight_g": 350,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 500
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170184,
+    "name": "Nuts, pistachio nuts, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Peda",
+  "name_hi": "पेड़ा",
+  "servings": 12,
+  "cooked_weight_g": 280,
+  "portions": {
+   "piece": 23
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170876,
+    "name": "Milk, dry, whole, with added vitamin D",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Coconut ladoo",
+  "name_hi": "नारियल लड्डू",
+  "servings": 12,
+  "cooked_weight_g": 340,
+  "portions": {
+   "piece": 28
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171275,
+    "name": "Milk, canned, condensed, sweetened",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Aamras",
+  "name_hi": "आमरस",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169910,
+    "name": "Mangos, raw",
+    "grams": 400
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 50
+   }
+  ]
+ }
+]

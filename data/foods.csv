@@ -1,0 +1,151 @@
+name,name_hi,kcal_100g,protein_100g,fat_100g,carbs_100g,fiber_100g,portions,diet_tags,source,verified
+Roti (chapati),रोटी (चपाती),266,9.9,3.1,54,8,serving:40|roti:40,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Phulka,फुलका,268,10.4,2,56.8,8.4,serving:38|roti:38,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Plain paratha,सादा पराठा,307,9.4,8.9,51.4,7.6,serving:70|piece:70,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Aloo paratha,आलू पराठा,238,7,6.6,40.7,6,serving:112|piece:112,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Gobi paratha,गोभी पराठा,226,7.2,7.1,37,6.1,serving:104|piece:104,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Paneer paratha,पनीर पराठा,303,12.8,13.4,35.9,5.3,serving:104|piece:104,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Palak paratha,पालक पराठा,258,8.8,7.6,42.8,6.9,serving:73.3|piece:73,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Besan chilla,बेसन चीला,212,8.8,8.9,24.1,4.6,serving:80|piece:80,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Bajra roti,बाजरा रोटी,357,10,5.4,66.2,7.7,serving:55|roti:55,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Jowar roti,ज्वार रोटी,274,8.8,2.9,60.1,5.6,serving:50|roti:50,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Makki di roti,मक्की की रोटी,335,5.6,8.3,61.5,5.8,serving:58.3|roti:58,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Puri,पूरी,461,11.8,20.1,64.3,9.6,serving:23.3|piece:23,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Bhatura,भटूरा,420,8.3,16.2,59.2,2,serving:80|piece:80,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Naan,नान,298,7.8,5.1,53.9,1.8,serving:90|piece:90,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Thepla,थेपला,291,10.1,10,43.8,7.3,serving:50|piece:50,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Missi roti,मिस्सी रोटी,314,12.3,8.8,48.8,7.9,serving:58.3|roti:58,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Poha,पोहा,203,4,6.9,31.4,1.4,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Upma,उपमा,138,3.7,4.6,20.3,1.5,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Idli,इडली,195,5.7,0.5,41.1,2.5,serving:40|piece:40,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Plain dosa,सादा डोसा,171,3.9,4.6,28.2,1.7,serving:70|piece:70,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Masala dosa,मसाला डोसा,145,2.8,5.8,20.6,1.7,serving:135|piece:135,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Rava dosa,रवा डोसा,252,5.2,9.9,35.1,1.6,serving:75|piece:75,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Uttapam,उत्तपम,158,3.5,4.9,24.8,1.8,serving:108.3|piece:108,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Medu vada,मेदू वड़ा,209,8.2,9.3,24.3,6,serving:40|piece:40,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Pesarattu,पेसरट्टू,166,8.2,4.6,23.8,5.5,serving:100|piece:100,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Vegetable sandwich,वेज सैंडविच,151,5.2,4.3,23.2,4.6,serving:120|piece:120,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Bread omelette,ब्रेड ऑमलेट,191,9.6,10.8,13.4,2.7,serving:190|piece:190,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Oats upma,ओट्स उपमा,114,3.4,4,16.5,2.9,serving:200|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Vegetable dalia,वेज दलिया,106,3.2,3.5,17,3.3,serving:250|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Moong dal chilla,मूंग दाल चीला,192,9.2,6.8,24.8,6.4,serving:80|piece:80,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Seviyan upma,सेवइयां उपमा,153,4.2,5.1,22.7,1.7,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Dhokla,ढोकला,209,8.9,7.6,26,3.8,serving:112.5|piece:112,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Khaman,खमन,208,7.6,9.1,24.1,3.7,serving:112.5|piece:112,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Idiyappam,इडियप्पम,129,2,1.3,26.7,0.8,serving:150|piece:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Appam,अप्पम,152,2.6,2.5,29.3,1,serving:100|piece:100,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Puttu,पुट्टू,216,3.2,4.7,40,2.2,serving:140|piece:140,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Dal tadka,दाल तड़का,88,4,2.9,12.3,3,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Dal fry,दाल फ्राई,91,4.2,3,12.6,2.7,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Moong dal,मूंग दाल,79,4.1,2.3,11.1,2.9,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Masoor dal,मसूर दाल,89,4.2,3,11.9,2.1,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Chana dal,चना दाल,100,4,4,13,2.7,serving:137.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Dal makhani,दाल मखनी,117,4.1,6.2,12.2,3.3,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Rajma masala,राजमा मसाला,102,4.2,4.2,12.7,4.8,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Chole masala,छोले मसाला,121,4.1,5.9,14.2,3.2,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Lobia curry,लोबिया करी,95,4.3,3.7,12,2.3,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Sambar,सांभर,48,1.9,1.7,7,1.8,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Rasam,रसम,35,1.1,1.6,4.7,1.1,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Palak dal,पालक दाल,79,3.8,2.9,10.4,2.8,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Panchmel dal,पंचमेल दाल,83,3.9,2.5,11.6,2.6,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Punjabi kadhi pakora,पंजाबी कढ़ी पकोड़ा,127,4.7,7.1,11.3,2,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Matki usal,मटकी उसल,127,5.1,5.7,14.9,0.9,serving:125|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Masala chai,मसाला चाय,51,1.9,2,6.5,0.1,serving:250|ml:1,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Sweet lassi,मीठी लस्सी,77,2.9,2.7,10.7,0,serving:300|ml:1.03,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Chaas (salted buttermilk),छाछ,42,3.4,1.2,5,0.1,serving:250|ml:1.03,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Mango lassi,मैंगो लस्सी,77,2.3,2,13.4,0.7,serving:350|ml:1.05,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Haldi doodh,हल्दी दूध,70,3.2,3.3,7,0.2,serving:250|ml:1.03,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Cucumber raita,खीरा रायता,47,2.6,2.3,4.5,0.2,serving:100|katori:100,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Coconut chutney,नारियल चटनी,337,4.2,30.1,16.9,7.9,serving:32.5|tbsp:15,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Tomato chutney,टमाटर चटनी,100,1.7,7.3,8.6,2.4,serving:55|tbsp:15,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Filter coffee,फ़िल्टर कॉफ़ी,50,1.9,1.9,6.6,0,serving:260|ml:1,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Butter chicken,बटर चिकन,175,13.5,11.6,4.4,1,serving:180|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Chicken curry,चिकन करी,136,14.9,6.7,3.8,1.1,serving:180|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Chicken tikka masala,चिकन टिक्का मसाला,144,13,8.7,3.4,0.9,serving:180|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Tandoori chicken,तंदूरी चिकन,210,29.6,8.4,2.5,0.5,serving:150|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Chicken biryani,चिकन बिरयानी,173,9.1,6.8,18.3,0.8,serving:300|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Mutton curry,मटन करी,267,13.6,21.6,4.4,1,serving:200|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Mutton rogan josh,मटन रोगन जोश,272,13.4,23,2.5,0.7,serving:200|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Keema matar,कीमा मटर,261,13.8,20,6.4,2.1,serving:175|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Egg curry,अंडा करी,121,6,9,4.1,1,serving:233.3|katori:150,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Egg bhurji,अंडा भुर्जी,156,8.9,11.4,4.1,0.8,serving:150|katori:150,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Masala omelette,मसाला ऑमलेट,165,9.4,12.6,3.4,0.6,serving:140|piece:140,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Fish curry,फिश करी,160,11.8,11.3,3.1,0.6,serving:200|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Fish fry,फिश फ्राई,236,19.4,14,7.1,0.5,serving:126.7|piece:127,nonveg,Estimated: standard recipe from USDA ingredients,false
+Prawn masala,प्रॉन मसाला,129,11.6,7,5,1,serving:166.7|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Chicken korma,चिकन कोरमा,165,14.1,10.2,4.1,0.6,serving:212.5|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Kadai chicken,कड़ाही चिकन,129,14,6.5,3.5,1.2,serving:200|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Chicken 65,चिकन 65,226,20.6,12.7,6.7,0.8,serving:150|piece:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Mutton biryani,मटन बिरयानी,222,7.5,13,18.1,0.7,serving:300|katori:150,nonveg,Estimated: standard recipe from USDA ingredients,false
+Egg biryani,अंडा बिरयानी,190,4.8,7.9,24.3,0.9,serving:275|katori:150,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Steamed white rice,उबले चावल,122,2.4,0.2,26.7,0.4,serving:150|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Jeera rice,जीरा राइस,146,2.5,2.8,26.9,0.5,serving:150|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Vegetable pulao,वेज पुलाव,170,3,5,28,1.6,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Vegetable biryani,वेज बिरयानी,146,2.6,5.5,21.4,1.6,serving:240|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Moong dal khichdi,मूंग दाल खिचड़ी,113,3.9,2.8,18,2.3,serving:200|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Curd rice,दही चावल,104,2.8,2.5,17.3,0.3,serving:260|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Lemon rice,नींबू चावल,190,3.7,7,28,0.9,serving:150|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Tamarind rice,इमली चावल,218,4,8.6,31.5,1.4,serving:150|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Tomato rice,टमाटर चावल,158,2.7,4.2,27.2,1.1,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Coconut rice,नारियल चावल,206,3.3,9,28,1.7,serving:160|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Matar pulao,मटर पुलाव,177,3.6,5,28.9,1.9,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Ven pongal,वेन पोंगल,157,4.3,5.2,23.3,2.1,serving:166.7|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Brown rice (cooked),ब्राउन राइस,131,2.7,1.1,27.2,1.3,serving:140|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Sabudana khichdi,साबूदाना खिचड़ी,238,2.9,10.1,35.1,1.6,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Aloo gobi,आलू गोभी,101,2.3,5.4,12.4,2.7,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Aloo matar,आलू मटर,109,2.7,5.4,13.4,3.1,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Bhindi masala,भिंडी मसाला,134,2.7,9.7,11.8,4.6,serving:126.7|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Baingan bharta,बैंगन भरता,104,1.7,7,10.4,4.2,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Palak paneer,पालक पनीर,174,9.9,12.9,5.9,2.1,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Paneer butter masala,पनीर बटर मसाला,217,9.5,17.4,6.9,1.3,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Matar paneer,मटर पनीर,155,8,10.9,6.9,2,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Kadai paneer,कड़ाही पनीर,172,9.2,13.4,4.6,1.3,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Shahi paneer,शाही पनीर,202,9.5,16.4,5.2,1,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Paneer bhurji,पनीर भुर्जी,260,14.5,20.3,5.3,0.9,serving:133.3|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Mixed vegetable sabzi,मिक्स वेज सब्ज़ी,94,2.3,5.4,10.5,2.9,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Jeera aloo,जीरा आलू,142,2.5,6.7,19.2,2.6,serving:120|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Dum aloo,दम आलू,130,2.3,7,15.4,2.2,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Lauki sabzi,लौकी सब्ज़ी,65,1.1,4.6,5.9,1,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Karela sabzi,करेला सब्ज़ी,146,1.8,12.4,8.8,4.4,serving:125|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Patta gobhi sabzi,पत्ता गोभी सब्ज़ी,113,2.5,7.9,9.8,4,serving:110|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Sarson ka saag,सरसों का साग,95,3.6,5.8,9.3,3.7,serving:150|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Mushroom masala,मशरूम मसाला,80,2.8,5.9,5.8,1.7,serving:137.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Aloo palak,आलू पालक,101,2.9,4.9,12.9,2.6,serving:137.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Aloo baingan,आलू बैंगन,106,1.8,5.8,13,2.9,serving:137.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Baingan masala,बैंगन मसाला,129,2.4,10.3,8.7,3.8,serving:166.7|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Kaddu sabzi,कद्दू सब्ज़ी,81,1.4,5,9.6,0.9,serving:140|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Matar mushroom,मटर मशरूम,93,3.3,5.8,8.2,2.8,serving:137.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Malai kofta,मलाई कोफ्ता,179,4.7,13.9,10.1,1.4,serving:200|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Vegetable korma,वेज कोरमा,104,2.9,6.2,10.5,2.5,serving:162.5|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Navratan korma,नवरत्न कोरमा,151,5,10.6,10.3,2.1,serving:175|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Chilli paneer,चिली पनीर,250,11.9,19.3,7.8,1.1,serving:166.7|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Samosa,समोसा,299,4.8,16.2,34.1,2.7,serving:80|piece:80,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Onion pakora,प्याज़ पकोड़ा,351,8.5,22.4,29.4,5,serving:112.5|piece:112,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Vada pav,वड़ा पाव,268,7.2,13,31.2,5.7,serving:108.3|piece:108,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+"Pav bhaji (bhaji only, without pav)",पाव भाजी (बिना पाव),95,1.9,5.8,9.7,2.4,serving:250|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Bhel puri,भेल पुरी,185,4.5,4.2,33.2,2.3,serving:125|piece:125,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Aloo tikki,आलू टिक्की,186,3,10,22.1,3,serving:70|piece:70,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Dahi vada,दही वड़ा,132,5,6.4,14.4,2.5,serving:162.5|piece:55,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Kachori,कचौरी,343,8.5,15.4,43,4.4,serving:60|piece:60,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Paneer tikka,पनीर टिक्का,246,14.9,18.7,5,0.9,serving:120|piece:120,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Hara bhara kabab,हरा भरा कबाब,165,5.6,8.4,18.1,4.8,serving:50|piece:50,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Sprouts salad,स्प्राउट्स सलाद,27,2.1,0.2,5.7,1.5,serving:180|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Chana chaat,चना चाट,104,5.4,1.6,17.9,3.5,serving:200|katori:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Fruit chaat,फ्रूट चाट,61,0.8,0.3,15.2,2.5,serving:225|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Mathri,मठरी,436,7.8,19.4,56.9,2.1,serving:27|piece:27,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Gulab jamun,गुलाब जामुन,335,6.3,14.9,45.4,0.2,serving:37.5|piece:38,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Rice kheer,चावल की खीर,140,4.4,4.4,21.1,0.2,serving:170|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Gajar halwa,गाजर का हलवा,255,4.2,11.1,36.9,4.2,serving:140|katori:100,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Suji halwa,सूजी का हलवा,345,5.5,17.2,42.6,1,serving:112.5|katori:100,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Rasgulla,रसगुल्ला,185,8,8,20.9,0,serving:50|piece:50,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Jalebi,जलेबी,455,4.6,17.7,70.1,1.2,serving:35|piece:35,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Besan laddu,बेसन लड्डू,537,11.9,30,55.2,5.6,serving:33.3|piece:33,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Milk barfi,दूध की बर्फी,447,13.9,21.7,50.4,0,serving:33.3|piece:33,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Rasmalai,रसमलाई,161,7.4,7.7,15.9,0.2,serving:80|piece:80,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Kulfi,कुल्फी,222,5.6,12.5,23.3,0.8,serving:108.3|piece:108,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Rice payasam,चावल पायसम,167,2.6,8.1,22.2,0.1,serving:166.7|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Mysore pak,मैसूर पाक,566,6.8,32.3,63,3.3,serving:33|piece:33,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Shrikhand,श्रीखंड,192,5.6,6,30.5,0.4,serving:116.7|katori:100,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Peda,पेड़ा,442,14.1,21.5,49.4,0.1,serving:23.3|piece:23,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Coconut ladoo,नारियल लड्डू,481,7.7,33.6,42.6,7.3,serving:28.3|piece:28,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Aamras,आमरस,77,1.1,0.7,18.3,1.4,serving:150|katori:150,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
