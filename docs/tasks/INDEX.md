@@ -46,8 +46,9 @@ PLAN.md §4 "Release v0.15". Optional, default off. T-28/T-29 (v0.1 deploy + rel
 | T-41 | Vendor Sakuga VFX controls (lazy, reduced-motion safe) + About page | AI | T-40 | DONE (button/tabs/toast/progress vendored lazy, excluded from precache, toggle dropped; merge 367e95f) |
 | T-42 | Logic: progress → avatar body, ranks, aura (pure, shared) | AI | T-11 | DONE (merge bbc3dbf) |
 | T-43 | Parametric SVG avatar + avatar editor | AI | T-40, T-42 | DONE (SVG avatar + editor, muscle params exaggerated 2x for distinct bodies; merge b22d467) |
-| T-44 | Selfie → avatar features on-device (MediaPipe; allowlist step) | AI | T-43 | TODO |
-| T-45 | Anime on Today + weekly training arc, ranks, aura, power-ups | AI | T-41, T-42, T-43 | TODO |
+| T-46 | Avatar art upgrade: real anime face (big eyes, strand hair, shading) + body stages clearly distinct | AI | T-43 | DEFERRED (Author: after main features) |
+| T-44 | Selfie → avatar features on-device (MediaPipe; allowlist step) | AI | T-46 | DEFERRED (after art upgrade) |
+| T-45 | Anime on Today + weekly training arc, ranks, aura, power-ups | AI | T-41, T-42, T-46 | DEFERRED (after art upgrade) |
 
 ## Release v0.2 (Training)
 PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v0.2)".
@@ -60,4 +61,13 @@ PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v
 | T-53 | Logic: double progression, deload, PRs, start loads | AI | T-52 | TODO |
 | T-54 | Pick template + workout logger + rest timer + last session | AI | T-51, T-52, T-53 | TODO |
 | T-55 | Progression/deload suggestions (Accept), PRs, measurements progress | AI | T-54, T-19 | TODO |
-| T-56 | Anime × training: PR burst + training consistency | AI | T-45, T-55 | TODO |
+| T-56 | Anime × training: PR burst + training consistency | AI | T-45, T-55 | DEFERRED (with T-45) |
+
+## Next: former "ideas" (cards to be written after v0.2)
+Author decision 2026-12-04: build after v0.2, before deployment.
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-60 | Barcode scanning for packaged food (ZXing; Open Food Facts ODbL, attributed) | AI | T-17 | TODO (card not written) |
+| T-61 | Meal plan generator + swaps + grocery list | AI | T-18, T-32 | TODO (card not written) |
+| T-62 | Camera form check (MediaPipe Pose, on-device only, no frames uploaded) | AI | T-54 | TODO (card not written) |
+| T-63 | Strava / Fitbit sync (verify API terms first; Fitbit→Google migration) | AI | T-54 | TODO (card not written; may be blocked by API approval) |
