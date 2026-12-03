@@ -7,11 +7,6 @@ export interface SakugaButtonElement extends HTMLElement {
   done(hold?: number): void;
   impact(): void;
 }
-export interface SakugaToggleElement extends HTMLElement {
-  checked: boolean;
-  disabled: boolean;
-  flip(): void;
-}
 export interface SakugaTabsElement extends HTMLElement {
   selected: number;
   readonly value: string;
@@ -43,7 +38,6 @@ declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'sakuga-button': SakugaProps<SakugaButtonElement>;
-      'sakuga-toggle': SakugaProps<SakugaToggleElement>;
       'sakuga-tabs': SakugaProps<SakugaTabsElement>;
       'sakuga-toast': SakugaProps<SakugaToastElement>;
       'sakuga-progress': SakugaProps<SakugaProgressElement>;

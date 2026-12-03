@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import type { Page } from '@playwright/test';
 import { CONSENT_VERSION } from '../src/legal/version';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
@@ -85,16 +86,14 @@ test('anime mode: sakuga controls, LOGGED! word, no outside requests', async ({
   try {
     // Off by default: plain controls, Sakuga never loaded.
     await expect(page.getByRole('switch', { name: 'Day complete' })).toBeVisible();
-    expect(await page.locator('sakuga-toggle').count()).toBe(0);
     expect(await page.evaluate('"SakugaFX" in window')).toBe(false);
 
     await enableAnime(page);
     await page.getByRole('button', { name: /Today/ }).click();
     await expect(page).toHaveURL(/\/today$/);
-    await expect(page.locator('sakuga-toggle')).toHaveCount(1);
     await expect(page.locator('sakuga-progress')).toHaveCount(1);
     expect(await page.evaluate('"SakugaFX" in window')).toBe(true);
-    await page.screenshot({ path: `${SHOT}-today-360-light.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-today-360-light.png`, fullPage: true });
 
     // Primary buttons (the Add button in the sheet) are sakuga-button.
     await page.getByRole('button', { name: '+ Add to Lunch' }).click();
@@ -118,13 +117,13 @@ test('anime mode: sakuga controls, LOGGED! word, no outside requests', async ({
       'true',
     );
     await page.waitForTimeout(900); // let the tab animation settle for the screenshot
-    await page.screenshot({ path: `${SHOT}-foods-360-light.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-foods-360-light.png`, fullPage: true });
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.screenshot({ path: `${SHOT}-foods-360-dark.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-foods-360-dark.png`, fullPage: true });
     await page.getByRole('button', { name: /Today/ }).click();
-    await page.screenshot({ path: `${SHOT}-today-360-dark.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-today-360-dark.png`, fullPage: true });
 
-    // Day complete via the Sakuga switch saves.
+    // Day complete saves (plain switch also in Anime mode).
     await page.getByRole('switch', { name: 'Day complete' }).click();
     await expect
       .poll(async () => {
@@ -158,13 +157,13 @@ test('reduced motion: no sakuga elements, nothing loaded, no SFX', async ({ page
     expect(
       await page
         .locator(
-          '[class*="sakuga"], sakuga-button, sakuga-toggle, sakuga-tabs, sakuga-toast, sakuga-progress',
+          '[class*="sakuga"], sakuga-button, sakuga-tabs, sakuga-toast, sakuga-progress',
         )
         .count(),
     ).toBe(0);
     await expect(page.getByTestId('sfx-word')).toHaveCount(0);
     expect(await page.evaluate('"SakugaFX" in window')).toBe(false);
-    await page.screenshot({ path: `${SHOT}-today-reduced-360-light.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-today-reduced-360-light.png`, fullPage: true });
   } finally {
     await admin.auth.admin.deleteUser(userId);
   }

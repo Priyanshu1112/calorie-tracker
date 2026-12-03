@@ -254,8 +254,9 @@ describe('anime controls', () => {
     });
     wrap(<Today />);
     await screen.findByTestId('logged-summary');
-    // Anime is on and loaded (the Day complete switch is drawn by Sakuga) but no kcal progress.
-    await waitFor(() => expect(document.querySelector('sakuga-toggle')).not.toBeNull());
+    // Anime is on and loaded, but no kcal progress.
+    await waitFor(() => expect(m.loadSakuga).toHaveBeenCalled());
+    await act(async () => {});
     expect(document.querySelector('sakuga-progress')).toBeNull();
   });
 
@@ -264,8 +265,9 @@ describe('anime controls', () => {
     m.getProfile.mockResolvedValue({ data: { ...profile, safety_flags: ['ed'] }, error: null });
     wrap(<Today />);
     await screen.findByTestId('logged-summary');
-    // Anime is on and loaded (the Day complete switch is drawn by Sakuga) but no kcal progress.
-    await waitFor(() => expect(document.querySelector('sakuga-toggle')).not.toBeNull());
+    // Anime is on and loaded, but no kcal progress.
+    await waitFor(() => expect(m.loadSakuga).toHaveBeenCalled());
+    await act(async () => {});
     expect(document.querySelector('sakuga-progress')).toBeNull();
   });
 });
