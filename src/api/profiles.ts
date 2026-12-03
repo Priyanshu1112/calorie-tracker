@@ -16,7 +16,7 @@ export async function upsertProfile(p: ProfileInput) {
 export async function touchActive(userId: string) {
   return supabase
     .from('profiles')
-    .update({ last_active_at: new Date().toISOString() })
+    .update({ last_active_at: new Date().toISOString(), inactivity_notice_at: null })
     .eq('user_id', userId);
 }
 

@@ -167,14 +167,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "activity": string,"allergies": (string)[],"consent_at": string | null,"consent_version": string | null,"created_at": string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"last_active_at": string,"physique_goal": string,"safety_flags": (string)[],"sex": string,"timezone": string,"updated_at": string,"user_id": string,"waist_cm": number | null
+                    "activity": string,"allergies": (string)[],"consent_at": string | null,"consent_version": string | null,"created_at": string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"inactivity_notice_at": string | null,"last_active_at": string,"physique_goal": string,"safety_flags": (string)[],"sex": string,"timezone": string,"updated_at": string,"user_id": string,"waist_cm": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity": string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"last_active_at"?: string,"physique_goal": string,"safety_flags"?: (string)[],"sex": string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                    "activity": string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type": string,"dob": string,"goal": string,"height_cm": number,"inactivity_notice_at"?: string | null,"last_active_at"?: string,"physique_goal": string,"safety_flags"?: (string)[],"sex": string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
                   }
                   Update: {
-                    "activity"?: string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type"?: string,"dob"?: string,"goal"?: string,"height_cm"?: number,"last_active_at"?: string,"physique_goal"?: string,"safety_flags"?: (string)[],"sex"?: string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                    "activity"?: string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type"?: string,"dob"?: string,"goal"?: string,"height_cm"?: number,"inactivity_notice_at"?: string | null,"last_active_at"?: string,"physique_goal"?: string,"safety_flags"?: (string)[],"sex"?: string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
                   }
                   Relationships: [
                     
