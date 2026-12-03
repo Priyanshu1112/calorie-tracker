@@ -5,6 +5,7 @@ import { useProfile } from './hooks/useProfile';
 import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
+import Weight from './pages/Weight/Weight';
 import Onboarding from './pages/Onboarding/Onboarding';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
@@ -75,7 +76,7 @@ export function AppRoutes() {
           <Route element={<AppShell />}>
             <Route path="/today" element={<Placeholder title="Today" />} />
             <Route path="/foods" element={<Placeholder title="Foods" />} />
-            <Route path="/weight" element={<Placeholder title="Weight" />} />
+            <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<Placeholder title="Check-in" />} />
             <Route path="/settings" element={<Placeholder title="Settings" />} />
           </Route>

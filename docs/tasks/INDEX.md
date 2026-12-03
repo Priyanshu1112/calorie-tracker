@@ -21,7 +21,7 @@
 | T-16 | Indian dishes (150, estimated from USDA recipes) | AI | T-07, T-12, T-30, T-31 | TODO |
 | T-17 | Today page + add food | AI | T-15, T-16 | TODO |
 | T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | TODO |
-| T-19 | Weight page + chart | AI | T-08, T-11, T-13 | TODO |
+| T-19 | Weight page + chart | AI | T-08, T-11, T-13 | REVIEW |
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
 | T-21 | Settings + target override | AI | T-15 | TODO |
 | T-22 | Export + delete account | AI | T-21 | TODO |
