@@ -69,7 +69,7 @@ Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); i
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-60 | Barcode scanning: ZXing on-device (allowlist @zxing/browser 0.2.1), Open Food Facts lookup from browser, `off_products` publishable table (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | TODO |
-| T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | TODO |
+| T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | REVIEW |
 | T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | TODO |
 | T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | TODO |
 | T-62d | Form check rule table: all 63 exercises (A 7 / B 41 / C 15), data only, completeness tests | AI | T-62a | TODO |
