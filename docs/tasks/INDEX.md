@@ -26,7 +26,7 @@
 | T-21 | Settings + target override | AI | T-15 | DONE |
 | T-22 | Export + delete account | AI | T-21 | DONE — export-data + delete-account Edge Functions (JWT-identified, service role server-only), deletion_log (sha256 hash only), CSV/JSON export UI, goodbye page (merge 45c3e26) |
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
-| T-24 | Daily push reminder | AI | T-21 | REVIEW |
+| T-24 | Daily push reminder | AI | T-21 | DONE — send-reminders Edge Function (secret-checked, local-tz 15-min window incl. midnight wrap, 410 soft-delete), push_subscriptions + cron, Reminders page, sw-push; manual Android push check pending T-25/T-28 (merge 43a6172) |
 | T-25 | PWA + offline read | AI | T-17 | TODO |
 | T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
 | T-27 | Migrate old data | — | — | SKIPPED (start fresh) |
