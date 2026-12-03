@@ -28,7 +28,7 @@
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
 | T-24 | Daily push reminder | AI | T-21 | DONE — send-reminders Edge Function (secret-checked, local-tz 15-min window incl. midnight wrap, 410 soft-delete), push_subscriptions + cron, Reminders page, sw-push; manual Android push check pending T-25/T-28 (merge 43a6172) |
 | T-25 | PWA + offline read | AI | T-17 | TODO |
-| T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
+| T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | REVIEW |
 | T-27 | Migrate old data | — | — | SKIPPED (start fresh) |
 | T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
 | T-30 | USDA ingredient import | AI | T-07 | DONE — SR Legacy seed (6637 foods), source_type + usda_fdc_id; merge 45236cf |

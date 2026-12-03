@@ -35,6 +35,7 @@ const profile: Profile = {
   created_at: '',
   updated_at: '',
   last_active_at: '',
+  inactivity_notice_at: null,
 };
 
 const target = (over: Partial<Target> = {}): Target =>
