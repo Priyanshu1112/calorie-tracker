@@ -151,7 +151,7 @@ export default function TargetsForm({ profile, userId }: { profile: Profile; use
           error={error}
           onChange={(e) => setText(e.target.value)}
         />
-        <Button type="submit" loading={saving}>
+        <Button type="submit" loading={saving} needsInternet>
           Set my own calories
         </Button>
       </form>
@@ -161,7 +161,7 @@ export default function TargetsForm({ profile, userId }: { profile: Profile; use
         </p>
       )}
       {target?.source === 'manual' && (
-        <Button variant="secondary" loading={saving} onClick={() => void apply()}>
+        <Button variant="secondary" loading={saving} needsInternet onClick={() => void apply()}>
           Use the calculated target
         </Button>
       )}

@@ -95,7 +95,7 @@ export function MealSection({
           ))}
         </ul>
       )}
-      <Button variant="secondary" className="mt-2 w-full" onClick={() => onAdd(meal)}>
+      <Button variant="secondary" className="mt-2 w-full" needsInternet onClick={() => onAdd(meal)}>
         + Add<span className="sr-only"> to {label}</span>
       </Button>
     </Card>

@@ -181,7 +181,9 @@ function TodayBody({
                 step={lim.step}
               />
             </div>
-            <Button onClick={saveEdit}>Save</Button>
+            <Button needsInternet onClick={saveEdit}>
+              Save
+            </Button>
           </div>
         )}
       </BottomSheet>
