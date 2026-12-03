@@ -80,3 +80,27 @@ export async function lastSetsForExercise(userId: string, exerciseId: string, be
     .sort((a, b) => a.set_index - b.set_index);
   return { data, error: null };
 }
+
+// Live (not soft-deleted) sets of one session, in logging order.
+export async function listSetsForSession(sessionId: string) {
+  return supabase
+    .from('workout_sets')
+    .select('*')
+    .eq('session_id', sessionId)
+    .is('deleted_at', null)
+    .order('exercise_id')
+    .order('set_index')
+    .returns<WorkoutSet[]>();
+}
+
+// All of the user's sessions (small list); used for "next day" and last-session dates.
+export async function listAllSessions(userId: string) {
+  return supabase
+    .from('workout_sessions')
+    .select('*')
+    .eq('user_id', userId)
+    .is('deleted_at', null)
+    .order('date')
+    .order('created_at')
+    .returns<WorkoutSession[]>();
+}

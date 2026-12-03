@@ -1,0 +1,63 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@std/assert@1": "1.0.19",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
+    "jsr:@supabase/supabase-js@2": "2.120.0"
+  },
+  "jsr": {
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
+      "dependencies": [
+        "jsr:@std/internal"
+      ]
+    },
+    "@std/internal@1.0.14": {
+      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    },
+    "@supabase/supabase-js@2.120.0": {
+      "integrity": "1da3485958948434b3a8c2df417ce6ee5dbc0a79fd31bc78b5595a739dc48979"
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@playwright/test@1.65.2",
+        "npm:@sentry/react@8.55.2",
+        "npm:@supabase/supabase-js@2.120.0",
+        "npm:@tanstack/query-async-storage-persister@5.108.4",
+        "npm:@tanstack/react-query-persist-client@5.108.4",
+        "npm:@tanstack/react-query@5.108.4",
+        "npm:@testing-library/jest-dom@6.9.1",
+        "npm:@testing-library/react@16.3.3",
+        "npm:@testing-library/user-event@14.6.14",
+        "npm:@types/node@22.20.7",
+        "npm:@types/react-dom@18.3.7",
+        "npm:@types/react@18.3.32",
+        "npm:@vitejs/plugin-react@4.7.0",
+        "npm:autoprefixer@10.7.1",
+        "npm:csv-parse@5.6.0",
+        "npm:eslint-config-prettier@9.1.2",
+        "npm:eslint-plugin-react-hooks@5.2.0",
+        "npm:eslint@9.39.5",
+        "npm:idb-keyval@6.3.0",
+        "npm:jsdom@25.0.1",
+        "npm:postcss@8.5.34",
+        "npm:prettier@3.10.1",
+        "npm:react-dom@18.3.1",
+        "npm:react-router-dom@6.30.6",
+        "npm:react@18.3.1",
+        "npm:supabase@2.122.1",
+        "npm:tailwindcss@3.4.19",
+        "npm:tsx@4.23.15",
+        "npm:typescript-eslint@8.74.0",
+        "npm:typescript@5.9.3",
+        "npm:uplot@1.6.32",
+        "npm:vite-plugin-pwa@0.21.2",
+        "npm:vite@5.4.21",
+        "npm:vitest@2.1.9",
+        "npm:workbox-precaching@7.4.1"
+      ]
+    }
+  }
+}

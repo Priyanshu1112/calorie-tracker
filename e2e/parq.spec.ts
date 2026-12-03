@@ -61,8 +61,8 @@ test.describe('parq', () => {
       await expect(a.getByRole('button', { name: 'Save' })).toBeDisabled();
       await answer(a, null);
       await a.getByRole('button', { name: 'Save' }).click();
-      await expect(a).toHaveURL(/\/training$/);
-      await expect(a.getByRole('heading', { name: 'Training' })).toBeVisible();
+      await expect(a).toHaveURL(/\/training\/pick$/);
+      await expect(a.getByRole('heading', { name: 'Pick a plan' })).toBeVisible();
       await expect(a.getByText(CLEARANCE)).toHaveCount(0);
       await ctxA.close();
 
@@ -79,14 +79,16 @@ test.describe('parq', () => {
         fullPage: true,
       });
       await b.emulateMedia({ colorScheme: 'dark' });
-      await shot(b, { path: 'docs/tasks/reports/screens/T-51-clearance-360-dark.png', fullPage: true });
+      await shot(b, {
+        path: 'docs/tasks/reports/screens/T-51-clearance-360-dark.png',
+        fullPage: true,
+      });
       await b.emulateMedia({ colorScheme: 'light' });
       await b.getByRole('button', { name: 'My doctor has cleared me' }).click();
       await expect(b.getByText('Only tap this if a doctor has said you can train.')).toBeVisible();
       await b.getByRole('button', { name: 'Yes, my doctor said I can train' }).click();
-      await expect(b.getByRole('heading', { name: 'Training' })).toBeVisible();
+      await expect(b.getByRole('heading', { name: 'Pick a plan' })).toBeVisible();
       await expect(b.getByText(CLEARANCE)).toHaveCount(0);
-      await expect(b.getByText('Your training plans are coming soon.')).toBeVisible();
       await ctxB.close();
     } finally {
       for (const id of ids) await adminClient().auth.admin.deleteUser(id);
