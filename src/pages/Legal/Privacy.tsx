@@ -1,0 +1,77 @@
+import { Link } from 'react-router-dom';
+import { Disclaimer } from '../../components/Disclaimer';
+import { DRAFT_BANNER, GRIEVANCE_URL, LEGAL_UPDATED } from '../../legal/version';
+
+export default function Privacy() {
+  return (
+    <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-4 text-text dark:text-text-dark">
+      <p role="note" className="rounded-card bg-warn/20 p-3 text-sm font-semibold">
+        {DRAFT_BANNER}
+      </p>
+      <h1 className="text-[28px] font-semibold">Privacy policy</h1>
+      <p className="text-sm text-muted dark:text-muted-dark">Last updated: {LEGAL_UPDATED}</p>
+
+      <h2 className="text-xl font-semibold">What we collect and why</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>Your email address, to sign you in.</li>
+        <li>
+          Your profile: date of birth, sex, height, activity level, goal, diet type, allergies and
+          safety answers. We use these only to calculate your calorie and macro targets.
+        </li>
+        <li>
+          Your food logs, weights and measurements, to show your progress and weekly check-ins.
+        </li>
+        <li>If you opt in, a daily reminder notification. You can turn it off at any time.</li>
+        <li>Error reports that contain no personal data, so we can fix bugs.</li>
+      </ul>
+      <p>We do not sell your data, share it for ads, or use it for anything else.</p>
+
+      <h2 className="text-xl font-semibold">Who processes your data</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>Supabase: database and sign-in, hosted in Mumbai (India).</li>
+        <li>Cloudflare: serves the app.</li>
+        <li>Sentry: error reports without personal data. May be processed outside India.</li>
+        <li>Resend: account emails such as your sign-in link. May be processed outside India.</li>
+      </ul>
+
+      <h2 className="text-xl font-semibold">How long we keep it</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>Items you delete are removed permanently after 30 days.</li>
+        <li>
+          If you do not use the app for 3 years, we erase your account. We email you 48 hours
+          before.
+        </li>
+        <li>Database backups are kept for 30 days.</li>
+        <li>Access logs are kept for 1 year.</li>
+      </ul>
+
+      <h2 className="text-xl font-semibold">Your rights</h2>
+      <p>
+        You can see and download your data, correct it, withdraw your consent, and delete your
+        account from Settings. Withdrawing consent deletes your account, because the app cannot work
+        without your data.
+      </p>
+
+      <h2 className="text-xl font-semibold">Complaints</h2>
+      <p>
+        Raise a grievance on our{' '}
+        <a className="underline" href={GRIEVANCE_URL} target="_blank" rel="noopener noreferrer">
+          GitHub Issues page
+        </a>
+        . Do not post personal data there. We reply within 90 days.
+      </p>
+
+      <h2 className="text-xl font-semibold">If something goes wrong</h2>
+      <p>
+        If your data is breached, we will tell you and the Data Protection Board of India within 72
+        hours of finding out.
+      </p>
+
+      <nav aria-label="Legal" className="flex gap-4 text-sm underline">
+        <Link to="/terms">Terms</Link>
+        <Link to="/disclaimer">Disclaimer</Link>
+      </nav>
+      <Disclaimer />
+    </main>
+  );
+}

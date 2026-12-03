@@ -1,0 +1,94 @@
+import { Link } from 'react-router-dom';
+import { Button } from '../../components/Button';
+
+export interface ConsentState {
+  agreed: boolean;
+  reminders: boolean;
+}
+
+interface Props {
+  value: ConsentState;
+  onChange: (patch: Partial<ConsentState>) => void;
+  onNext: () => void;
+  saving?: boolean;
+  nextLabel?: string;
+  // Shown when consent is asked again after the legal text changed.
+  intro?: string;
+}
+
+const ITEMS = [
+  {
+    id: 'a',
+    text: 'We store your profile and body data to calculate your targets.',
+    required: true,
+  },
+  { id: 'b', text: 'We store your food and weight logs.', required: true },
+  { id: 'd', text: 'We send error reports that contain no personal data.', required: true },
+];
+
+export default function StepConsent({
+  value,
+  onChange,
+  onNext,
+  saving = false,
+  nextLabel = 'Agree and continue',
+  intro,
+}: Props) {
+  return (
+    <form
+      className="flex flex-1 flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (value.agreed) onNext();
+      }}
+    >
+      <h1 className="text-[28px] font-semibold">Your data and consent</h1>
+      {intro && <p className="text-sm">{intro}</p>}
+      <p className="text-sm text-muted dark:text-muted-dark">
+        Read how we use your data. You can withdraw consent any time in Settings; that deletes your
+        account.
+      </p>
+      <ul className="flex flex-col gap-2" aria-label="What you agree to">
+        {ITEMS.map((i) => (
+          <li key={i.id} className="rounded-card bg-surface p-3 dark:bg-surface-dark">
+            {i.text} <span className="text-sm text-muted dark:text-muted-dark">(required)</span>
+          </li>
+        ))}
+      </ul>
+      <label className="flex min-h-[44px] items-center gap-3 rounded-card bg-surface p-3 dark:bg-surface-dark">
+        <input
+          type="checkbox"
+          className="h-5 w-5 accent-primary"
+          checked={value.reminders}
+          onChange={(e) => onChange({ reminders: e.target.checked })}
+        />
+        <span>Send me a daily reminder to log (optional)</span>
+      </label>
+      <nav aria-label="Legal documents" className="flex gap-4 text-sm underline">
+        <Link to="/privacy" target="_blank" rel="noopener noreferrer">
+          Privacy policy
+        </Link>
+        <Link to="/terms" target="_blank" rel="noopener noreferrer">
+          Terms
+        </Link>
+        <Link to="/disclaimer" target="_blank" rel="noopener noreferrer">
+          Disclaimer
+        </Link>
+      </nav>
+      <label className="flex min-h-[44px] items-center gap-3">
+        <input
+          type="checkbox"
+          className="h-5 w-5 accent-primary"
+          checked={value.agreed}
+          onChange={(e) => onChange({ agreed: e.target.checked })}
+        />
+        <span>I am 18 or older and agree</span>
+      </label>
+      <div className="mt-auto">
+        <Button type="submit" className="w-full" disabled={!value.agreed} loading={saving}>
+          {nextLabel}
+        </Button>
+      </div>
+    </form>
+  );
+}

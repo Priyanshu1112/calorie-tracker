@@ -6,14 +6,14 @@ import { useSession } from '../../hooks/useSession';
 import ProfileForm from './ProfileForm';
 import TargetsForm from './TargetsForm';
 
-// Destinations for T-22 (export, delete), T-23 (legal) and T-24 (reminders); they do not exist yet.
+// Legal pages exist (T-23); export, delete (T-22) and reminders (T-24) do not exist yet.
 export const SETTINGS_LINKS = [
-  { to: '/privacy', label: 'Privacy' },
-  { to: '/terms', label: 'Terms' },
-  { to: '/disclaimer', label: 'Disclaimer' },
-  { to: '/settings/reminders', label: 'Reminders' },
-  { to: '/settings/export', label: 'Export my data' },
-  { to: '/settings/delete', label: 'Delete account' },
+  { to: '/privacy', label: 'Privacy', ready: true },
+  { to: '/terms', label: 'Terms', ready: true },
+  { to: '/disclaimer', label: 'Disclaimer', ready: true },
+  { to: '/settings/reminders', label: 'Reminders', ready: false },
+  { to: '/settings/export', label: 'Export my data', ready: false },
+  { to: '/settings/delete', label: 'Delete account', ready: false },
 ];
 
 export default function Settings() {
@@ -39,11 +39,26 @@ export default function Settings() {
                 className="flex min-h-[44px] items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <span>{l.label}</span>
-                <span className="text-sm text-muted dark:text-muted-dark">Coming soon</span>
+                {!l.ready && (
+                  <span className="text-sm text-muted dark:text-muted-dark">Coming soon</span>
+                )}
               </Link>
             </li>
           ))}
         </ul>
+      </Card>
+      <Card>
+        <h2 className="text-xl font-semibold">Withdraw consent</h2>
+        <p className="mt-1 text-sm text-muted dark:text-muted-dark">
+          We cannot work without your data, so withdrawing consent deletes your account and all your
+          data.
+        </p>
+        <Link
+          to="/settings/delete-account"
+          className="mt-3 inline-flex min-h-[44px] items-center underline"
+        >
+          Withdraw consent
+        </Link>
       </Card>
       <Disclaimer />
     </main>
