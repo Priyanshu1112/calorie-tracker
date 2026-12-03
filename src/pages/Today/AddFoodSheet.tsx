@@ -101,6 +101,11 @@ function SheetBody({
                       ✓
                     </span>
                   )}
+                  {f.estimated && (
+                    <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted dark:bg-surface-dark dark:text-muted-dark">
+                      Estimated
+                    </span>
+                  )}
                 </span>
                 {f.name_hi && (
                   <span className="text-sm text-muted dark:text-muted-dark">{f.name_hi}</span>

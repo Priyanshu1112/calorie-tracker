@@ -21,6 +21,8 @@ export interface FoodCandidate {
   per100: Per100;
   portions: Portion[];
   verified: boolean;
+  /** True for estimated dishes (source starts with "Estimated"): shown with a label, never a tick. */
+  estimated?: boolean;
 }
 
 /** Reads the `portions` jsonb column; ignores malformed entries. */

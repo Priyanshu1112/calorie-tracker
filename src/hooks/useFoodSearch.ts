@@ -60,6 +60,7 @@ export function useFoodSearch(text: string, dietType: string) {
         },
         portions: parsePortions(f.portions),
         verified: f.verified,
+        estimated: !f.verified && f.source.startsWith('Estimated'),
       }));
       return [...own, ...common];
     },

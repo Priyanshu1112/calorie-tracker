@@ -35,7 +35,7 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
     carbs_100g: 20,
     portions: [{ unit, grams }],
     diet_tags: ['veg', 'egg', 'nonveg'],
-    source: 'e2e test food',
+    source: verified ? 'e2e test food' : 'Estimated: e2e test dish',
     source_type: 'curated',
     verified,
   });
@@ -154,6 +154,15 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
     }
     await page.setViewportSize({ width: 360, height: 800 });
     await page.getByRole('button', { name: '+ Add to Snacks' }).click();
+    await page.getByLabel('Search food').fill(`Roti ${tag}`);
+    await expect(
+      page.getByRole('list', { name: 'Search results' }).getByLabel('Verified'),
+    ).toBeVisible();
+    // Estimated dishes get a label, never the verified tick.
+    await page.getByLabel('Search food').fill(`Rice ${tag}`);
+    const riceRow = page.getByRole('button', { name: new RegExp(`Rice ${tag}`) });
+    await expect(riceRow.getByText('Estimated')).toBeVisible();
+    await expect(riceRow.getByLabel('Verified')).toHaveCount(0);
     await page.getByLabel('Search food').fill(`Roti ${tag}`);
     await expect(
       page.getByRole('list', { name: 'Search results' }).getByLabel('Verified'),
