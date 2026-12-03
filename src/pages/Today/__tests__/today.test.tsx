@@ -71,6 +71,7 @@ const profile = (over: Partial<Profile> = {}): Profile => ({
   created_at: '',
   updated_at: '',
   last_active_at: '',
+  inactivity_notice_at: null,
   ...over,
 });
 
@@ -173,7 +174,7 @@ describe('Today: calorie numbers', () => {
     });
     const user = userEvent.setup();
     renderToday();
-    expect(await screen.findByTestId('logged-summary')).toHaveTextContent('1 food logged');
+    await waitFor(() => expect(screen.getByTestId('logged-summary')).toHaveTextContent('1 food logged'));
     expect(screen.getByTestId('macro-summary')).toHaveTextContent('Protein 7 g');
     expect(screen.getByText('Dal')).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/kcal|calori/i);

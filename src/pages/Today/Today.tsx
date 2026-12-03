@@ -68,8 +68,9 @@ function TodayBody({
   const rows = useMemo(() => logs.data ?? [], [logs.data]);
   const totals = useMemo(() => dayTotals(rows), [rows]);
   const t = target.data;
-  // A hidden target (or any safety flag) means no calorie number is shown or asked for.
-  const hideKcal = flagged || t?.hidden === true;
+  // A hidden target (or any safety flag) means no calorie number is shown or asked for. While the
+  // target is still unknown (loading or failed) we hide too, so a hidden target never flashes a number.
+  const hideKcal = flagged || t === undefined || t?.hidden === true;
   const showTarget = !hideKcal && t !== null && t !== undefined && t.kcal !== null;
 
   const onAdd = (meal: Meal, food: FoodCandidate, c: QtyChoice) => {

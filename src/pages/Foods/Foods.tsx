@@ -40,7 +40,7 @@ function FoodsBody({
 }) {
   const toast = useToast();
   const target = useTarget(localToday(timezone));
-  const hideKcal = flagged || target.data?.hidden === true;
+  const hideKcal = flagged || target.data === undefined || target.data?.hidden === true;
   const foods = useUserFoods();
   const { remove } = useUserFoodMutations();
   const [creating, setCreating] = useState(false);
