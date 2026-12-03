@@ -31,7 +31,7 @@
 | T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
 | T-27 | Migrate old data | — | — | SKIPPED (start fresh) |
 | T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
-| T-30 | USDA ingredient import | AI | T-07 | REVIEW |
+| T-30 | USDA ingredient import | AI | T-07 | DONE — SR Legacy seed (6637 foods), source_type + usda_fdc_id; merge 45236cf |
 | T-31 | DB + logic: recipes | AI | T-07, T-12 | DONE |
 | T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | TODO |
 | T-29 | Release check (E2E, Lighthouse, parity) | Reviewer | all (incl. T-30–T-32) | TODO |
