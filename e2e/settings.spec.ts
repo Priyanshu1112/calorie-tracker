@@ -19,6 +19,8 @@ async function onboardAndOpenSettings(page: Page, flag?: string): Promise<string
   if (error) throw error;
   await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
   await expect(page).toHaveURL(/\/onboarding$/);
+  await page.getByLabel('I am 18 or older and agree').check();
+  await page.getByRole('button', { name: 'Agree and continue' }).click();
   await page.getByLabel('Date of birth').fill(dobYearsAgo(25));
   await page.getByLabel('Sex').selectOption('male');
   await page.getByLabel('Height (cm)').fill('180');
@@ -38,7 +40,9 @@ async function onboardAndOpenSettings(page: Page, flag?: string): Promise<string
 }
 
 test.describe('settings', () => {
-  test('override 1000 kcal is clamped by the 25% deficit cap and the limit is shown', async ({ page }) => {
+  test('override 1000 kcal is clamped by the 25% deficit cap and the limit is shown', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     const userId = await onboardAndOpenSettings(page);
     try {

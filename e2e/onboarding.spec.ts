@@ -24,6 +24,8 @@ async function signUp(page: Page): Promise<string> {
 }
 
 async function fillBasics(page: Page, dob: string) {
+  await page.getByLabel('I am 18 or older and agree').check();
+  await page.getByRole('button', { name: 'Agree and continue' }).click();
   await page.getByLabel('Date of birth').fill(dob);
   await page.getByLabel('Sex').selectOption('male');
   await page.getByLabel('Height (cm)').fill('180');

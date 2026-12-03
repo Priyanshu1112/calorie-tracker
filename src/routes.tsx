@@ -1,12 +1,20 @@
-import { lazy, Suspense } from 'react';
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useState } from 'react';
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { saveConsent } from './api/profiles';
 import AppShell from './components/AppShell';
+import { useToast } from './components/Toast';
+import { CONSENT_VERSION, needsConsent } from './legal/version';
 import { useProfile } from './hooks/useProfile';
 import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
 import Weight from './pages/Weight/Weight';
+import Disclaimer from './pages/Legal/Disclaimer';
+import Privacy from './pages/Legal/Privacy';
+import Terms from './pages/Legal/Terms';
 import Onboarding from './pages/Onboarding/Onboarding';
+import StepConsent from './pages/Onboarding/StepConsent';
 import Settings from './pages/Settings/Settings';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
@@ -31,13 +39,58 @@ function RequireSession() {
   return <Outlet />;
 }
 
+// Asks for consent again, before anything else, when the legal text changed.
+function ReConsent({ userId }: { userId: string }) {
+  const toast = useToast();
+  const queryClient = useQueryClient();
+  const [value, setValue] = useState({ agreed: false, reminders: false });
+  const [saving, setSaving] = useState(false);
+
+  async function agree() {
+    setSaving(true);
+    try {
+      const { error } = await saveConsent(userId, CONSENT_VERSION);
+      if (error) {
+        toast.show("Couldn't save. Check internet and try again.", 'error');
+        return;
+      }
+      await queryClient.invalidateQueries({ queryKey: ['profile', userId] });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-4 text-text dark:text-text-dark">
+      <StepConsent
+        value={value}
+        onChange={(patch) => setValue((v) => ({ ...v, ...patch }))}
+        onNext={() => void agree()}
+        saving={saving}
+        intro="Our privacy policy or terms changed. Please read and agree again to keep using the app."
+      />
+      <Link to="/settings/delete-account" className="min-h-[44px] text-sm underline">
+        I do not agree: delete my account
+      </Link>
+    </main>
+  );
+}
+
 function RequireProfile() {
   const { session } = useSession();
+  const { pathname } = useLocation();
   const { data: profile, isPending, isError } = useProfile(session?.user.id);
   if (isPending) return <Loading />;
   if (isError)
     return <p className="p-4">Couldn't load your profile. Check internet and refresh.</p>;
   if (!profile) return <Navigate to="/onboarding" replace />;
+  if (
+    session &&
+    needsConsent(profile.consent_version) &&
+    !pathname.startsWith('/settings/delete-account')
+  ) {
+    return <ReConsent userId={session.user.id} />;
+  }
   return <Outlet />;
 }
 
@@ -71,6 +124,9 @@ export function AppRoutes() {
           }
         />
       )}
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/disclaimer" element={<Disclaimer />} />
       <Route element={<RequireSession />}>
         <Route path="/onboarding" element={<OnboardingGate />} />
         <Route element={<RequireProfile />}>
@@ -80,6 +136,11 @@ export function AppRoutes() {
             <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<Placeholder title="Check-in" />} />
             <Route path="/settings" element={<Settings />} />
+            {/* Placeholder until the delete flow (T-22). */}
+            <Route
+              path="/settings/delete-account"
+              element={<Placeholder title="Delete account" />}
+            />
           </Route>
         </Route>
       </Route>

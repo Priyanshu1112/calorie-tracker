@@ -13,7 +13,10 @@ import { ageOn, isValidDateString, localToday } from '../../lib/dates';
 import { UNDER_18_MESSAGE, validateOnboarding } from '../../lib/safety';
 import type { Goal, Sex } from '../../lib/safety';
 import type { Activity, PhysiqueGoal } from '../../lib/targets';
+import { CONSENT_VERSION } from '../../legal/version';
 import StepBasics from './StepBasics';
+import StepConsent from './StepConsent';
+import type { ConsentState } from './StepConsent';
 import StepDiet from './StepDiet';
 import StepGoal from './StepGoal';
 import StepResult from './StepResult';
@@ -97,7 +100,7 @@ export function validateGoal(f: OnboardingForm, today: string): FormErrors {
   return errors;
 }
 
-const STEPS = ['Basics', 'Goal', 'Diet', 'Safety', 'Result'] as const;
+const STEPS = ['Consent', 'Basics', 'Goal', 'Diet', 'Safety', 'Result'] as const;
 
 function browserTimezone(): string {
   try {
@@ -139,6 +142,7 @@ export default function Onboarding() {
   const [saving, setSaving] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [target, setTarget] = useState<Target | null>(null);
+  const [consent, setConsent] = useState<ConsentState>({ agreed: false, reminders: false });
 
   const today = validTimezone(form.timezone) ? localToday(form.timezone) : localToday('UTC');
   const update = (patch: Partial<OnboardingForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -151,7 +155,7 @@ export default function Onboarding() {
 
   function next() {
     const found =
-      step === 0 ? validateBasics(form, today) : step === 1 ? validateGoal(form, today) : {};
+      step === 1 ? validateBasics(form, today) : step === 2 ? validateGoal(form, today) : {};
     setErrors(found);
     if (found.dob === UNDER_18_MESSAGE) {
       setBlocked(true);
@@ -176,11 +180,13 @@ export default function Onboarding() {
         timezone: form.timezone,
         waist_cm: form.waistCm.trim() === '' ? null : Number(form.waistCm),
         safety_flags: form.flags,
+        consent_version: CONSENT_VERSION,
+        consent_at: new Date().toISOString(),
       });
       if (pErr) {
         if (isUnder18Error(pErr)) {
           setBlocked(true);
-          setStep(0);
+          setStep(1);
         } else {
           toast.show("Couldn't save. Check internet and try again.", 'error');
         }
@@ -197,7 +203,7 @@ export default function Onboarding() {
         return;
       }
       setTarget(res.data.target);
-      setStep(4);
+      setStep(5);
     } finally {
       setSaving(false);
     }
@@ -226,18 +232,32 @@ export default function Onboarding() {
           <p role="alert" className="text-base">
             {UNDER_18_MESSAGE}
           </p>
-          <Button variant="secondary" onClick={back}>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setErrors({});
+              setBlocked(false);
+              setStep(1);
+            }}
+          >
             Back
           </Button>
         </section>
       ) : (
         <>
-          {step === 0 && <StepBasics form={form} errors={errors} update={update} onNext={next} />}
-          {step === 1 && (
+          {step === 0 && (
+            <StepConsent
+              value={consent}
+              onChange={(patch) => setConsent((c) => ({ ...c, ...patch }))}
+              onNext={() => setStep(1)}
+            />
+          )}
+          {step === 1 && <StepBasics form={form} errors={errors} update={update} onNext={next} />}
+          {step === 2 && (
             <StepGoal form={form} errors={errors} update={update} onNext={next} onBack={back} />
           )}
-          {step === 2 && <StepDiet form={form} update={update} onNext={next} onBack={back} />}
-          {step === 3 && (
+          {step === 3 && <StepDiet form={form} update={update} onNext={next} onBack={back} />}
+          {step === 4 && (
             <StepSafety
               form={form}
               update={update}
@@ -246,7 +266,7 @@ export default function Onboarding() {
               onBack={back}
             />
           )}
-          {step === 4 && target && <StepResult target={target} onStart={() => void finish()} />}
+          {step === 5 && target && <StepResult target={target} onStart={() => void finish()} />}
         </>
       )}
       <Disclaimer />

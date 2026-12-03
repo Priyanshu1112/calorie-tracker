@@ -19,3 +19,11 @@ export async function touchActive(userId: string) {
     .update({ last_active_at: new Date().toISOString() })
     .eq('user_id', userId);
 }
+
+// Records consent for the current legal text version. consent_at is an instant, not a day.
+export async function saveConsent(userId: string, version: string) {
+  return supabase
+    .from('profiles')
+    .update({ consent_version: version, consent_at: new Date().toISOString() })
+    .eq('user_id', userId);
+}
