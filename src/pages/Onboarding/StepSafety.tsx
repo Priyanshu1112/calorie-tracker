@@ -2,7 +2,7 @@ import { Button } from '../../components/Button';
 import type { SafetyFlag } from './Onboarding';
 import type { StepProps } from './StepBasics';
 
-const OPTIONS: { value: SafetyFlag; label: string }[] = [
+export const SAFETY_OPTIONS: { value: SafetyFlag; label: string }[] = [
   { value: 'medical', label: 'I have a medical condition affecting diet/exercise' },
   { value: 'pregnancy', label: 'I am pregnant or breastfeeding' },
   { value: 'eating_disorder', label: 'I have or had an eating disorder' },
@@ -33,7 +33,7 @@ export default function StepSafety({
       </p>
       <fieldset className="flex flex-col gap-2">
         <legend className="sr-only">Safety questions</legend>
-        {OPTIONS.map((o) => (
+        {SAFETY_OPTIONS.map((o) => (
           <label
             key={o.value}
             className="flex min-h-[44px] items-center gap-3 rounded-card bg-surface p-3 dark:bg-surface-dark"

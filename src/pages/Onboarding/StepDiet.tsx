@@ -3,14 +3,14 @@ import { Select } from '../../components/Select';
 import type { DietType } from './Onboarding';
 import type { StepProps } from './StepBasics';
 
-const DIETS: { value: DietType; label: string }[] = [
+export const DIETS: { value: DietType; label: string }[] = [
   { value: 'veg', label: 'Vegetarian' },
   { value: 'egg', label: 'Eggetarian' },
   { value: 'nonveg', label: 'Non-vegetarian' },
   { value: 'jain', label: 'Jain' },
 ];
 
-const ALLERGIES = [
+export const ALLERGIES = [
   { value: 'milk', label: 'Milk' },
   { value: 'peanut', label: 'Peanut' },
   { value: 'gluten', label: 'Gluten' },
