@@ -15,6 +15,13 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-IN');
 
 // Plain-English text for the limit the function applied. The last code in clampedBy is the one
 // that decided the final number (floor and BMI rule only raise kcal), so it names the sentence.
+const LIMIT_NAMES: Record<string, string> = {
+  FLOOR: 'minimum safe calories',
+  MAX_DEFICIT: 'maximum 25% deficit',
+  MAX_SURPLUS: 'maximum +500 surplus',
+  LOW_BMI_NO_DEFICIT: 'no deficit below BMI 18.5',
+};
+
 export function clampMessage(kcal: number, clampedBy: readonly string[]): string | null {
   const last = clampedBy[clampedBy.length - 1];
   if (last === undefined) return null;
@@ -29,7 +36,7 @@ export function clampMessage(kcal: number, clampedBy: readonly string[]): string
           : last === 'LOW_BMI_NO_DEFICIT'
             ? `Your BMI is under 18.5, so we won't go below your maintenance calories (${k}).`
             : `We adjusted your number to ${k}.`;
-  return `${text} Limit applied: ${clampedBy.join(', ')}.`;
+  return `${text} Limit applied: ${clampedBy.map((c) => LIMIT_NAMES[c] ?? 'safety limit').join(', ')}.`;
 }
 
 // Whole kcal number above 0; the targets function then applies the hard safety limits.

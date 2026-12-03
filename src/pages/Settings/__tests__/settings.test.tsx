@@ -70,17 +70,20 @@ beforeEach(() => {
 describe('clampMessage', () => {
   it('names the floor and the limit code', () => {
     expect(clampMessage(1655, ['FLOOR'])).toBe(
-      'Minimum safe calories for you is 1,655. Limit applied: FLOOR.',
+      'Minimum safe calories for you is 1,655. Limit applied: minimum safe calories.',
     );
   });
   it('names the deficit and surplus caps', () => {
-    expect(clampMessage(1924, ['MAX_DEFICIT'])).toContain('MAX_DEFICIT');
+    expect(clampMessage(1924, ['MAX_DEFICIT'])).toContain('Limit applied: maximum 25% deficit.');
+    expect(clampMessage(3065, ['MAX_SURPLUS'])).toContain('maximum +500 surplus');
+    expect(clampMessage(2400, ['LOW_BMI_NO_DEFICIT'])).toContain('Limit applied: no deficit below BMI 18.5.');
+    expect(clampMessage(2400, ['UNKNOWN'])).toContain('Limit applied: safety limit.');
     expect(clampMessage(3065, ['MAX_SURPLUS'])).toContain('3,065');
   });
   it('lists every code and describes the last one', () => {
     const m = clampMessage(1655, ['MAX_DEFICIT', 'FLOOR']);
     expect(m).toContain('Minimum safe calories');
-    expect(m).toContain('Limit applied: MAX_DEFICIT, FLOOR.');
+    expect(m).toContain('Limit applied: maximum 25% deficit, minimum safe calories.');
   });
   it('is null when nothing was clamped', () => {
     expect(clampMessage(2200, [])).toBeNull();

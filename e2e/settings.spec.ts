@@ -48,7 +48,7 @@ test.describe('settings', () => {
       await expect(page.getByTestId('clamp-message')).toContainText(
         'Minimum safe calories for you is 1,655.',
       );
-      await expect(page.getByTestId('clamp-message')).toContainText('FLOOR');
+      await expect(page.getByTestId('clamp-message')).toContainText('minimum safe calories');
       await expect(page.getByTestId('settings-kcal')).toHaveText('1655');
       await expect(page.getByText('Source: Set by you')).toBeVisible();
       await page.screenshot({
