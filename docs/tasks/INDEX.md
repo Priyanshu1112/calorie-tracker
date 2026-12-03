@@ -33,7 +33,7 @@
 | T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
 | T-30 | USDA ingredient import | AI | T-07 | DONE — SR Legacy seed (6637 foods), source_type + usda_fdc_id; merge 45236cf |
 | T-31 | DB + logic: recipes | AI | T-07, T-12 | DONE |
-| T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | REVIEW |
+| T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | DONE — recipe builder UI: editor, oil step, My recipes tab, USDA/Recipe badges (merge ec75b3f) |
 | T-29 | Release check (E2E, Lighthouse, parity) | Reviewer | all (incl. T-30–T-32) | TODO |
 
 v0.2 (Training) cards will be written after v0.1 ships, from PLAN.md §4 v0.2.
