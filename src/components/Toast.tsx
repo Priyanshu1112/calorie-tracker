@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useAnime } from '../anime/AnimeContext';
+import type { SakugaToastElement } from '../vendor/sakuga-vfx/sakuga.d.ts';
 
 export type ToastKind = 'info' | 'success' | 'error';
 
@@ -27,14 +29,25 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
   const timers = useRef<number[]>([]);
+  const anime = useAnime();
+  const animeToast = anime.on && anime.ready;
+  const sakugaRef = useRef<SakugaToastElement>(null);
 
-  const show = useCallback((message: string, kind: ToastKind = 'info') => {
-    const id = nextId.current++;
-    setItems((prev) => [...prev, { id, message, kind }]);
-    timers.current.push(
-      window.setTimeout(() => setItems((prev) => prev.filter((t) => t.id !== id)), HIDE_AFTER_MS),
-    );
-  }, []);
+  const show = useCallback(
+    (message: string, kind: ToastKind = 'info') => {
+      // Anime mode: only success toasts are celebrated; errors and info stay plain.
+      if (animeToast && kind === 'success' && sakugaRef.current) {
+        sakugaRef.current.show(message);
+        return;
+      }
+      const id = nextId.current++;
+      setItems((prev) => [...prev, { id, message, kind }]);
+      timers.current.push(
+        window.setTimeout(() => setItems((prev) => prev.filter((t) => t.id !== id)), HIDE_AFTER_MS),
+      );
+    },
+    [animeToast],
+  );
 
   useEffect(() => {
     const pending = timers.current;
@@ -44,6 +57,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ show }}>
       {children}
+      {animeToast && (
+        <sakuga-toast
+          ref={sakugaRef}
+          style={{
+            position: 'fixed',
+            left: '50%',
+            bottom: 80,
+            translate: '-50% 0',
+            zIndex: 50,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
       <div
         aria-live="polite"
         className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4"

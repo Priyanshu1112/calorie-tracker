@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FoodLog } from '../../api/foodLogs';
+import { SfxWord } from '../../anime/SfxWord';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Disclaimer } from '../../components/Disclaimer';
@@ -58,6 +59,8 @@ function TodayBody({
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const [editing, setEditing] = useState<FoodLog | null>(null);
   const [editQty, setEditQty] = useState(1);
+  // Counter: each logged food mounts a fresh "LOGGED!" word (it draws only in Anime mode).
+  const [loggedCount, setLoggedCount] = useState(0);
 
   const logs = useFoodLogs(date);
   const target = useTarget(date);
@@ -92,7 +95,10 @@ function TodayBody({
         // Only verified shared foods count as verified (no tick on estimates or own foods).
         unverified: !(food.kind === 'food' && food.verified),
       },
-      { onError: () => toast.show(SAVE_ERROR, 'error') },
+      {
+        onSuccess: () => setLoggedCount((n) => n + 1),
+        onError: () => toast.show(SAVE_ERROR, 'error'),
+      },
     );
   };
 
@@ -115,7 +121,10 @@ function TodayBody({
         carbs_g: 0,
         unverified: true,
       },
-      { onError: () => toast.show(SAVE_ERROR, 'error') },
+      {
+        onSuccess: () => setLoggedCount((n) => n + 1),
+        onError: () => toast.show(SAVE_ERROR, 'error'),
+      },
     );
   };
 
@@ -272,6 +281,8 @@ function TodayBody({
           </div>
         )}
       </BottomSheet>
+
+      {loggedCount > 0 && <SfxWord key={loggedCount} text="LOGGED!" />}
 
       <footer className="pb-4 text-center">
         <Disclaimer />
