@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
 
 const SHOT = 'docs/tasks/reports/screens/T-22';
@@ -19,7 +19,7 @@ async function sha256Hex(text: string): Promise<string> {
 }
 
 async function onboard(page: Page, email: string) {
-  await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+  await page.goto(await loginLink(email, callbackUrl()));
   await expect(page).toHaveURL(/\/onboarding$/);
   await page.getByLabel('I am 18 or older and agree').check();
   await page.getByRole('button', { name: 'Agree and continue' }).click();
@@ -120,7 +120,7 @@ test.describe('data rights', () => {
       expect(logged).toHaveLength(1);
 
       // Same email again: a brand-new, empty account that has to onboard.
-      await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+      await page.goto(await loginLink(email, callbackUrl()));
       await expect(page).toHaveURL(/\/onboarding$/);
       const { data: users } = await admin.auth.admin.listUsers({ perPage: 1000 });
       const fresh = users.users.find((u) => u.email === email);

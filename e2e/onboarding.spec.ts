@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
 
 const SHOT = 'docs/tasks/reports/screens/T-15';
@@ -18,7 +18,7 @@ async function signUp(page: Page): Promise<string> {
   const email = `onb-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.test`;
   const { data, error } = await adminClient().auth.admin.createUser({ email, email_confirm: true });
   if (error) throw error;
-  await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+  await page.goto(await loginLink(email, callbackUrl()));
   await expect(page).toHaveURL(/\/onboarding$/);
   return data.user.id;
 }

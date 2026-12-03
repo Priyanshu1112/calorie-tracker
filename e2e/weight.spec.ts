@@ -1,6 +1,6 @@
 import { CONSENT_VERSION } from '../src/legal/version';
 import { test, expect } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { addDays, localToday } from '../src/lib/dates';
 
 const SHOT = 'docs/tasks/reports/screens/T-19';
@@ -36,7 +36,7 @@ test('weight: add 3, edit one, delete one, chart renders', async ({ page }) => {
 
     await page.setViewportSize({ width: 360, height: 800 });
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+    await page.goto(await loginLink(email, callbackUrl()));
     await expect(page).toHaveURL(/\/today$/);
     await page.goto('/weight');
 

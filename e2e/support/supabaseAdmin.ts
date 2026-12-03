@@ -1,5 +1,6 @@
 // TEST ONLY. Never import from src/. Uses the local service_role key.
 import { createClient } from '@supabase/supabase-js';
+import { test } from '@playwright/test';
 
 export function adminClient() {
   const url = process.env.VITE_SUPABASE_URL;
@@ -18,4 +19,11 @@ export async function loginLink(email: string, redirectTo?: string): Promise<str
   });
   if (error) throw error;
   return data.properties.action_link;
+}
+
+/** Magic-link redirect on whatever origin Playwright's baseURL points at (no hardcoded port). */
+export function callbackUrl(): string {
+  const base = test.info().project.use.baseURL;
+  if (!base) throw new Error('Playwright baseURL is not set');
+  return `${base}/auth/callback`;
 }

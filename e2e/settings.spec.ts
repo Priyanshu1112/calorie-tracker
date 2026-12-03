@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
 
 // Today's local date minus `years`, same month/day (29 Feb -> 28 Feb).
@@ -17,7 +17,7 @@ async function onboardAndOpenSettings(page: Page, flag?: string): Promise<string
   const email = `set-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.test`;
   const { data, error } = await adminClient().auth.admin.createUser({ email, email_confirm: true });
   if (error) throw error;
-  await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+  await page.goto(await loginLink(email, callbackUrl()));
   await expect(page).toHaveURL(/\/onboarding$/);
   await page.getByLabel('I am 18 or older and agree').check();
   await page.getByRole('button', { name: 'Agree and continue' }).click();

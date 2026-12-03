@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { CONSENT_VERSION } from '../src/legal/version';
 
 const SHOT = 'docs/tasks/reports/screens/T-23';
@@ -33,7 +33,7 @@ test.describe('consent and legal pages', () => {
     await page.emulateMedia({ colorScheme: 'dark' });
     const { email, id } = await signUp();
     try {
-      await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+      await page.goto(await loginLink(email, callbackUrl()));
       await expect(page).toHaveURL(/\/onboarding$/);
       await expect(page.getByRole('heading', { name: 'Your data and consent' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Agree and continue' })).toBeDisabled();
@@ -64,7 +64,7 @@ test.describe('consent and legal pages', () => {
         consent_at: new Date().toISOString(),
       });
       if (error) throw error;
-      await page.goto(await loginLink(email, 'http://localhost:4173/auth/callback'));
+      await page.goto(await loginLink(email, callbackUrl()));
       await expect(page.getByRole('heading', { name: 'Your data and consent' })).toBeVisible();
       await page.getByLabel('I am 18 or older and agree').check();
       await page.getByRole('button', { name: 'Agree and continue' }).click();

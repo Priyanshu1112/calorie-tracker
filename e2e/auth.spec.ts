@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { adminClient, loginLink } from './support/supabaseAdmin';
+import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 
 test('logged-out user is sent to /login', async ({ page }) => {
   await page.goto('/today');
@@ -13,7 +13,7 @@ test('magic link without a profile lands on /onboarding', async ({ page }) => {
   const { data, error } = await admin.auth.admin.createUser({ email, email_confirm: true });
   if (error) throw error;
   try {
-    const link = await loginLink(email, 'http://localhost:4173/auth/callback');
+    const link = await loginLink(email, callbackUrl());
     await page.goto(link);
     await expect(page).toHaveURL(/\/onboarding$/);
   } finally {
