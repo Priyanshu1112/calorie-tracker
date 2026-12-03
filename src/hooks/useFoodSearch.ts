@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { searchFoods, searchUserFoods } from '../api/foods';
 import type { UserFood } from '../api/foods';
-import { parsePortions, searchWords, toPrefixQuery } from '../lib/foodSearch';
+import { candidateFromFood, candidateFromUserFood } from '../lib/fastLog';
+import { searchWords, toPrefixQuery } from '../lib/foodSearch';
 import type { FoodCandidate } from '../lib/foodSearch';
 
 export const SEARCH_DEBOUNCE_MS = 250;
@@ -33,35 +34,8 @@ export function useFoodSearch(text: string, dietType: string) {
       ]);
       if (mine.error) throw mine.error;
       if (shared.error) throw shared.error;
-      const own: FoodCandidate[] = ((mine.data ?? []) as UserFood[]).map((f) => ({
-        kind: 'user',
-        id: f.id,
-        name: f.name,
-        name_hi: f.name_hi,
-        per100: {
-          kcal: f.kcal_100g,
-          protein_g: f.protein_100g,
-          fat_g: f.fat_100g,
-          carbs_g: f.carbs_100g,
-        },
-        portions: parsePortions(f.portions),
-        verified: false,
-      }));
-      const common: FoodCandidate[] = (shared.data ?? []).map((f) => ({
-        kind: 'food',
-        id: f.id,
-        name: f.name,
-        name_hi: f.name_hi,
-        per100: {
-          kcal: f.kcal_100g,
-          protein_g: f.protein_100g,
-          fat_g: f.fat_100g,
-          carbs_g: f.carbs_100g,
-        },
-        portions: parsePortions(f.portions),
-        verified: f.verified,
-        estimated: !f.verified && f.source.startsWith('Estimated'),
-      }));
+      const own = ((mine.data ?? []) as UserFood[]).map(candidateFromUserFood);
+      const common = (shared.data ?? []).map(candidateFromFood);
       return [...own, ...common];
     },
   });

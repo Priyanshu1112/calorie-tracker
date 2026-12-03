@@ -186,11 +186,12 @@ interface FoodRowLike {
   fat_100g: number;
   carbs_100g: number;
   portions: unknown;
+  fiber_100g?: number | null;
 }
 
 /** A `foods` row as a candidate. Verified only when the row is verified. */
 export function candidateFromFood(
-  f: FoodRowLike & { verified: boolean; source: string },
+  f: FoodRowLike & { verified: boolean; source: string; source_type?: string },
 ): FoodCandidate {
   return {
     kind: 'food',
@@ -206,11 +207,15 @@ export function candidateFromFood(
     portions: parsePortions(f.portions),
     verified: f.verified,
     estimated: !f.verified && f.source.startsWith('Estimated'),
+    sourceType: f.source_type,
+    fiber100: f.fiber_100g ?? undefined,
   };
 }
 
 /** A `user_foods` row as a candidate (never verified). */
-export function candidateFromUserFood(f: FoodRowLike): FoodCandidate {
+export function candidateFromUserFood(
+  f: FoodRowLike & { recipe_id?: string | null },
+): FoodCandidate {
   return {
     kind: 'user',
     id: f.id,
@@ -224,6 +229,8 @@ export function candidateFromUserFood(f: FoodRowLike): FoodCandidate {
     },
     portions: parsePortions(f.portions),
     verified: false,
+    recipe: f.recipe_id != null,
+    fiber100: f.fiber_100g ?? undefined,
   };
 }
 

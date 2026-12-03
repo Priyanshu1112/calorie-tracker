@@ -33,6 +33,7 @@ export async function searchFoods(prefixQuery: string, dietType: string, limit =
   return { data: rows, error: null };
 }
 
+// `select('*')` includes `recipe_id`, which marks foods made by the recipe builder ("Recipe" badge).
 // The user's own foods (always shown, whatever their diet tags). `words` come from searchWords(),
 // so they hold only letters and digits and cannot break the PostgREST filter syntax.
 export async function searchUserFoods(words: string[], limit = 25) {

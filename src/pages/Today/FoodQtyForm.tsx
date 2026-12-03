@@ -30,6 +30,7 @@ export function FoodQtyForm({
   onSubmit,
   onBack,
   initial,
+  preferredUnit,
   hideKcal = false,
   submitLabel = 'Add',
 }: {
@@ -38,6 +39,8 @@ export function FoodQtyForm({
   onBack: () => void;
   /** Prefill (Recent tab): the qty and unit used last time, if this food still offers that unit. */
   initial?: { qty: number; unit: string };
+  /** Unit selected first when the food offers it and there is no prefill. */
+  preferredUnit?: string;
   /** Safety-flagged users never see calorie numbers. */
   hideKcal?: boolean;
   submitLabel?: string;
@@ -47,7 +50,8 @@ export function FoodQtyForm({
     initial && units.some((u) => u === initial.unit)
       ? { unit: initial.unit, qty: initial.qty }
       : null;
-  const firstUnit = prefill?.unit ?? units.find((u) => u !== 'g') ?? 'g';
+  const preferred = preferredUnit && units.some((u) => u === preferredUnit) ? preferredUnit : null;
+  const firstUnit = prefill?.unit ?? preferred ?? units.find((u) => u !== 'g') ?? 'g';
   const [unit, setUnit] = useState<string>(firstUnit);
   const [qty, setQty] = useState(prefill?.qty ?? stepperFor(firstUnit).start);
   const lim = stepperFor(unit);
