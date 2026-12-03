@@ -18,6 +18,7 @@ import Privacy from './pages/Legal/Privacy';
 import Terms from './pages/Legal/Terms';
 import Onboarding from './pages/Onboarding/Onboarding';
 import StepConsent from './pages/Onboarding/StepConsent';
+import Anime from './pages/Settings/Anime';
 import DeleteAccount, { Goodbye } from './pages/Settings/DeleteAccount';
 import ExportData from './pages/Settings/ExportData';
 import Reminders from './pages/Settings/Reminders';
@@ -135,6 +136,7 @@ export function AppRoutes() {
             <Route path="/checkin" element={<CheckIn />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/settings/export" element={<ExportData />} />
+            <Route path="/settings/anime" element={<Anime />} />
             <Route path="/settings/reminders" element={<Reminders />} />
             <Route path="/settings/delete-account" element={<DeleteAccount />} />
           </Route>

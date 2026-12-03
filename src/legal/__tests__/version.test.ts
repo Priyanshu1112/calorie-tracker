@@ -12,7 +12,10 @@ describe('needsConsent', () => {
     expect(needsConsent(undefined)).toBe(true);
     expect(needsConsent('')).toBe(true);
   });
+  it('asks again for the previous version', () => {
+    expect(needsConsent('2026-12-v1')).toBe(true);
+  });
   it('uses the agreed version string', () => {
-    expect(CONSENT_VERSION).toBe('2026-12-v1');
+    expect(CONSENT_VERSION).toBe('2026-12-v2');
   });
 });

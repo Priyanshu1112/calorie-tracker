@@ -21,6 +21,12 @@ export default function Privacy() {
         <li>
           Your food logs, weights and measurements, to show your progress and weekly check-ins.
         </li>
+        <li>
+          If you turn on Anime mode: the avatar features you pick (skin tone, hair, face shape,
+          beard, glasses) and your avatar settings. A selfie, if you use one, is read only on your
+          phone and is never uploaded or stored. This data is included in your export and deleted
+          with your account.
+        </li>
         <li>If you opt in, a daily reminder notification. You can turn it off at any time.</li>
         <li>Error reports that contain no personal data, so we can fix bugs.</li>
       </ul>
