@@ -59,7 +59,7 @@ PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v
 | T-51 | PAR-Q style screen (gate before training) | AI | T-50 | DONE — PAR-Q screen + training gate, grants hardening 0014/0015 (f0c1c23) |
 | T-52 | Exercise library (~60, own words) + 4 fixed templates | AI | T-50, T-42 | DONE — 63 exercises, 4 templates, volume rules, seed 0016 (398e9b3) |
 | T-53 | Logic: double progression, deload, PRs, start loads | AI | T-52 | DONE — progression, deload, Epley PRs, start loads (b9fb87e) |
-| T-54 | Pick template + workout logger + rest timer + last session | AI | T-51, T-52, T-53 | TODO |
+| T-54 | Pick template + workout logger + rest timer + last session | AI | T-51, T-52, T-53 | REVIEW |
 | T-55 | Progression/deload suggestions (Accept), PRs, measurements progress | AI | T-54, T-19 | TODO |
 | T-56 | Anime × training: PR burst + training consistency | AI | T-45, T-55 | DEFERRED (with T-45) |
 
