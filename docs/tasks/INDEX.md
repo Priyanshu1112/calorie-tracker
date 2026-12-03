@@ -22,7 +22,7 @@
 | T-17 | Today page + add food | AI | T-15, T-16 | DONE — Today page, add-food sheet, tiered search ranking, Estimated label (merge 3786061) |
 | T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | DONE — Recent, favourites, templates, copy yesterday, custom food, day complete, quick add; kcal hidden for flagged/hidden-target users (merge f750d60) |
 | T-19 | Weight page + chart | AI | T-08, T-11, T-13 | DONE — weight input, 30/90-day uPlot chart + EMA, weekly trend, measurements; merge 44b87b3 |
-| T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | REVIEW |
+| T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | DONE (ff3bc29) |
 | T-21 | Settings + target override | AI | T-15 | DONE |
 | T-22 | Export + delete account | AI | T-21 | DONE — export-data + delete-account Edge Functions (JWT-identified, service role server-only), deletion_log (sha256 hash only), CSV/JSON export UI, goodbye page (merge 45c3e26) |
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
