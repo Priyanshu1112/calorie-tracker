@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -7,10 +8,16 @@ import { useActiveProgram, useWeekSuggestions, useWorkoutSessions } from '../../
 import { useExercises } from '../../hooks/useExercises';
 import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
+import { useTrainingHistory } from '../../hooks/usePersonalRecords';
+import {
+  applyAccepted,
+  useAcceptedChanges,
+  useSaveProgression,
+} from '../../hooks/useTrainingSuggestions';
 import { useFinishSession, useLastSets, useSessionSets } from '../../hooks/useWorkout';
-import { weekStartMonday } from '../../lib/dates';
-import { TEMPLATES } from '../../lib/training';
-import type { Exercise, TemplateId } from '../../lib/training';
+import { localToday, weekStartMonday } from '../../lib/dates';
+import { progressionSuggestion, TEMPLATES } from '../../lib/training';
+import type { Exercise, Suggestion, TemplateId } from '../../lib/training';
 import { ExerciseCard } from './ExerciseCard';
 import { ExerciseInfo } from './ExerciseInfo';
 import { RestTimer } from './RestTimer';
@@ -37,7 +44,13 @@ export default function WorkoutLogger() {
   const day = template?.days.find((d) => d.key === workout?.day_key) ?? null;
   const weekStart = useMemo(() => (workout ? weekStartMonday(workout.date) : null), [workout]);
   const suggestions = useWeekSuggestions(userId, weekStart);
-  const ids = day ? day.slots.map((s) => s.exerciseId) : [];
+  const accepted = useAcceptedChanges(userId, program.data);
+  const trainingHistory = useTrainingHistory(userId);
+  const saveProgression = useSaveProgression(userId);
+  const qc = useQueryClient();
+  // Accepted harder_variant / add_set suggestions change the slot; nothing else does.
+  const slots = day ? day.slots.map((s) => applyAccepted(s, accepted.data ?? [])) : [];
+  const ids = slots.map((s) => s.exerciseId);
   const last = useLastSets(userId, ids, workout?.date);
   const sessionDates = useMemo(
     () => new Map((sessions.data ?? []).map((s) => [s.id, s.date])),
@@ -50,6 +63,8 @@ export default function WorkoutLogger() {
     exercises.isPending ||
     sets.isPending ||
     suggestions.isPending ||
+    accepted.isPending ||
+    trainingHistory.isPending ||
     last.isPending ||
     !profile;
   if (loading) return <p className="p-4">Loading…</p>;
@@ -70,8 +85,40 @@ export default function WorkoutLogger() {
   const allSets = sets.data;
   const deload = workout.deload;
 
+  // After finishing, suggest the next step per exercise (T-53 progressionSuggestion). Pending only.
+  function finishWorkout() {
+    if (!workout || !profile) return;
+    finish.mutate(workout, {
+      onSuccess: () => {
+        void qc.invalidateQueries({ queryKey: ['workoutSetsAll', userId] });
+        if (workout.deload) return;
+        const found: Suggestion[] = [];
+        for (const slot of slots) {
+          const ex = exercises.data?.get(slot.exerciseId);
+          const mine = allSets.filter((s) => s.exercise_id === slot.exerciseId);
+          if (!ex || mine.length === 0) continue;
+          const sug = progressionSuggestion(
+            {
+              date: workout.date,
+              exerciseId: ex.id,
+              sets: mine.map((s) => ({ kg: s.kg, reps: s.reps, warmup: s.warmup })),
+            },
+            slot,
+            ex,
+          );
+          if (sug.kind !== 'none') found.push(sug);
+        }
+        if (found.length > 0)
+          saveProgression.mutate({
+            weekStart: weekStartMonday(localToday(profile.timezone)),
+            suggestions: found,
+          });
+      },
+    });
+  }
+
   if (workout.finished_at !== null) {
-    const rows = day.slots.map((slot) => {
+    const rows = slots.map((slot) => {
       const mine = allSets.filter((s) => s.exercise_id === slot.exerciseId);
       return {
         id: slot.exerciseId,
@@ -113,7 +160,7 @@ export default function WorkoutLogger() {
         {deload ? 'Deload week. ' : ''}
         {STOP_RULE}
       </p>
-      {day.slots.map((slot) => {
+      {slots.map((slot) => {
         const ex = exercises.data.get(slot.exerciseId);
         if (!ex) return null;
         const lastSets = last.map.get(slot.exerciseId) ?? [];
@@ -129,12 +176,14 @@ export default function WorkoutLogger() {
             lastSets={lastSets}
             lastDate={lastDate}
             suggestions={suggestions.data ?? []}
+            history={trainingHistory.history.filter((h) => h.exerciseId === slot.exerciseId)}
+            date={workout.date}
             onRest={(seconds) => setRest({ key: Date.now(), seconds })}
             onInfo={setInfo}
           />
         );
       })}
-      <Button onClick={() => finish.mutate(workout)} loading={finish.isPending} needsInternet>
+      <Button onClick={finishWorkout} loading={finish.isPending} needsInternet>
         Finish workout
       </Button>
       <Disclaimer />

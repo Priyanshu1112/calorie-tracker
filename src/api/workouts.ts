@@ -104,3 +104,14 @@ export async function listAllSessions(userId: string) {
     .order('created_at')
     .returns<WorkoutSession[]>();
 }
+
+// All of the user's live sets (small list); with the sessions this builds the exercise history.
+export async function listAllSets(userId: string) {
+  return supabase
+    .from('workout_sets')
+    .select('*')
+    .eq('user_id', userId)
+    .is('deleted_at', null)
+    .order('set_index')
+    .returns<WorkoutSet[]>();
+}

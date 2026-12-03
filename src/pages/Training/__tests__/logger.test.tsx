@@ -17,6 +17,10 @@ const m = vi.hoisted(() => ({
   getActiveProgram: vi.fn(),
   listExercises: vi.fn(),
   listSuggestions: vi.fn(),
+  listAcceptedChanges: vi.fn(),
+  listAllSets: vi.fn(),
+  respondSuggestion: vi.fn(),
+  saveSuggestion: vi.fn(),
 }));
 vi.mock('../../../api/workouts', () => ({
   listAllSessions: m.listAllSessions,
@@ -25,6 +29,7 @@ vi.mock('../../../api/workouts', () => ({
   saveSet: m.saveSet,
   saveSession: m.saveSession,
   deleteSet: m.deleteSet,
+  listAllSets: m.listAllSets,
 }));
 vi.mock('../../../api/programs', () => ({
   getActiveProgram: m.getActiveProgram,
@@ -32,7 +37,12 @@ vi.mock('../../../api/programs', () => ({
   endProgram: vi.fn(),
 }));
 vi.mock('../../../api/exercises', () => ({ listExercises: m.listExercises }));
-vi.mock('../../../api/trainingSuggestions', () => ({ listSuggestions: m.listSuggestions }));
+vi.mock('../../../api/trainingSuggestions', () => ({
+  listSuggestions: m.listSuggestions,
+  listAcceptedChanges: m.listAcceptedChanges,
+  respondSuggestion: m.respondSuggestion,
+  saveSuggestion: m.saveSuggestion,
+}));
 vi.mock('../../../hooks/useSession', () => ({
   useSession: () => ({ session: { user: { id: 'u' } } }),
 }));
@@ -116,6 +126,8 @@ describe('WorkoutLogger', () => {
       error: null,
     });
     m.listSuggestions.mockResolvedValue({ data: [], error: null });
+    m.listAcceptedChanges.mockResolvedValue({ data: [], error: null });
+    m.listAllSets.mockResolvedValue({ data: [], error: null });
     m.lastSetsForExercise.mockResolvedValue({ data: [], error: null });
     m.saveSet.mockImplementation((row: Record<string, unknown>) =>
       Promise.resolve({ data: { ...row, deleted_at: null }, error: null }),
@@ -260,7 +272,8 @@ describe('program helpers', () => {
 
   it('nextDayIndex follows the last finished day and wraps', () => {
     const t = TEMPLATES.full_body_3;
-    const fin = (day_key: string, finished_at: string) => ({ day_key, finished_at }) as WorkoutSession;
+    const fin = (day_key: string, finished_at: string) =>
+      ({ day_key, finished_at }) as WorkoutSession;
     expect(nextDayIndex(t, [])).toBe(0);
     expect(nextDayIndex(t, [fin('fb_a', '2026-01-05T10:00:00Z')])).toBe(1);
     expect(

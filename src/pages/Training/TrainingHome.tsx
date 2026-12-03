@@ -14,11 +14,20 @@ import {
   useWeekSuggestions,
   useWorkoutSessions,
 } from '../../hooks/useProgram';
+import { useExercises } from '../../hooks/useExercises';
+import { useTrainingHistory } from '../../hooks/usePersonalRecords';
 import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
+import {
+  applyAccepted,
+  useAcceptedChanges,
+  useDeloadSuggestion,
+  useRespondSuggestion,
+} from '../../hooks/useTrainingSuggestions';
 import { localToday, weekStartMonday } from '../../lib/dates';
 import { TEMPLATES } from '../../lib/training';
 import type { TemplateId } from '../../lib/training';
+import { SUGGESTIONS_HEADER, SuggestionCard } from './SuggestionCard';
 
 export const SAFETY_LINE = 'Stop if you feel pain or dizziness.';
 export const START_LIGHT = 'Start light. Use the first two weeks to learn the movement.';
@@ -60,6 +69,19 @@ export default function TrainingHome() {
   const suggestions = useWeekSuggestions(userId, weekStart);
   const startSession = useStartSession(userId);
   const endProgram = useEndProgram(userId);
+  const exercises = useExercises();
+  const accepted = useAcceptedChanges(userId, program.data);
+  const respond = useRespondSuggestion(userId, weekStart ?? '');
+  const history = useTrainingHistory(userId);
+  useDeloadSuggestion({
+    userId,
+    program: program.data,
+    sessions: sessions.data,
+    history: history.history,
+    weekStart,
+    suggestions: suggestions.data,
+    ready: !history.isPending && !history.isError && !suggestions.isPending && !suggestions.isError,
+  });
 
   if (program.isPending || sessions.isPending || !profile || !today)
     return <p className="p-4">Loading…</p>;
@@ -76,6 +98,8 @@ export default function TrainingHome() {
     mine.filter((s) => s.finished_at !== null),
   );
   const nextDay = template.days[nextIndex] ?? template.days[0];
+  const week = programWeek(active.start_date, today);
+  const pending = (suggestions.data ?? []).filter((x) => x.status === 'pending');
   const showIntro = seen !== active.id && !introSeen(active.id);
 
   function dismissIntro() {
@@ -119,11 +143,36 @@ export default function TrainingHome() {
           </Button>
         </Card>
       )}
+      {pending.length > 0 && (
+        <section aria-label="Suggestions" className="flex flex-col gap-3">
+          <h2 className="text-xl font-semibold">{SUGGESTIONS_HEADER}</h2>
+          {pending.map((sg) => {
+            const slot = template.days
+              .flatMap((d) => d.slots)
+              .find((sl) => sl.exerciseId === sg.exercise_id);
+            const current = slot ? applyAccepted(slot, accepted.data ?? []) : null;
+            return (
+              <SuggestionCard
+                key={sg.id}
+                suggestion={sg}
+                exerciseName={
+                  exercises.data?.get(sg.exercise_id ?? '')?.name ?? sg.exercise_id ?? ''
+                }
+                toName={exercises.data?.get(sg.to_exercise_id ?? '')?.name}
+                repMax={slot?.repMax}
+                toSets={current ? current.sets + 1 : undefined}
+                deloadReason={week % 6 === 0 ? 'week6' : 'stalled'}
+                busy={respond.isPending && respond.variables?.id === sg.id}
+                onAccept={() => respond.mutate({ id: sg.id, status: 'accepted' })}
+                onDismiss={() => respond.mutate({ id: sg.id, status: 'dismissed' })}
+              />
+            );
+          })}
+        </section>
+      )}
       <Card className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold">{template.name}</h2>
-        <p className="text-sm text-muted dark:text-muted-dark">
-          Week {programWeek(active.start_date, today)}
-        </p>
+        <p className="text-sm text-muted dark:text-muted-dark">Week {week}</p>
         <ol className="mt-2 flex flex-col gap-1">
           {template.days.map((d, i) => (
             <li key={d.key} className={i === nextIndex ? 'font-semibold underline' : ''}>
@@ -147,6 +196,12 @@ export default function TrainingHome() {
           </Button>
         )
       )}
+      <Link
+        to="/training/progress"
+        className="flex min-h-[44px] items-center justify-center rounded-card border border-muted/40 bg-surface px-4 font-semibold text-text dark:bg-surface-dark dark:text-text-dark"
+      >
+        Progress
+      </Link>
       <Button variant="secondary" onClick={() => setConfirming(true)}>
         Change template
       </Button>
