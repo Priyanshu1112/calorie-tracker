@@ -38,7 +38,7 @@ async function onboardAndOpenSettings(page: Page, flag?: string): Promise<string
 }
 
 test.describe('settings', () => {
-  test('override 1000 kcal is clamped to the floor and the limit is shown', async ({ page }) => {
+  test('override 1000 kcal is clamped by the 25% deficit cap and the limit is shown', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     const userId = await onboardAndOpenSettings(page);
     try {
@@ -46,10 +46,11 @@ test.describe('settings', () => {
       await page.getByLabel('Your own calories (kcal a day)').fill('1000');
       await page.getByRole('button', { name: 'Set my own calories' }).click();
       await expect(page.getByTestId('clamp-message')).toContainText(
-        'Minimum safe calories for you is 1,655.',
+        'The biggest safe calorie cut for you gives 1,924.',
       );
-      await expect(page.getByTestId('clamp-message')).toContainText('minimum safe calories');
-      await expect(page.getByTestId('settings-kcal')).toHaveText('1655');
+      // applyLimits: ceil(TDEE 2565 x 0.75 = 1923.75) = 1924, above the floor max(BMR 1655, 1500).
+      await expect(page.getByTestId('clamp-message')).toContainText('maximum 25% deficit');
+      await expect(page.getByTestId('settings-kcal')).toHaveText('1924');
       await expect(page.getByText('Source: Set by you')).toBeVisible();
       await page.screenshot({
         path: 'docs/tasks/reports/screens/T-21-targets-360-light.png',

@@ -11,6 +11,7 @@ export async function currentTarget(date: string) {
     .lte('date_from', date)
     .is('deleted_at', null)
     .order('date_from', { ascending: false })
+    .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle<Target>();
 }
