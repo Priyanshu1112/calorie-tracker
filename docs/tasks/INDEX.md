@@ -43,8 +43,8 @@ PLAN.md §4 "Release v0.15". Optional, default off. T-28/T-29 (v0.1 deploy + rel
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-40 | DB + settings: anime_profiles, consent bump, export | AI | T-22, T-23 | DONE (Anime mode DB + settings, consent v2; merge bba7407) |
-| T-41 | Vendor Sakuga VFX controls (lazy, reduced-motion safe) + About page | AI | T-40 | REVIEW |
-| T-42 | Logic: progress → avatar body, ranks, aura (pure, shared) | AI | T-11 | REVIEW |
+| T-41 | Vendor Sakuga VFX controls (lazy, reduced-motion safe) + About page | AI | T-40 | DONE (button/tabs/toast/progress vendored lazy, excluded from precache, toggle dropped; merge 367e95f) |
+| T-42 | Logic: progress → avatar body, ranks, aura (pure, shared) | AI | T-11 | DONE (merge bbc3dbf) |
 | T-43 | Parametric SVG avatar + avatar editor | AI | T-40, T-42 | TODO |
 | T-44 | Selfie → avatar features on-device (MediaPipe; allowlist step) | AI | T-43 | TODO |
 | T-45 | Anime on Today + weekly training arc, ranks, aura, power-ups | AI | T-41, T-42, T-43 | TODO |
