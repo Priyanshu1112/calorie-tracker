@@ -24,7 +24,7 @@
 | T-19 | Weight page + chart | AI | T-08, T-11, T-13 | DONE — weight input, 30/90-day uPlot chart + EMA, weekly trend, measurements; merge 44b87b3 |
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
 | T-21 | Settings + target override | AI | T-15 | DONE |
-| T-22 | Export + delete account | AI | T-21 | REVIEW |
+| T-22 | Export + delete account | AI | T-21 | DONE — export-data + delete-account Edge Functions (JWT-identified, service role server-only), deletion_log (sha256 hash only), CSV/JSON export UI, goodbye page (merge 45c3e26) |
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
 | T-24 | Daily push reminder | AI | T-21 | TODO |
 | T-25 | PWA + offline read | AI | T-17 | TODO |
