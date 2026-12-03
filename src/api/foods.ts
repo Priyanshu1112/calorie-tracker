@@ -6,24 +6,39 @@ export type UserFood = Database['public']['Tables']['user_foods']['Row'];
 export type UserFoodInput = Omit<Database['public']['Tables']['user_foods']['Insert'], 'user_id'>;
 export type UserFoodUpdate = Omit<Database['public']['Tables']['user_foods']['Update'], 'user_id'>;
 
-// Full-text search on the generated `search` column ('simple' config, matches name and Hindi name).
-// Curated rows first, then USDA, then others. PostgREST cannot order by ts_rank, so ties are by name.
-// 'curated' < 'off' < 'usda' alphabetically, so USDA is moved ahead of 'off' after the query.
-const SOURCE_ORDER: Record<string, number> = { curated: 0, usda: 1, off: 2 };
+// Ranking is applied by the database BEFORE the row limit: curated rows are fetched first, then
+// USDA, then Open Food Facts, each tier ordered by name, until `limit` rows are collected.
+// (PostgREST cannot order by ts_rank or a CASE, so one limited query per tier keeps the best
+// matches from being cut off by a plain alphabetical LIMIT.) The diet filter (diet_tags contains
+// the user's diet type) runs in the same query, so filtered-out rows never use up the limit.
+// `prefixQuery` is a to_tsquery string from toPrefixQuery() in src/lib/foodSearch.ts.
+export const SOURCE_TIERS = ['curated', 'usda', 'off'] as const;
 
-export async function searchFoods(query: string, limit = 25) {
-  const res = await supabase
-    .from('foods')
-    .select('*')
-    .textSearch('search', query, { type: 'websearch', config: 'simple' })
-    .order('source_type')
-    .order('name')
-    .limit(limit);
-  const rows = res.data as Food[] | null;
-  if (rows) {
-    rows.sort((a, b) => (SOURCE_ORDER[a.source_type] ?? 9) - (SOURCE_ORDER[b.source_type] ?? 9));
+export async function searchFoods(prefixQuery: string, dietType: string, limit = 25) {
+  const rows: Food[] = [];
+  for (const tier of SOURCE_TIERS) {
+    const remaining = limit - rows.length;
+    if (remaining <= 0) break;
+    const res = await supabase
+      .from('foods')
+      .select('*')
+      .textSearch('search', prefixQuery, { config: 'simple' })
+      .contains('diet_tags', [dietType])
+      .eq('source_type', tier)
+      .order('name')
+      .limit(remaining);
+    if (res.error) return { data: null, error: res.error };
+    rows.push(...(res.data as Food[]));
   }
-  return res;
+  return { data: rows, error: null };
+}
+
+// The user's own foods (always shown, whatever their diet tags). `words` come from searchWords(),
+// so they hold only letters and digits and cannot break the PostgREST filter syntax.
+export async function searchUserFoods(words: string[], limit = 25) {
+  let q = supabase.from('user_foods').select('*').is('deleted_at', null);
+  for (const w of words) q = q.ilike('name', `%${w}%`);
+  return q.order('name').limit(limit);
 }
 
 export async function listUserFoods() {
