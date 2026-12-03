@@ -25,7 +25,15 @@ export default function App() {
   return (
     <PersistQueryClientProvider
       client={queryClient}
-      persistOptions={{ persister, maxAge: CACHE_MAX_AGE_MS }}
+      persistOptions={{
+        persister,
+        maxAge: CACHE_MAX_AGE_MS,
+        // A cached `null` (e.g. profile before onboarding) must not be restored: it would bounce a
+        // user who just finished onboarding back to /onboarding on a quick reload.
+        dehydrateOptions: {
+          shouldDehydrateQuery: (q) => q.state.status === 'success' && q.state.data !== null,
+        },
+      }}
     >
       <ToastProvider>
         <BrowserRouter>
