@@ -23,7 +23,7 @@
 | T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | TODO |
 | T-19 | Weight page + chart | AI | T-08, T-11, T-13 | DONE — weight input, 30/90-day uPlot chart + EMA, weekly trend, measurements; merge 44b87b3 |
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
-| T-21 | Settings + target override | AI | T-15 | TODO |
+| T-21 | Settings + target override | AI | T-15 | REVIEW |
 | T-22 | Export + delete account | AI | T-21 | TODO |
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | TODO |
 | T-24 | Daily push reminder | AI | T-21 | TODO |
