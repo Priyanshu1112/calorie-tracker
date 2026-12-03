@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Input } from '../../components/Input';
+import { useAllTemplateItems, useTemplates } from '../../hooks/useTemplates';
+import { useFavouriteFoods, useFavourites } from '../../hooks/useFavourites';
 import { useFoodSearch } from '../../hooks/useFoodSearch';
+import { useRecentFoods } from '../../hooks/useRecentFoods';
 import { MEAL_LABEL } from '../../lib/foodSearch';
 import type { FoodCandidate, Meal } from '../../lib/foodSearch';
 import { FoodQtyForm } from './FoodQtyForm';
@@ -9,16 +12,31 @@ import type { QtyChoice } from './FoodQtyForm';
 
 const SEARCH_ID = 'add-food-search';
 
+type Tab = 'search' | 'recent' | 'favourites' | 'templates';
+const TAB_LABEL: Record<Tab, string> = {
+  search: 'Search',
+  recent: 'Recent',
+  favourites: 'Favourites',
+  templates: 'Templates',
+};
+
 export function AddFoodSheet({
   meal,
   dietType,
+  userId,
+  hideKcal = false,
   onClose,
   onAdd,
+  onApplyTemplate,
 }: {
   meal: Meal | null;
   dietType: string;
+  userId: string;
+  hideKcal?: boolean;
   onClose: () => void;
   onAdd: (meal: Meal, food: FoodCandidate, choice: QtyChoice) => void;
+  /** Applies a template to this meal (one batch insert). */
+  onApplyTemplate: (meal: Meal, templateId: string) => void;
 }) {
   return (
     <BottomSheet
@@ -26,25 +44,116 @@ export function AddFoodSheet({
       onClose={onClose}
       title={meal ? `Add to ${MEAL_LABEL[meal]}` : 'Add food'}
     >
-      {meal && <SheetBody meal={meal} dietType={dietType} onAdd={onAdd} onClose={onClose} />}
+      {meal && (
+        <FoodPicker
+          dietType={dietType}
+          userId={userId}
+          hideKcal={hideKcal}
+          onPick={(food, choice) => {
+            onAdd(meal, food, choice);
+            onClose();
+          }}
+          onApplyTemplate={(templateId) => {
+            onApplyTemplate(meal, templateId);
+            onClose();
+          }}
+        />
+      )}
     </BottomSheet>
   );
 }
 
-function SheetBody({
-  meal,
-  dietType,
-  onAdd,
-  onClose,
+function Star({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="Favourite"
+      aria-pressed={on}
+      onClick={onToggle}
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-card text-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${on ? 'text-primary' : 'text-muted dark:text-muted-dark'}`}
+    >
+      {on ? '★' : '☆'}
+    </button>
+  );
+}
+
+function FoodRow({
+  food,
+  hideKcal,
+  starred,
+  onStar,
+  onPick,
 }: {
-  meal: Meal;
-  dietType: string;
-  onAdd: (meal: Meal, food: FoodCandidate, choice: QtyChoice) => void;
-  onClose: () => void;
+  food: FoodCandidate;
+  hideKcal: boolean;
+  starred: boolean;
+  onStar: () => void;
+  onPick: () => void;
 }) {
+  return (
+    <li className="flex items-center">
+      <button
+        type="button"
+        onClick={onPick}
+        className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 rounded-card px-3 py-2 text-left hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:hover:bg-surface-dark"
+      >
+        <span className="flex min-w-0 flex-col">
+          <span>
+            {food.name}
+            {food.verified && (
+              <span aria-label="Verified" title="Verified" className="ml-1 text-primary">
+                ✓
+              </span>
+            )}
+            {food.estimated && (
+              <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted dark:bg-surface-dark dark:text-muted-dark">
+                Estimated
+              </span>
+            )}
+          </span>
+          {food.name_hi && (
+            <span className="text-sm text-muted dark:text-muted-dark">{food.name_hi}</span>
+          )}
+        </span>
+        {!hideKcal && (
+          <span className="whitespace-nowrap text-sm tabular-nums text-muted dark:text-muted-dark">
+            {Math.round(food.per100.kcal)} kcal/100 g
+          </span>
+        )}
+      </button>
+      <Star on={starred} onToggle={onStar} />
+    </li>
+  );
+}
+
+/** Search, Recent, Favourites (and optionally Templates) with the quantity form. */
+export function FoodPicker({
+  dietType,
+  userId,
+  hideKcal = false,
+  submitLabel,
+  onPick,
+  onApplyTemplate,
+}: {
+  dietType: string;
+  userId: string;
+  hideKcal?: boolean;
+  submitLabel?: string;
+  onPick: (food: FoodCandidate, choice: QtyChoice) => void;
+  onApplyTemplate?: (templateId: string) => void;
+}) {
+  const [tab, setTab] = useState<Tab>('search');
   const [text, setText] = useState('');
-  const [picked, setPicked] = useState<FoodCandidate | null>(null);
+  const [picked, setPicked] = useState<{
+    food: FoodCandidate;
+    initial?: { qty: number; unit: string };
+  } | null>(null);
   const { results, searching, isError, hasQuery } = useFoodSearch(text, dietType);
+  const fav = useFavourites(userId);
+  const recent = useRecentFoods(tab === 'recent');
+  const favFoods = useFavouriteFoods(fav.keys, tab === 'favourites');
+  const templates = useTemplates();
+  const templateItems = useAllTemplateItems();
 
   // BottomSheet moves focus to its panel after mount, so focus the search box one frame later.
   useEffect(() => {
@@ -55,69 +164,153 @@ function SheetBody({
   if (picked) {
     return (
       <FoodQtyForm
-        food={picked}
+        food={picked.food}
+        initial={picked.initial}
+        hideKcal={hideKcal}
+        submitLabel={submitLabel}
         onBack={() => setPicked(null)}
-        onSubmit={(choice) => {
-          onAdd(meal, picked, choice);
-          onClose();
-        }}
+        onSubmit={(choice) => onPick(picked.food, choice)}
       />
     );
   }
 
+  const tabs: Tab[] = onApplyTemplate
+    ? ['search', 'recent', 'favourites', 'templates']
+    : ['search', 'recent', 'favourites'];
+
   return (
     <div className="flex flex-col gap-3">
-      <Input
-        label="Search food"
-        type="search"
-        id={SEARCH_ID}
-        autoComplete="off"
-        placeholder="Dal, roti, paneer…"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      {!hasQuery && (
-        <p className="text-sm text-muted dark:text-muted-dark">Type a food name to search.</p>
-      )}
-      {isError && (
-        <p className="text-sm text-danger">Couldn't search. Check internet and try again.</p>
-      )}
-      {hasQuery && !isError && !searching && results.length === 0 && (
-        <p className="text-sm text-muted dark:text-muted-dark">No food found.</p>
-      )}
-      <ul aria-label="Search results" className="flex flex-col gap-1">
-        {results.map((f) => (
-          <li key={`${f.kind}-${f.id}`}>
-            <button
-              type="button"
-              onClick={() => setPicked(f)}
-              className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-card px-3 py-2 text-left hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:hover:bg-surface-dark"
-            >
-              <span className="flex flex-col">
-                <span>
-                  {f.name}
-                  {f.verified && (
-                    <span aria-label="Verified" title="Verified" className="ml-1 text-primary">
-                      ✓
-                    </span>
-                  )}
-                  {f.estimated && (
-                    <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted dark:bg-surface-dark dark:text-muted-dark">
-                      Estimated
-                    </span>
-                  )}
-                </span>
-                {f.name_hi && (
-                  <span className="text-sm text-muted dark:text-muted-dark">{f.name_hi}</span>
-                )}
-              </span>
-              <span className="whitespace-nowrap text-sm tabular-nums text-muted dark:text-muted-dark">
-                {Math.round(f.per100.kcal)} kcal/100 g
-              </span>
-            </button>
-          </li>
+      <div role="tablist" aria-label="Food sources" className="flex gap-1">
+        {tabs.map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            aria-selected={tab === t}
+            onClick={() => setTab(t)}
+            className={`min-h-[44px] flex-1 rounded-card px-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${tab === t ? 'bg-primary font-semibold text-[#0B0F14]' : 'bg-surface dark:bg-surface-dark'}`}
+          >
+            {TAB_LABEL[t]}
+          </button>
         ))}
-      </ul>
+      </div>
+
+      {tab === 'search' && (
+        <>
+          <Input
+            label="Search food"
+            type="search"
+            id={SEARCH_ID}
+            autoComplete="off"
+            placeholder="Dal, roti, paneer…"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+          {!hasQuery && (
+            <p className="text-sm text-muted dark:text-muted-dark">Type a food name to search.</p>
+          )}
+          {isError && (
+            <p className="text-sm text-danger">Couldn't search. Check internet and try again.</p>
+          )}
+          {hasQuery && !isError && !searching && results.length === 0 && (
+            <p className="text-sm text-muted dark:text-muted-dark">No food found.</p>
+          )}
+          <ul aria-label="Search results" className="flex flex-col gap-1">
+            {results.map((f) => (
+              <FoodRow
+                key={`${f.kind}-${f.id}`}
+                food={f}
+                hideKcal={hideKcal}
+                starred={fav.isFavourite(f)}
+                onStar={() => fav.toggle(f)}
+                onPick={() => setPicked({ food: f })}
+              />
+            ))}
+          </ul>
+        </>
+      )}
+
+      {tab === 'recent' && (
+        <>
+          {recent.isError && (
+            <p className="text-sm text-danger">Couldn't load. Check internet and try again.</p>
+          )}
+          {recent.data && recent.data.length === 0 && (
+            <p className="text-sm text-muted dark:text-muted-dark">
+              Foods you log will show up here.
+            </p>
+          )}
+          <ul aria-label="Recent foods" className="flex flex-col gap-1">
+            {(recent.data ?? []).map((r) => (
+              <FoodRow
+                key={`${r.food.kind}-${r.food.id}`}
+                food={r.food}
+                hideKcal={hideKcal}
+                starred={fav.isFavourite(r.food)}
+                onStar={() => fav.toggle(r.food)}
+                onPick={() => setPicked({ food: r.food, initial: { qty: r.qty, unit: r.unit } })}
+              />
+            ))}
+          </ul>
+        </>
+      )}
+
+      {tab === 'favourites' && (
+        <>
+          {favFoods.isError && (
+            <p className="text-sm text-danger">Couldn't load. Check internet and try again.</p>
+          )}
+          {fav.keys.length === 0 && (
+            <p className="text-sm text-muted dark:text-muted-dark">
+              Tap the star on a food to keep it here.
+            </p>
+          )}
+          <ul aria-label="Favourite foods" className="flex flex-col gap-1">
+            {(favFoods.data ?? []).map((f) => (
+              <FoodRow
+                key={`${f.kind}-${f.id}`}
+                food={f}
+                hideKcal={hideKcal}
+                starred={fav.isFavourite(f)}
+                onStar={() => fav.toggle(f)}
+                onPick={() => setPicked({ food: f })}
+              />
+            ))}
+          </ul>
+        </>
+      )}
+
+      {tab === 'templates' && onApplyTemplate && (
+        <>
+          {templates.isError && (
+            <p className="text-sm text-danger">Couldn't load. Check internet and try again.</p>
+          )}
+          {templates.data && templates.data.length === 0 && (
+            <p className="text-sm text-muted dark:text-muted-dark">
+              No templates yet. Use ⋯ on a meal to save one.
+            </p>
+          )}
+          <ul aria-label="Templates" className="flex flex-col gap-1">
+            {(templates.data ?? []).map((t) => {
+              const count = (templateItems.data ?? []).filter((i) => i.template_id === t.id).length;
+              return (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    onClick={() => onApplyTemplate(t.id)}
+                    className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-card px-3 py-2 text-left hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary dark:hover:bg-surface-dark"
+                  >
+                    <span>{t.name}</span>
+                    <span className="text-sm text-muted dark:text-muted-dark">
+                      {count} {count === 1 ? 'item' : 'items'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

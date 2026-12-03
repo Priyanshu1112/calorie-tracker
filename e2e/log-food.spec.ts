@@ -93,7 +93,7 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
     await expect(page.getByLabel('Search food')).toBeFocused();
     await page.getByLabel('Search food').fill(`Dal ${tag}`);
     const results = page.getByRole('list', { name: 'Search results' });
-    await expect(results.getByRole('button')).toHaveCount(1);
+    await expect(results.getByRole('listitem')).toHaveCount(1);
     await expect(results.getByText(/Dalchicken/)).toHaveCount(0);
     await page.getByRole('button', { name: 'Close' }).click();
 

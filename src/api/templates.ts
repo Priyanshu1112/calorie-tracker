@@ -68,6 +68,15 @@ export async function updateTemplateItem(id: string, i: MealTemplateItemUpdate) 
     .single();
 }
 
+export async function listAllTemplateItems() {
+  return supabase.from('meal_template_items').select('*').is('deleted_at', null);
+}
+
+/** Batch insert of template items (one request). */
+export async function addTemplateItems(items: MealTemplateItemInput[]) {
+  return supabase.from('meal_template_items').upsert(items, { onConflict: 'id' });
+}
+
 export async function softDeleteTemplateItem(id: string) {
   return supabase
     .from('meal_template_items')

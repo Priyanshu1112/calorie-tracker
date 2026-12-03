@@ -41,6 +41,18 @@ export async function searchUserFoods(words: string[], limit = 25) {
   return q.order('name').limit(limit);
 }
 
+/** Shared foods by id (Recent tab, applying a template). */
+export async function getFoodsByIds(ids: string[]) {
+  if (ids.length === 0) return { data: [] as Food[], error: null };
+  return supabase.from('foods').select('*').in('id', ids);
+}
+
+/** The user's own foods by id (deleted ones are not returned). */
+export async function getUserFoodsByIds(ids: string[]) {
+  if (ids.length === 0) return { data: [] as UserFood[], error: null };
+  return supabase.from('user_foods').select('*').in('id', ids).is('deleted_at', null);
+}
+
 export async function listUserFoods() {
   return supabase.from('user_foods').select('*').is('deleted_at', null).order('name');
 }

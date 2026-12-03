@@ -1,0 +1,113 @@
+import { useState } from 'react';
+import { BottomSheet } from '../../components/BottomSheet';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { useToast } from '../../components/Toast';
+import { useProfile } from '../../hooks/useProfile';
+import { useSession } from '../../hooks/useSession';
+import { useTarget } from '../../hooks/useTarget';
+import { useUserFoodMutations, useUserFoods } from '../../hooks/useUserFoods';
+import { localToday } from '../../lib/dates';
+import { CustomFoodForm } from './CustomFoodForm';
+import { TemplateEditor } from './TemplateEditor';
+import { TemplatesList } from './TemplatesList';
+
+export default function Foods() {
+  const { session } = useSession();
+  const userId = session?.user.id ?? '';
+  const { data: profile } = useProfile(session?.user.id);
+  if (!profile) return null;
+  return (
+    <FoodsBody
+      userId={userId}
+      timezone={profile.timezone}
+      dietType={profile.diet_type}
+      flagged={profile.safety_flags.length > 0}
+    />
+  );
+}
+
+function FoodsBody({
+  userId,
+  timezone,
+  dietType,
+  flagged,
+}: {
+  userId: string;
+  timezone: string;
+  dietType: string;
+  flagged: boolean;
+}) {
+  const toast = useToast();
+  const target = useTarget(localToday(timezone));
+  const hideKcal = flagged || target.data?.hidden === true;
+  const foods = useUserFoods();
+  const { remove } = useUserFoodMutations();
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
+
+  return (
+    <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 pt-4">
+      <h1 className="text-xl">Foods</h1>
+
+      <TemplatesList onOpen={(id, name) => setEditing({ id, name })} />
+
+      <Card aria-label="My foods" role="region" className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl">My foods</h2>
+          <Button variant="secondary" onClick={() => setCreating(true)}>
+            Add custom food
+          </Button>
+        </div>
+        {foods.isError && <p className="text-danger">Couldn't load. Check internet and refresh.</p>}
+        {foods.data && foods.data.length === 0 && (
+          <p className="text-sm text-muted dark:text-muted-dark">
+            Foods you add yourself show up here and in search.
+          </p>
+        )}
+        <ul aria-label="My food list">
+          {(foods.data ?? []).map((f) => (
+            <li
+              key={f.id}
+              className="flex items-center justify-between gap-2 border-t border-muted/20 py-1 first:border-t-0"
+            >
+              <span className="min-w-0 truncate">{f.name}</span>
+              <span className="flex items-center gap-1">
+                {!hideKcal && (
+                  <span className="whitespace-nowrap text-sm tabular-nums text-muted dark:text-muted-dark">
+                    {Math.round(f.kcal_100g)} kcal/100 g
+                  </span>
+                )}
+                <Button
+                  variant="ghost"
+                  aria-label={`Delete ${f.name}`}
+                  onClick={() =>
+                    remove.mutate(f.id, {
+                      onError: () =>
+                        toast.show("Couldn't delete. Check internet and try again.", 'error'),
+                    })
+                  }
+                >
+                  ✕
+                </Button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <BottomSheet open={creating} onClose={() => setCreating(false)} title="Add custom food">
+        <CustomFoodForm onDone={() => setCreating(false)} />
+      </BottomSheet>
+
+      <TemplateEditor
+        templateId={editing?.id ?? null}
+        name={editing?.name ?? ''}
+        dietType={dietType}
+        userId={userId}
+        hideKcal={hideKcal}
+        onClose={() => setEditing(null)}
+      />
+    </main>
+  );
+}
