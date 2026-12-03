@@ -179,6 +179,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"deleted_at": string | null,"endpoint": string,"id": string,"last_sent_on": string | null,"p256dh": string,"remind_at": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"deleted_at"?: string | null,"endpoint": string,"id"?: string,"last_sent_on"?: string | null,"p256dh": string,"remind_at"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"deleted_at"?: string | null,"endpoint"?: string,"id"?: string,"last_sent_on"?: string | null,"p256dh"?: string,"remind_at"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"recipe_items": {
                   Row: {
                     "created_at": string,"deleted_at": string | null,"food_id": string | null,"grams": number,"id": string,"qty": number,"recipe_id": string,"unit": string,"updated_at": string,"user_food_id": string | null,"user_id": string

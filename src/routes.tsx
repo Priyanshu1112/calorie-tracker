@@ -17,6 +17,7 @@ import Onboarding from './pages/Onboarding/Onboarding';
 import StepConsent from './pages/Onboarding/StepConsent';
 import DeleteAccount, { Goodbye } from './pages/Settings/DeleteAccount';
 import ExportData from './pages/Settings/ExportData';
+import Reminders from './pages/Settings/Reminders';
 import Settings from './pages/Settings/Settings';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
@@ -140,6 +141,7 @@ export function AppRoutes() {
             <Route path="/checkin" element={<Placeholder title="Check-in" />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/settings/export" element={<ExportData />} />
+            <Route path="/settings/reminders" element={<Reminders />} />
             <Route path="/settings/delete-account" element={<DeleteAccount />} />
           </Route>
         </Route>
