@@ -10,7 +10,7 @@ export interface StepProps {
   onNext: () => void;
 }
 
-const ACTIVITY_OPTIONS: { value: Activity; label: string }[] = [
+export const ACTIVITY_OPTIONS: { value: Activity; label: string }[] = [
   { value: 'sedentary', label: 'Sedentary: desk job, little exercise' },
   { value: 'light', label: 'Light: walks or workouts 1-3 days a week' },
   { value: 'moderate', label: 'Moderate: workouts 3-5 days a week' },

@@ -6,13 +6,13 @@ import { defaultGoalFor } from './Onboarding';
 import type { FormErrors } from './Onboarding';
 import type { StepProps } from './StepBasics';
 
-const GOALS: { value: Goal; label: string }[] = [
+export const GOALS: { value: Goal; label: string }[] = [
   { value: 'gain', label: 'Gain' },
   { value: 'lose', label: 'Lose' },
   { value: 'maintain', label: 'Maintain' },
 ];
 
-const PHYSIQUES: { value: PhysiqueGoal; label: string; text: string }[] = [
+export const PHYSIQUES: { value: PhysiqueGoal; label: string; text: string }[] = [
   { value: 'v_taper', label: 'V-taper', text: 'Broad shoulders and a narrow waist.' },
   { value: 'aesthetic', label: 'Aesthetic', text: 'Balanced, proportionate muscle all over.' },
   { value: 'mass', label: 'Mass', text: 'Build size and bodyweight.' },
