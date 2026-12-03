@@ -93,12 +93,17 @@ test.describe('progression', () => {
       await expect(page.getByRole('heading', { name: 'Workout done' })).toBeVisible();
 
       // Exactly one pending row; nothing is applied yet.
-      const rows = await admin
-        .from('training_suggestions')
-        .select('kind, exercise_id, from_kg, to_kg, status')
-        .eq('user_id', userId);
-      if (rows.error) throw rows.error;
-      expect(rows.data).toHaveLength(1);
+      // The row is saved right after the session finishes, so wait for it.
+      const fetchRows = async () => {
+        const res = await admin
+          .from('training_suggestions')
+          .select('kind, exercise_id, from_kg, to_kg, status')
+          .eq('user_id', userId);
+        if (res.error) throw res.error;
+        return res.data;
+      };
+      await expect.poll(async () => (await fetchRows()).length).toBe(1);
+      const rows = { data: await fetchRows() };
       expect(rows.data[0]).toMatchObject({
         kind: 'load_up',
         exercise_id: 'barbell_bench_press',
