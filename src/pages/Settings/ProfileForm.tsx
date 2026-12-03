@@ -256,7 +256,7 @@ function Editor({
             </label>
           ))}
         </fieldset>
-        <Button type="submit" loading={saving} className="w-full">
+        <Button type="submit" loading={saving} needsInternet className="w-full">
           Save profile
         </Button>
       </form>

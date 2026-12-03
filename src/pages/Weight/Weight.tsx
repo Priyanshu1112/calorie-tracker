@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Disclaimer } from '../../components/Disclaimer';
 import { EmptyState } from '../../components/EmptyState';
 import { Input } from '../../components/Input';
-import { OfflineChip } from '../../components/OfflineChip';
+import { useOnline } from '../../hooks/useOnline';
 import { useToast } from '../../components/Toast';
 import type { ChartData } from '../../hooks/useWeights';
 import {
@@ -22,21 +22,6 @@ import { localToday } from '../../lib/dates';
 import { MeasurementsForm } from './MeasurementsForm';
 import { WeightChart } from './WeightChart';
 import { WeightList } from './WeightList';
-
-function useOnline(): boolean {
-  const [online, setOnline] = useState(() => navigator.onLine);
-  useEffect(() => {
-    const on = () => setOnline(true);
-    const off = () => setOnline(false);
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
-    return () => {
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
-    };
-  }, []);
-  return online;
-}
 
 export default function Weight() {
   const toast = useToast();
@@ -87,7 +72,6 @@ export default function Weight() {
     <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 pb-24 pt-4">
       <div className="flex items-center justify-between">
         <h1 className="text-[28px] font-semibold">Weight</h1>
-        {!online && <OfflineChip />}
       </div>
 
       <Card>
@@ -190,7 +174,7 @@ function tableRows(chart: ChartData) {
     .map((date, i) => ({
       date,
       raw: chart.raw[i] == null ? '' : chart.raw[i].toFixed(1),
-      trend: chart.trend[i] == null ? '' : (chart.trend[i]).toFixed(1),
+      trend: chart.trend[i] == null ? '' : chart.trend[i].toFixed(1),
     }))
     .filter((r) => r.raw !== '')
     .reverse();

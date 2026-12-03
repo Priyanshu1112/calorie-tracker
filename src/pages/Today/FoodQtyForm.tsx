@@ -78,6 +78,7 @@ export function FoodQtyForm({
         </Button>
         <Button
           className="flex-1"
+          needsInternet
           disabled={!n}
           onClick={() => {
             if (n) onSubmit({ qty, unit, ...n });
