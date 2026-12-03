@@ -23,6 +23,12 @@ export interface FoodCandidate {
   verified: boolean;
   /** True for estimated dishes (source starts with "Estimated"): shown with a label, never a tick. */
   estimated?: boolean;
+  /** `foods.source_type` ('curated' | 'usda' | 'off'); shared foods only. */
+  sourceType?: string;
+  /** True for a user food that was made by the recipe builder (`user_foods.recipe_id` set). */
+  recipe?: boolean;
+  /** Fibre per 100 g when known (used by the recipe builder). */
+  fiber100?: number;
 }
 
 /** Reads the `portions` jsonb column; ignores malformed entries. */

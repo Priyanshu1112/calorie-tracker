@@ -77,6 +77,14 @@ function Star({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   );
 }
 
+function Badge({ children }: { children: string }) {
+  return (
+    <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted dark:bg-surface-dark dark:text-muted-dark">
+      {children}
+    </span>
+  );
+}
+
 function FoodRow({
   food,
   hideKcal,
@@ -100,16 +108,14 @@ function FoodRow({
         <span className="flex min-w-0 flex-col">
           <span>
             {food.name}
-            {food.verified && (
+            {food.verified && (food.sourceType ?? 'curated') === 'curated' && (
               <span aria-label="Verified" title="Verified" className="ml-1 text-primary">
                 ✓
               </span>
             )}
-            {food.estimated && (
-              <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs text-muted dark:bg-surface-dark dark:text-muted-dark">
-                Estimated
-              </span>
-            )}
+            {food.sourceType === 'usda' && <Badge>USDA</Badge>}
+            {food.recipe === true && <Badge>Recipe</Badge>}
+            {food.estimated && <Badge>Estimated</Badge>}
           </span>
           {food.name_hi && (
             <span className="text-sm text-muted dark:text-muted-dark">{food.name_hi}</span>
@@ -132,6 +138,8 @@ export function FoodPicker({
   userId,
   hideKcal = false,
   submitLabel,
+  initialQuery = '',
+  preferredUnit,
   onPick,
   onApplyTemplate,
 }: {
@@ -139,11 +147,15 @@ export function FoodPicker({
   userId: string;
   hideKcal?: boolean;
   submitLabel?: string;
+  /** Search box starts with this text (recipe builder: "oil"). */
+  initialQuery?: string;
+  /** Unit selected first when the food offers it (recipe builder: "tbsp" for oil). */
+  preferredUnit?: string;
   onPick: (food: FoodCandidate, choice: QtyChoice) => void;
   onApplyTemplate?: (templateId: string) => void;
 }) {
   const [tab, setTab] = useState<Tab>('search');
-  const [text, setText] = useState('');
+  const [text, setText] = useState(initialQuery);
   const [picked, setPicked] = useState<{
     food: FoodCandidate;
     initial?: { qty: number; unit: string };
@@ -166,6 +178,7 @@ export function FoodPicker({
       <FoodQtyForm
         food={picked.food}
         initial={picked.initial}
+        preferredUnit={preferredUnit}
         hideKcal={hideKcal}
         submitLabel={submitLabel}
         onBack={() => setPicked(null)}
