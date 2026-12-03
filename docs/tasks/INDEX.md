@@ -36,4 +36,28 @@
 | T-32 | Recipe builder UI | AI | T-17, T-30, T-31 | DONE — recipe builder UI: editor, oil step, My recipes tab, USDA/Recipe badges (merge ec75b3f) |
 | T-29 | Release check (E2E, Lighthouse, parity) | Reviewer | all (incl. T-30–T-32) | TODO |
 
-v0.2 (Training) cards will be written after v0.1 ships, from PLAN.md §4 v0.2.
+
+## Release v0.15 (Anime mode)
+PLAN.md §4 "Release v0.15". Optional, default off. T-28/T-29 (v0.1 deploy + release check) stay ON HOLD by the Author's decision; v0.15 work does not wait for them.
+
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-40 | DB + settings: anime_profiles, consent bump, export | AI | T-22, T-23 | TODO |
+| T-41 | Vendor Sakuga VFX controls (lazy, reduced-motion safe) + About page | AI | T-40 | TODO |
+| T-42 | Logic: progress → avatar body, ranks, aura (pure, shared) | AI | T-11 | TODO |
+| T-43 | Parametric SVG avatar + avatar editor | AI | T-40, T-42 | TODO |
+| T-44 | Selfie → avatar features on-device (MediaPipe; allowlist step) | AI | T-43 | TODO |
+| T-45 | Anime on Today + weekly training arc, ranks, aura, power-ups | AI | T-41, T-42, T-43 | TODO |
+
+## Release v0.2 (Training)
+PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v0.2)".
+
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-50 | DB: training schema (exercises, PAR-Q, programs, sessions, sets, suggestions) | AI | T-40 | TODO |
+| T-51 | PAR-Q style screen (gate before training) | AI | T-50 | TODO |
+| T-52 | Exercise library (~60, own words) + 4 fixed templates | AI | T-50, T-42 | TODO |
+| T-53 | Logic: double progression, deload, PRs, start loads | AI | T-52 | TODO |
+| T-54 | Pick template + workout logger + rest timer + last session | AI | T-51, T-52, T-53 | TODO |
+| T-55 | Progression/deload suggestions (Accept), PRs, measurements progress | AI | T-54, T-19 | TODO |
+| T-56 | Anime × training: PR burst + training consistency | AI | T-45, T-55 | TODO |
