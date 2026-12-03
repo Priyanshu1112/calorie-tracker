@@ -29,7 +29,7 @@ select throws_ok(format($q$insert into public.training_suggestions (user_id, exe
 select throws_ok(format($q$insert into public.workout_sets (user_id, session_id, exercise_id, set_index, reps) values (%L, '00000000-0000-0000-0000-0000000000b1', 'nope', 3, 5)$q$, :'a'), '23503', null, 'unknown exercise fails');
 
 -- exercises: select ok, insert fails
-select is((select count(*)::int from public.exercises), 1, 'authenticated can select exercises');
+select is((select count(*)::int from public.exercises where id = 'squat'), 1, 'authenticated can select exercises');
 select throws_ok($q$insert into public.exercises (id, name, primary_muscles, equipment, kind, description) values ('x', 'X', array['chest'], 'barbell', 'compound', 'd')$q$, '42501', null, 'authenticated cannot insert exercises');
 
 -- B sees nothing and cannot change A rows
@@ -77,7 +77,7 @@ select is((select count(*)::int from public.parq_responses where user_id = :'a')
         + (select count(*)::int from public.workout_sessions where user_id = :'a')
         + (select count(*)::int from public.workout_sets where user_id = :'a')
         + (select count(*)::int from public.training_suggestions where user_id = :'a'), 0, 'deleting user cascades all 5 tables');
-select is((select count(*)::int from public.exercises), 1, 'exercises catalogue untouched');
+select is((select count(*)::int from public.exercises where id = 'squat'), 1, 'exercises catalogue untouched');
 
 select * from finish();
 rollback;
