@@ -26,7 +26,18 @@ export interface Geometry {
   belly: number;
 }
 
-export function geometry(b: BodyParams): Geometry {
+// Review deviation: the per-step formulas above are the card's, but across the 7 physique targets
+// (shoulder/chest/arm 1..3) they differ by only a few px, so the drawing exaggerates the muscle
+// params by this factor (cosmetic) to keep the bodies visibly distinct.
+export const MUSCLE_EXAGGERATION = 2;
+
+export function geometry(raw: BodyParams): Geometry {
+  const b = {
+    ...raw,
+    shoulder: raw.shoulder * MUSCLE_EXAGGERATION,
+    chest: raw.chest * MUSCLE_EXAGGERATION,
+    arm: raw.arm * MUSCLE_EXAGGERATION,
+  };
   const sw = shoulderHalfWidth(b.shoulder);
   return {
     sw,

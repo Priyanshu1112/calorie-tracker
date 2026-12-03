@@ -8,7 +8,8 @@ import { ToastProvider } from '../../../components/Toast';
 import { ANIME_DEFAULTS } from '../../../hooks/useAnime';
 import { Avatar } from '../Avatar';
 import type { AvatarProps } from '../Avatar';
-import { bellyOffset, torsoRoundness, shoulderHalfWidth, waistHalfWidth } from '../parts';
+import { BODY_TARGETS } from '../../../lib/anime';
+import { bellyOffset, geometry, torsoRoundness, shoulderHalfWidth, waistHalfWidth } from '../parts';
 import { SKIN_HEX } from '../palette';
 
 const m = vi.hoisted(() => ({ getAnimeProfile: vi.fn(), saveAnimeProfile: vi.fn() }));
@@ -23,7 +24,14 @@ vi.mock('../../../hooks/useSession', () => ({
 import AvatarEditor from '../../../pages/Settings/AvatarEditor';
 
 const base: AvatarProps = {
-  face: { skinTone: 4, hairColor: 'black', hairLength: 'short', faceShape: 'oval', beard: 'none', glasses: false },
+  face: {
+    skinTone: 4,
+    hairColor: 'black',
+    hairLength: 'short',
+    faceShape: 'oval',
+    beard: 'none',
+    glasses: false,
+  },
   body: { shoulder: 0, chest: 0, arm: 0, waist: 0, fat: 0 },
   outfit: 'tee',
   pose: 'stand',
@@ -45,6 +53,11 @@ describe('body geometry (cosmetic)', () => {
     expect(bellyOffset(-3)).toBe(0);
     expect(torsoRoundness(2)).toBe(10);
     expect(bellyOffset(2)).toBe(4);
+  });
+  it('physique targets are visibly distinct: mass shoulders are 16 px wider than lean', () => {
+    expect(geometry(BODY_TARGETS.mass).sw - geometry(BODY_TARGETS.lean).sw).toBeGreaterThanOrEqual(
+      16,
+    );
   });
   it('has 8 skin tones', () => {
     expect(SKIN_HEX).toHaveLength(8);
@@ -88,7 +101,9 @@ describe('Avatar', () => {
         const { container, unmount } = render(
           <Avatar {...base} face={{ ...base.face, hairLength, faceShape }} />,
         );
-        expect(container.querySelector('[data-part="front-hair"]') !== null).toBe(hairLength !== 'bald');
+        expect(container.querySelector('[data-part="front-hair"]') !== null).toBe(
+          hairLength !== 'bald',
+        );
         unmount();
       }
   });
