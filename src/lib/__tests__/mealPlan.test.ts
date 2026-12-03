@@ -81,6 +81,19 @@ describe('generateDay', () => {
     const base = [roti, dal, paneer, chicken];
     expect(run(1, base).items.map((i) => i.foodKey)).not.toEqual(run(0, base).items.map((i) => i.foodKey));
   });
+  it('gives variety: 7 days with 8+ foods yield >= 4 distinct combinations per meal slot', () => {
+    const extra = ['oats', 'idli', 'poha', 'rajma', 'curd', 'sprouts'].map((id, n) =>
+      mk(id, [150 + n * 20, 6 + n, 3 + n, 25 + n * 3], ['serving', 100], MEALS_ALL, ALL),
+    );
+    const pool = [roti, dal, paneer, bread, ...extra];
+    expect(pool.length).toBeGreaterThanOrEqual(8);
+    const days = [0, 1, 2, 3, 4, 5, 6].map((seed) => run(seed, pool));
+    for (const meal of ['breakfast', 'lunch', 'snacks', 'dinner'] as const) {
+      const combos = new Set(days.map((d) => d.items.filter((i) => i.meal === meal).map((i) => i.foodKey).join('+')));
+      expect(combos.size).toBeGreaterThanOrEqual(4);
+    }
+    expect(run(3, pool)).toEqual(run(3, pool));
+  });
   it('snaps portion foods to half portions (roti multiple of 20 g)', () => {
     for (const seed of [0, 1, 2, 3]) {
       for (const i of run(seed).items.filter((x) => x.foodKey === 'food:roti')) expect(i.grams % 20).toBe(0);

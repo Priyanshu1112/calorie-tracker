@@ -134,10 +134,23 @@ function emptyPlan(): DayPlan {
   };
 }
 
-function rotate<T>(list: T[], seed: number): T[] {
-  if (list.length === 0) return list;
-  const k = ((Math.trunc(Number.isFinite(seed) ? seed : 0) % list.length) + list.length) % list.length;
-  return [...list.slice(k), ...list.slice(0, k)];
+/** FNV-1a 32-bit hash: deterministic, no randomness. */
+function hash32(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+/** Deterministic per (seed, meal) shuffle: order by hash of seed|meal|foodKey so each day/meal gets its own order and pairs. */
+function shuffled(list: PlanFood[], seed: number, meal: Meal): PlanFood[] {
+  const sd = Math.trunc(Number.isFinite(seed) ? seed : 0);
+  return list
+    .map((f) => ({ f, h: hash32(`${sd}|${meal}|${foodKeyOf(f)}`) }))
+    .sort((a, b) => a.h - b.h || cmp(foodKeyOf(a.f), foodKeyOf(b.f)))
+    .map((x) => x.f);
 }
 
 /** Greedy, deterministic day: two foods per meal (60% / 40% of the meal's kcal). Target is never altered. */
@@ -162,9 +175,10 @@ export function generateDay(args: {
     const share = shares[meal];
     if (!(share > 0)) continue;
     const mealKcal = Math.round(target.kcal * share);
-    const cands = rotate(
+    const cands = shuffled(
       usable.filter((f) => f.meals.includes(meal)),
       seed,
+      meal,
     );
     const head = cands[0];
     if (!head || mealKcal <= 0) continue;
