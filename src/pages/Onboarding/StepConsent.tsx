@@ -23,7 +23,7 @@ const ITEMS = [
     required: true,
   },
   { id: 'b', text: 'We store your food and weight logs.', required: true },
-  { id: 'd', text: 'We send error reports that contain no personal data.', required: true },
+  { id: 'd', text: 'We send error reports that contain no personal data.', required: false },
 ];
 
 export default function StepConsent({
@@ -51,7 +51,10 @@ export default function StepConsent({
       <ul className="flex flex-col gap-2" aria-label="What you agree to">
         {ITEMS.map((i) => (
           <li key={i.id} className="rounded-card bg-surface p-3 dark:bg-surface-dark">
-            {i.text} <span className="text-sm text-muted dark:text-muted-dark">(required)</span>
+            {i.text}{' '}
+            {i.required && (
+              <span className="text-sm text-muted dark:text-muted-dark">(required)</span>
+            )}
           </li>
         ))}
       </ul>
@@ -62,7 +65,7 @@ export default function StepConsent({
           checked={value.reminders}
           onChange={(e) => onChange({ reminders: e.target.checked })}
         />
-        <span>Send me a daily reminder to log (optional)</span>
+        <span>Send me a daily reminder to log (optional, set up later in Settings)</span>
       </label>
       <nav aria-label="Legal documents" className="flex gap-4 text-sm underline">
         <Link to="/privacy" target="_blank" rel="noopener noreferrer">

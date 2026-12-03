@@ -1,3 +1,4 @@
+import { CONSENT_VERSION } from '../src/legal/version';
 import { test, expect } from '@playwright/test';
 import { adminClient, loginLink } from './support/supabaseAdmin';
 import { addDays, localToday } from '../src/lib/dates';
@@ -23,6 +24,8 @@ test('weight: add 3, edit one, delete one, chart renders', async ({ page }) => {
       physique_goal: 'general',
       diet_type: 'veg',
       timezone: tz,
+      consent_version: CONSENT_VERSION,
+      consent_at: new Date().toISOString(),
     });
     if (p.error) throw p.error;
     const w = await admin.from('weights').insert([
