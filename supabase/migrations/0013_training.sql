@@ -16,6 +16,9 @@ create table public.exercises (
 );
 alter table public.exercises enable row level security;
 create policy exercises_select on public.exercises for select to authenticated using (true);
+-- read-only catalogue: drop the default write grants (RLS does not cover TRUNCATE)
+revoke insert, update, delete, truncate, references, trigger on public.exercises from anon, authenticated;
+revoke select on public.exercises from anon;
 
 create table public.parq_responses (
   id uuid primary key default gen_random_uuid(),
