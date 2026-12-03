@@ -20,7 +20,7 @@
 | T-15 | Onboarding + safety screen | AI | T-13, T-14 | DONE — onboarding 5 steps (default goal per physique, auto timezone), safety screen hides kcal for flags, under-18 block incl. DB AGE_UNDER_18; 3 E2E cases (merge a630c9a) |
 | T-16 | Indian dishes (150, estimated from USDA recipes) | AI | T-07, T-12, T-30, T-31 | DONE — 150 dishes from USDA recipes (data/recipes, estimated, verified=false); merge 33499c5 |
 | T-17 | Today page + add food | AI | T-15, T-16 | DONE — Today page, add-food sheet, tiered search ranking, Estimated label (merge 3786061) |
-| T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | REVIEW |
+| T-18 | Fast logging (templates, copy, recent, custom, day complete) | AI | T-17 | DONE — Recent, favourites, templates, copy yesterday, custom food, day complete, quick add; kcal hidden for flagged/hidden-target users (merge f750d60) |
 | T-19 | Weight page + chart | AI | T-08, T-11, T-13 | DONE — weight input, 30/90-day uPlot chart + EMA, weekly trend, measurements; merge 44b87b3 |
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
 | T-21 | Settings + target override | AI | T-15 | DONE |
