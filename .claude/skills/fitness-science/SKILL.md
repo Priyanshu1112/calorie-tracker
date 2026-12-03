@@ -72,7 +72,7 @@ Sources: ACSM Position Stand "Progression models in resistance training for heal
 - PAR-Q screen: any "yes" → doctor clearance text: "Please get clearance from a doctor before starting this training plan." Training stays locked until the user confirms "My doctor has cleared me" (user decides; we store the answer only).
 
 ## Meal planner (T-61) — matching tolerances, not new health targets
-STATUS: proposed by the card author 2026-12-04; the Author must confirm before T-61a starts (INDEX note).
+STATUS: Confirmed by Author 2026-12-04.
 The planner only redistributes the user's OWN current `targets` row (already limited by the hard safety limits above). It adds no new calorie or macro numbers.
 - Meal kcal shares: the user's own average share per meal over the last 28 days when ≥ 7 logged days exist; otherwise equal shares (25% each of breakfast, lunch, snacks, dinner). Equal split is a neutral default, not advice.
 - A day "fits" when: kcal within ±5% of target kcal, protein ≥ 90% of target protein, fat and carbs each within ±15% of target grams.
@@ -81,21 +81,20 @@ The planner only redistributes the user's OWN current `targets` row (already lim
 - Copy (word for word, on the plan screen): "A suggested day built from foods you eat. Swap anything. Not medical advice."
 
 ## Form check (T-62) — per-exercise tiers, counting and range cues only
-STATUS: proposed 2026-12-04 (rewritten for all 63 exercises, live + recorded video); Author must confirm before T-62a starts.
+STATUS: Confirmed by Author 2026-12-04 (all 63 exercises, live + recorded video). Changes at confirmation: plank moved from tier A to tier B (hold timer only, no body-line cue); counts A=7, B=41, C=15; tier-B angles are counting-only engineering values, never shown as advice; upload limits 200 MB / 3 min / 15 fps; default camera view side-on (implementer also tests front/diagonal and reports); E2E uses implementer-made synthetic test clips (no real people's videos).
 - One phone camera, 2D landmarks (MediaPipe Pose Landmarker lite). Tiers: **A** = rep count + range cues (key joints visible from the stated view and a published standard exists); **B** = rep count (or hold time) only, no cues; **C** = not offered (body occluded by machine/bench, out of frame, or motion too small vs landmark noise).
 - Rule: a cue needs a published source. No source → tier B. Tier-B top/bottom angles are engineering counting thresholds (hysteresis), not form standards, never shown as advice; tune them only with fixtures.
 - Sources: [IPF] IPF Technical Rules, squat: hip crease below top of knee ("top surface of the legs at the hip joint lower than the top of the knees") → 2D proxy hip landmark y ≥ knee landmark y. [ACSM] ACSM's Guidelines for Exercise Testing and Prescription, push-up test: body kept straight, lower until elbows ~90° (modified test from knees). Cues are information, never "wrong".
-- Camera evidence: front/diagonal views beat side views for squat/push-up counting in a smartphone study (JMIR mHealth 2026, e82412); we still use side view where the cue is a sagittal angle — test both views in T-62b and report.
+- Camera evidence: front/diagonal views beat side views for squat/push-up counting in a smartphone study (JMIR mHealth 2026, e82412); default camera view is side-on (Author decision 2026-12-04); the implementer also tests front/diagonal views in T-62b and reports the results. E2E uses implementer-made synthetic test clips, never real people's videos.
 - Angles: knee = hip–knee–ankle; elbow = shoulder–elbow–wrist; hip = shoulder–hip–knee; line = shoulder–hip–ankle; shoulder = hip–shoulder–elbow.
 
-### Tier A (8) — reps/hold + cues
+### Tier A (7) — reps/hold + cues
 | id | view | drive (top / bottom) | cues (threshold, source) |
 |---|---|---|---|
 | barbell_back_squat, front_squat, goblet_squat, bodyweight_squat | side | knee 160 / 120 | depth_parallel if hip y ≥ knee y at bottom, else depth_above_parallel [IPF] |
 | push_up, decline_push_up, knee_push_up (knee: line = shoulder–hip–knee) | side | elbow 160 / 90 | full_range on bottom ≤ 90°; partial_range if 160→>90→160 (not counted); body_line if min line < 160° [ACSM] |
-| plank (hold) | side | line held ≥ 160 | body_line if line < 160° [ACSM push-up body-line criterion applied to the same straight-body position] |
 
-### Tier B (40) — count only (no cues)
+### Tier B (41) — count only (no cues)
 | id | view | drive top / bottom |
 |---|---|---|
 | barbell_bench_press, close_grip_bench_press, dumbbell_bench_press, incline_dumbbell_press, band_chest_press | side | elbow 150 / 100 |
@@ -112,6 +111,7 @@ STATUS: proposed 2026-12-04 (rewritten for all 63 exercises, live + recorded vid
 | hanging_knee_raise | side | hip 160 / 110 |
 | reverse_lunge, bulgarian_split_squat, dumbbell_step_up | side | front knee 160 / 120 |
 | leg_extension | side | knee 150 / 110 (top = knee straight) |
+| plank (hold) | side | line held ≥ 160 (hold timer only, no body-line cue) |
 | side_plank (hold) | front | line held ≥ 160 (time only) |
 
 ### Tier C (15) — not offered

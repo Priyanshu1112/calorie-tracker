@@ -69,11 +69,11 @@ Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); i
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-60 | Barcode scanning: ZXing on-device (allowlist @zxing/browser 0.2.1), Open Food Facts lookup from browser, `off_products` publishable table (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | TODO |
-| T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31, Author OK on fitness-science "Meal planner" constants | TODO |
+| T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | TODO |
 | T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | TODO |
-| T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54, Author OK on fitness-science "Form check" table | TODO |
-| T-62d | Form check rule table: all 63 exercises (A 8 / B 40 / C 15), data only, completeness tests | AI | T-62a, Author OK on table | TODO |
+| T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | TODO |
+| T-62d | Form check rule table: all 63 exercises (A 7 / B 41 / C 15), data only, completeness tests | AI | T-62a | TODO |
 | T-62b | Live camera form check screen (lazy, opt-in, tier-honest links, no frames uploaded, prefill only) | AI | T-62d | TODO |
 | T-62c | Form check from a recorded video, on-device only (object URL, 200 MB / 3 min, 15 fps sampling, network test) | AI | T-62b | TODO |
 | T-63 | Strava sync: activity:read, Vault tokens, 7-day cache + purge, deauth webhook, kcal info only (Author: register app, secrets, capacity request) | AI + Author | T-54, T-22, T-26 | DROPPED — Author decision 2026-12-04 ("leave this") |
-| T-64 | Fitbit / Google Health sync | Author | Author decision | BLOCKED — Fitbit Web API off since 2026-11-02; Google Health API scopes restricted → yearly CASA (~US$500–4,500); see card |
+| T-64 | Fitbit / Google Health sync | Author | Author decision | DROPPED (Author decision 2026-12-04: Google Health API restricted scopes need paid yearly CASA assessment; breaks free rule) |
