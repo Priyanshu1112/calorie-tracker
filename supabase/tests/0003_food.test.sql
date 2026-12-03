@@ -13,8 +13,8 @@ select tests.as_user(:'a');
 select is((select count(*)::int from public.foods where name = 'Zqxvtest'), 1, 'authenticated can select foods');
 select throws_ok($q$insert into public.foods (name, kcal_100g, protein_100g, fat_100g, carbs_100g, source) values ('X', 1, 1, 1, 1, 't')$q$,
   '42501', null, 'authenticated cannot insert foods');
-with u as (update public.foods set name = 'Hacked' returning 1) select is((select count(*)::int from u), 0, 'authenticated cannot update foods');
-with d as (delete from public.foods returning 1) select is((select count(*)::int from d), 0, 'authenticated cannot delete foods');
+select throws_ok($q$update public.foods set name = 'Hacked'$q$, '42501', null, 'authenticated cannot update foods');
+select throws_ok($q$delete from public.foods$q$, '42501', null, 'authenticated cannot delete foods');
 reset role;
 select is((select count(*)::int from public.foods where search @@ to_tsquery('simple', 'zqxvtest')), 1, 'search tsvector matches name');
 

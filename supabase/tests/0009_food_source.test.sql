@@ -18,7 +18,7 @@ select throws_ok($q$insert into public.foods (name, kcal_100g, protein_100g, fat
 
 select tests.as_user(:'a');
 select is((select source_type from public.foods where id = '00000000-0000-0000-0000-0000000000f2'), 'usda', 'authenticated can read source_type');
-with u as (update public.foods set source_type = 'curated' returning 1) select is((select count(*)::int from u), 0, 'authenticated cannot update foods');
+select throws_ok($q$update public.foods set source_type = 'curated'$q$, '42501', null, 'authenticated cannot update foods');
 
 select * from finish();
 rollback;
