@@ -15,6 +15,8 @@ import Privacy from './pages/Legal/Privacy';
 import Terms from './pages/Legal/Terms';
 import Onboarding from './pages/Onboarding/Onboarding';
 import StepConsent from './pages/Onboarding/StepConsent';
+import DeleteAccount, { Goodbye } from './pages/Settings/DeleteAccount';
+import ExportData from './pages/Settings/ExportData';
 import Settings from './pages/Settings/Settings';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
@@ -124,6 +126,7 @@ export function AppRoutes() {
           }
         />
       )}
+      <Route path="/goodbye" element={<Goodbye />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/disclaimer" element={<Disclaimer />} />
@@ -136,11 +139,8 @@ export function AppRoutes() {
             <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<Placeholder title="Check-in" />} />
             <Route path="/settings" element={<Settings />} />
-            {/* Placeholder until the delete flow (T-22). */}
-            <Route
-              path="/settings/delete-account"
-              element={<Placeholder title="Delete account" />}
-            />
+            <Route path="/settings/export" element={<ExportData />} />
+            <Route path="/settings/delete-account" element={<DeleteAccount />} />
           </Route>
         </Route>
       </Route>

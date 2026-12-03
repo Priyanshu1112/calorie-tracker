@@ -6,14 +6,14 @@ import { useSession } from '../../hooks/useSession';
 import ProfileForm from './ProfileForm';
 import TargetsForm from './TargetsForm';
 
-// Legal pages exist (T-23); export, delete (T-22) and reminders (T-24) do not exist yet.
+// Legal pages exist (T-23); export and delete exist (T-22); reminders (T-24) do not yet.
 export const SETTINGS_LINKS = [
   { to: '/privacy', label: 'Privacy', ready: true },
   { to: '/terms', label: 'Terms', ready: true },
   { to: '/disclaimer', label: 'Disclaimer', ready: true },
   { to: '/settings/reminders', label: 'Reminders', ready: false },
-  { to: '/settings/export', label: 'Export my data', ready: false },
-  { to: '/settings/delete', label: 'Delete account', ready: false },
+  { to: '/settings/export', label: 'Export my data', ready: true },
+  { to: '/settings/delete-account', label: 'Delete account', ready: true },
 ];
 
 export default function Settings() {
