@@ -8,6 +8,7 @@ export default tseslint.config(
       'dist',
       'src/types/db.ts',
       'legacy',
+      '.claude/worktrees',
       'fix_db.js',
       'supabase/functions/!(_shared)',
       'supabase/functions/_shared/supabase.ts',
