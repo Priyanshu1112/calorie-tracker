@@ -29,10 +29,19 @@ export default defineConfig({
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         // Lazy Sakuga VFX chunks (the toggle is ~357 kB gzip): only Anime-mode users should download them.
-        globIgnores: ['**/assets/{button,toggle,tabs,toast,progress}-*.js'],
+        // Lazy ZXing scanner chunk: only people who tap "Scan barcode" download it.
+        globIgnores: ['**/assets/{button,toggle,tabs,toast,progress}-*.js', '**/assets/zxing-*.js'],
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        // Gives the lazy barcode decoder a stable chunk name (excluded from the SW precache above).
+        manualChunks: (id) => (id.includes('node_modules/@zxing/') ? 'zxing' : undefined),
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

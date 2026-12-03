@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import type { OffProduct } from '../../api/offProducts';
 import { BottomSheet } from '../../components/BottomSheet';
+import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { useAllTemplateItems, useTemplates } from '../../hooks/useTemplates';
 import { useFavouriteFoods, useFavourites } from '../../hooks/useFavourites';
@@ -9,6 +11,7 @@ import { MEAL_LABEL } from '../../lib/foodSearch';
 import type { FoodCandidate, Meal } from '../../lib/foodSearch';
 import { FoodQtyForm } from './FoodQtyForm';
 import type { QtyChoice } from './FoodQtyForm';
+import { ScanSheet } from './ScanSheet';
 
 const SEARCH_ID = 'add-food-search';
 
@@ -27,6 +30,7 @@ export function AddFoodSheet({
   hideKcal = false,
   onClose,
   onAdd,
+  onAddOff,
   onApplyTemplate,
 }: {
   meal: Meal | null;
@@ -35,27 +39,47 @@ export function AddFoodSheet({
   hideKcal?: boolean;
   onClose: () => void;
   onAdd: (meal: Meal, food: FoodCandidate, choice: QtyChoice) => void;
+  /** A scanned Open Food Facts product was chosen. */
+  onAddOff: (meal: Meal, product: OffProduct, choice: QtyChoice) => void;
   /** Applies a template to this meal (one batch insert). */
   onApplyTemplate: (meal: Meal, templateId: string) => void;
 }) {
+  const [scanning, setScanning] = useState(false);
+  // Leaving the sheet always ends scanning (the camera is stopped by ScanSheet's cleanup).
+  const close = () => {
+    setScanning(false);
+    onClose();
+  };
   return (
     <BottomSheet
       open={meal !== null}
-      onClose={onClose}
-      title={meal ? `Add to ${MEAL_LABEL[meal]}` : 'Add food'}
+      onClose={close}
+      title={meal ? (scanning ? 'Scan barcode' : `Add to ${MEAL_LABEL[meal]}`) : 'Add food'}
     >
-      {meal && (
+      {meal && scanning && (
+        <ScanSheet
+          hideKcal={hideKcal}
+          onBack={() => setScanning(false)}
+          onAddProduct={(product, choice) => {
+            onAddOff(meal, product, choice);
+            close();
+          }}
+          onDone={close}
+        />
+      )}
+      {meal && !scanning && (
         <FoodPicker
+          onScan={() => setScanning(true)}
           dietType={dietType}
           userId={userId}
           hideKcal={hideKcal}
           onPick={(food, choice) => {
             onAdd(meal, food, choice);
-            onClose();
+            close();
           }}
           onApplyTemplate={(templateId) => {
             onApplyTemplate(meal, templateId);
-            onClose();
+            close();
           }}
         />
       )}
@@ -142,6 +166,7 @@ export function FoodPicker({
   preferredUnit,
   onPick,
   onApplyTemplate,
+  onScan,
 }: {
   dietType: string;
   userId: string;
@@ -153,6 +178,8 @@ export function FoodPicker({
   preferredUnit?: string;
   onPick: (food: FoodCandidate, choice: QtyChoice) => void;
   onApplyTemplate?: (templateId: string) => void;
+  /** Shows a "Scan barcode" button on the Search tab. */
+  onScan?: () => void;
 }) {
   const [tab, setTab] = useState<Tab>('search');
   const [text, setText] = useState(initialQuery);
@@ -219,6 +246,11 @@ export function FoodPicker({
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
+          {onScan && (
+            <Button variant="secondary" needsInternet data-testid="scan-barcode" onClick={onScan}>
+              Scan barcode
+            </Button>
+          )}
           {!hasQuery && (
             <p className="text-sm text-muted dark:text-muted-dark">Type a food name to search.</p>
           )}

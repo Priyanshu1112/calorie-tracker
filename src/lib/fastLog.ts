@@ -1,4 +1,5 @@
 // Pure helpers for fast logging: recent foods, copy day, templates, favourites, custom foods.
+import { ENERGY_ERROR, ENERGY_WARN, energyGap } from './energy';
 import { entryNutrition, parsePortions } from './foodSearch';
 import type { FoodCandidate, Meal } from './foodSearch';
 import type { Portion } from './units';
@@ -11,6 +12,8 @@ export interface LogLike {
   food_id: string | null;
   user_food_id: string | null;
   quick_kcal: number | null;
+  /** Scanned Open Food Facts product (T-60). */
+  off_barcode?: string | null;
   name_snapshot: string;
   qty: number;
   unit: string;
@@ -30,6 +33,7 @@ export interface NewLog {
   food_id: string | null;
   user_food_id: string | null;
   quick_kcal: number | null;
+  off_barcode?: string | null;
   name_snapshot: string;
   qty: number;
   unit: string;
@@ -97,6 +101,7 @@ export function copyLogs(logs: readonly LogLike[], toDate: string, newId: () => 
     food_id: l.food_id,
     user_food_id: l.user_food_id,
     quick_kcal: l.quick_kcal,
+    off_barcode: l.off_barcode ?? null,
     name_snapshot: l.name_snapshot,
     qty: l.qty,
     unit: l.unit,
@@ -254,6 +259,8 @@ export function toggleFavourite(list: readonly string[], key: string): string[] 
 
 // ---- Custom food validation ----
 
+export { ENERGY_ERROR, ENERGY_WARN, energyGap };
+
 export interface CustomFoodInput {
   name: string;
   kcal_100g: number | null;
@@ -266,18 +273,6 @@ export interface CustomFoodInput {
 export type CustomFoodErrors = Partial<
   Record<'name' | 'kcal_100g' | 'protein_100g' | 'fat_100g' | 'carbs_100g' | 'energy', string>
 >;
-
-export const ENERGY_WARN = 0.2;
-export const ENERGY_ERROR = 0.35;
-
-/**
- * Same energy rule as scripts/validate-foods.ts (T-16): calc = 4 x protein + 4 x carbs + 9 x fat
- * (Atwater factors). A gap above 35 % of the entered kcal is an error; above 20 % only a warning.
- */
-export function energyGap(kcal: number, protein: number, fat: number, carbs: number): number {
-  const calc = 4 * protein + 4 * carbs + 9 * fat;
-  return kcal > 0 ? Math.abs(kcal - calc) / kcal : calc > 0 ? 1 : 0;
-}
 
 export function validateCustomFood(f: CustomFoodInput): {
   errors: CustomFoodErrors;

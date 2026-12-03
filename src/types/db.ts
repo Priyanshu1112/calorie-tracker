@@ -107,14 +107,14 @@ isOneToOne: false
                   ]
                 },"food_logs": {
                   Row: {
-                    "carbs_g": number,"created_at": string,"date": string,"deleted_at": string | null,"fat_g": number,"food_id": string | null,"grams": number,"id": string,"kcal": number,"meal": string | null,"name_snapshot": string,"protein_g": number,"qty": number,"quick_kcal": number | null,"unit": string,"unverified": boolean,"updated_at": string,"user_food_id": string | null,"user_id": string
+                    "carbs_g": number,"created_at": string,"date": string,"deleted_at": string | null,"fat_g": number,"food_id": string | null,"grams": number,"id": string,"kcal": number,"meal": string | null,"name_snapshot": string,"off_barcode": string | null,"protein_g": number,"qty": number,"quick_kcal": number | null,"unit": string,"unverified": boolean,"updated_at": string,"user_food_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "carbs_g": number,"created_at"?: string,"date": string,"deleted_at"?: string | null,"fat_g": number,"food_id"?: string | null,"grams": number,"id"?: string,"kcal": number,"meal"?: string | null,"name_snapshot": string,"protein_g": number,"qty": number,"quick_kcal"?: number | null,"unit": string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                    "carbs_g": number,"created_at"?: string,"date": string,"deleted_at"?: string | null,"fat_g": number,"food_id"?: string | null,"grams": number,"id"?: string,"kcal": number,"meal"?: string | null,"name_snapshot": string,"off_barcode"?: string | null,"protein_g": number,"qty": number,"quick_kcal"?: number | null,"unit": string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
                   }
                   Update: {
-                    "carbs_g"?: number,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"fat_g"?: number,"food_id"?: string | null,"grams"?: number,"id"?: string,"kcal"?: number,"meal"?: string | null,"name_snapshot"?: string,"protein_g"?: number,"qty"?: number,"quick_kcal"?: number | null,"unit"?: string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                    "carbs_g"?: number,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"fat_g"?: number,"food_id"?: string | null,"grams"?: number,"id"?: string,"kcal"?: number,"meal"?: string | null,"name_snapshot"?: string,"off_barcode"?: string | null,"protein_g"?: number,"qty"?: number,"quick_kcal"?: number | null,"unit"?: string,"unverified"?: boolean,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -123,6 +123,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "foods"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "food_logs_off_barcode_fkey"
+      columns: ["off_barcode"]
+isOneToOne: false
+      referencedRelation: "off_products"
+      referencedColumns: ["barcode"]
     },{
       foreignKeyName: "food_logs_user_food_id_user_id_fkey"
       columns: ["user_food_id","user_id"]
@@ -201,6 +207,20 @@ isOneToOne: false
                   }
                   Update: {
                     "arm_cm"?: number | null,"chest_cm"?: number | null,"created_at"?: string,"date"?: string,"deleted_at"?: string | null,"id"?: string,"shoulder_cm"?: number | null,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"off_products": {
+                  Row: {
+                    "barcode": string,"brand": string | null,"carbs_100g": number,"fat_100g": number,"fetched_at": string,"fiber_100g": number | null,"kcal_100g": number,"name": string,"protein_100g": number,"serving_g": number | null,"source": string,"verified": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "barcode": string,"brand"?: string | null,"carbs_100g": number,"fat_100g": number,"fetched_at"?: string,"fiber_100g"?: number | null,"kcal_100g": number,"name": string,"protein_100g": number,"serving_g"?: number | null,"source"?: string,"verified"?: boolean
+                  }
+                  Update: {
+                    "barcode"?: string,"brand"?: string | null,"carbs_100g"?: number,"fat_100g"?: number,"fetched_at"?: string,"fiber_100g"?: number | null,"kcal_100g"?: number,"name"?: string,"protein_100g"?: number,"serving_g"?: number | null,"source"?: string,"verified"?: boolean
                   }
                   Relationships: [
                     
@@ -439,7 +459,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "purge_soft_deleted":
+            "cache_off_product":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"purge_soft_deleted":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "respond_adjustment":

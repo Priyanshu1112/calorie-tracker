@@ -52,6 +52,7 @@ export function useFoodLogMutations(date: string, userId: string) {
         food_id: l.food_id ?? null,
         user_food_id: l.user_food_id ?? null,
         quick_kcal: l.quick_kcal ?? null,
+        off_barcode: l.off_barcode ?? null,
         name_snapshot: l.name_snapshot,
         qty: l.qty,
         unit: l.unit,

@@ -33,6 +33,11 @@ const ITEMS = [
     text: 'If you use training: your health questionnaire answers, training programs, workouts and sets, and training suggestions.',
     required: false,
   },
+  {
+    id: 'f',
+    text: 'If you scan a barcode: your browser sends only the barcode number to Open Food Facts, which sees your IP address. The camera picture never leaves your phone.',
+    required: false,
+  },
   { id: 'd', text: 'We send error reports that contain no personal data.', required: false },
 ];
 

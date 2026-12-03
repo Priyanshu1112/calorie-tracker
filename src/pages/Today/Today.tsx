@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FoodLog } from '../../api/foodLogs';
+import type { OffProduct } from '../../api/offProducts';
 import { SfxWord } from '../../anime/SfxWord';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -94,6 +95,33 @@ function TodayBody({
         carbs_g: c.carbs_g,
         // Only verified shared foods count as verified (no tick on estimates or own foods).
         unverified: !(food.kind === 'food' && food.verified),
+      },
+      {
+        onSuccess: () => setLoggedCount((n) => n + 1),
+        onError: () => toast.show(SAVE_ERROR, 'error'),
+      },
+    );
+  };
+
+  const onAddOff = (meal: Meal, product: OffProduct, c: QtyChoice) => {
+    add.mutate(
+      {
+        id: crypto.randomUUID(),
+        date,
+        meal,
+        food_id: null,
+        user_food_id: null,
+        off_barcode: product.barcode,
+        name_snapshot: product.name,
+        qty: c.qty,
+        unit: c.unit,
+        grams: c.grams,
+        kcal: c.kcal,
+        protein_g: c.protein_g,
+        fat_g: c.fat_g,
+        carbs_g: c.carbs_g,
+        // Open Food Facts data is never verified.
+        unverified: true,
       },
       {
         onSuccess: () => setLoggedCount((n) => n + 1),
@@ -255,6 +283,7 @@ function TodayBody({
         onApplyTemplate={onApplyTemplate}
         onClose={() => setAddMeal(null)}
         onAdd={onAdd}
+        onAddOff={onAddOff}
       />
 
       <BottomSheet

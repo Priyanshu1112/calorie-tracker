@@ -26,6 +26,7 @@ function Row({
           <p className="truncate">{log.name_snapshot}</p>
           <p className="text-sm text-muted dark:text-muted-dark">
             {log.qty} {log.unit}
+            {log.off_barcode && ' · Open Food Facts · not verified'}
           </p>
         </div>
         <div className="flex items-center gap-1">
