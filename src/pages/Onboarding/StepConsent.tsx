@@ -23,6 +23,11 @@ const ITEMS = [
     required: true,
   },
   { id: 'b', text: 'We store your food and weight logs.', required: true },
+  {
+    id: 'c',
+    text: 'If you turn on Anime mode: the avatar features you pick (skin tone, hair, face shape, beard, glasses) and your avatar settings. A selfie, if you use one, is read only on your phone and is never uploaded or stored.',
+    required: false,
+  },
   { id: 'd', text: 'We send error reports that contain no personal data.', required: false },
 ];
 

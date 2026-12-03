@@ -11,6 +11,7 @@ export const SETTINGS_LINKS = [
   { to: '/privacy', label: 'Privacy', ready: true },
   { to: '/terms', label: 'Terms', ready: true },
   { to: '/disclaimer', label: 'Disclaimer', ready: true },
+  { to: '/settings/anime', label: 'Anime mode', ready: true },
   { to: '/settings/reminders', label: 'Reminders', ready: true },
   { to: '/settings/export', label: 'Export my data', ready: true },
   { to: '/settings/delete-account', label: 'Delete account', ready: true },

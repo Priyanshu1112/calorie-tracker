@@ -37,6 +37,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"anime_profiles": {
+                  Row: {
+                    "aura_color": string,"beard": string,"body_arm": number,"body_chest": number,"body_fat": number,"body_shoulder": number,"body_waist": number,"body_week": string | null,"created_at": string,"deleted_at": string | null,"enabled": boolean,"face_shape": string,"glasses": boolean,"hair_color": string,"hair_length": string,"id": string,"intensity": string,"outfit": string,"pose": string,"rank": string | null,"rank_week": string | null,"sfx": boolean,"skin_tone": number,"theme": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aura_color"?: string,"beard"?: string,"body_arm"?: number,"body_chest"?: number,"body_fat"?: number,"body_shoulder"?: number,"body_waist"?: number,"body_week"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"enabled"?: boolean,"face_shape"?: string,"glasses"?: boolean,"hair_color"?: string,"hair_length"?: string,"id"?: string,"intensity"?: string,"outfit"?: string,"pose"?: string,"rank"?: string | null,"rank_week"?: string | null,"sfx"?: boolean,"skin_tone"?: number,"theme"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "aura_color"?: string,"beard"?: string,"body_arm"?: number,"body_chest"?: number,"body_fat"?: number,"body_shoulder"?: number,"body_waist"?: number,"body_week"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"enabled"?: boolean,"face_shape"?: string,"glasses"?: boolean,"hair_color"?: string,"hair_length"?: string,"id"?: string,"intensity"?: string,"outfit"?: string,"pose"?: string,"rank"?: string | null,"rank_week"?: string | null,"sfx"?: boolean,"skin_tone"?: number,"theme"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"day_status": {
                   Row: {
                     "complete": boolean,"created_at": string,"date": string,"deleted_at": string | null,"id": string,"updated_at": string,"user_id": string
@@ -299,7 +313,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "respond_adjustment":
+            "purge_soft_deleted":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"respond_adjustment":
 { Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
                            },
 "save_recipe":
