@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
+import { Avatar, avatarFromSettings } from '../../anime/avatar/Avatar';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useAnimeSettings, useSaveAnimeProfile } from '../../hooks/useAnime';
@@ -17,8 +18,6 @@ const POSES = ['stand', 'flex', 'rest'] as const;
 const FREE_OUTFIT = 'tee';
 const FREE_AURA = 'goal';
 const LOCKED = 'Unlocks with rank';
-// The face editor route is added in T-43; the link stays hidden until then.
-const AVATAR_EDITOR_READY = false;
 
 // Select where some options can be disabled (the shared Select has no per-option disable).
 function ChoiceSelect({
@@ -155,17 +154,17 @@ export default function Anime() {
               />
             </div>
           </Card>
-          {AVATAR_EDITOR_READY && (
-            <Card>
-              <h2 className="text-xl font-semibold">Your avatar</h2>
-              <Link
-                to="/settings/anime/avatar"
-                className="mt-2 inline-flex min-h-[44px] items-center underline"
-              >
+          <Card>
+            <h2 className="text-xl font-semibold">Your avatar</h2>
+            <div className="mt-2 flex items-center gap-4">
+              <div className="rounded-card bg-[#eef0ff] px-2 pt-2">
+                <Avatar {...avatarFromSettings(settings, 'Your avatar', { size: 120 })} />
+              </div>
+              <Link to="/settings/anime/avatar" className="inline-flex min-h-[44px] items-center underline">
                 Edit face
               </Link>
-            </Card>
-          )}
+            </div>
+          </Card>
         </>
       )}
       <p className="text-sm text-muted dark:text-muted-dark">Not medical advice.</p>

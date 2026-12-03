@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import { Avatar } from '../../anime/avatar/Avatar';
+import type { AvatarProps } from '../../anime/avatar/Avatar';
+import { BODY_TARGETS } from '../../lib/anime';
+import type { BodyParams, PhysiqueGoal } from '../../lib/anime';
 import { BottomNav } from '../../components/BottomNav';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
@@ -27,6 +31,45 @@ const units = [
   { value: 'roti', label: 'roti' },
   { value: 'piece', label: 'piece' },
 ];
+
+const FACES: AvatarProps['face'][] = [
+  { skinTone: 2, hairColor: 'dark_brown', hairLength: 'short', faceShape: 'oval', beard: 'none', glasses: false },
+  { skinTone: 5, hairColor: 'black', hairLength: 'buzz', faceShape: 'square', beard: 'short', glasses: true },
+  { skinTone: 7, hairColor: 'dyed_pink', hairLength: 'long', faceShape: 'heart', beard: 'none', glasses: false },
+];
+const OUTFITS: AvatarProps['outfit'][] = ['tee', 'hoodie', 'gi', 'jacket', 'armor', 'cape'];
+const POSES: AvatarProps['pose'][] = ['stand', 'flex', 'rest'];
+const ZERO: BodyParams = { shoulder: 0, chest: 0, arm: 0, waist: 0, fat: 0 };
+
+function AvatarCell({ caption, ...p }: Omit<AvatarProps, 'title' | 'size'> & { caption: string }) {
+  return (
+    <figure className="flex flex-col items-center gap-1">
+      <div className="rounded-card bg-[#eef0ff] px-2 pt-2">
+        <Avatar {...p} size={200} title={`Avatar: ${caption}`} />
+      </div>
+      <figcaption className="text-xs text-muted dark:text-muted-dark">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function AvatarGallery() {
+  const targets = Object.entries(BODY_TARGETS) as [PhysiqueGoal, BodyParams][];
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {targets.map(([k, body], i) => (
+        <AvatarCell key={k} caption={k} face={FACES[i % 3] as AvatarProps['face']} body={body} outfit="tee" pose="stand" aura={null} />
+      ))}
+      {FACES.map((f, i) => (
+        <AvatarCell key={`z${i}`} caption={`body 0, face ${i + 1}`} face={f} body={ZERO} outfit="tee" pose="stand" aura={null} />
+      ))}
+      {OUTFITS.map((o, i) => (
+        <AvatarCell key={o} caption={`outfit ${o}, ${POSES[i % 3]}`} face={FACES[i % 3] as AvatarProps['face']} body={BODY_TARGETS.v_taper} outfit={o} pose={POSES[i % 3] as AvatarProps['pose']} aura={null} />
+      ))}
+      <AvatarCell caption="aura level 3, flex" face={FACES[0] as AvatarProps['face']} body={BODY_TARGETS.mass} outfit="hoodie" pose="flex" aura={{ color: '#7c5cff', level: 3 }} />
+      <AvatarCell caption="fat 3, hair white" face={{ ...(FACES[1] as AvatarProps['face']), hairColor: 'white', beard: 'full' }} body={{ ...ZERO, fat: 3, waist: 2 }} outfit="tee" pose="rest" aura={null} />
+    </div>
+  );
+}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -129,6 +172,10 @@ function Demo() {
               <Button onClick={() => setSheet(false)}>Add</Button>
             </div>
           </BottomSheet>
+        </Section>
+
+        <Section title="Avatar">
+          <AvatarGallery />
         </Section>
 
         <Section title="Disclaimer">
