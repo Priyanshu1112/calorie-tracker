@@ -56,7 +56,7 @@ PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-50 | DB: training schema (exercises, PAR-Q, programs, sessions, sets, suggestions) | AI | T-40 | DONE — training schema, API, export, consent v3 (merge ac0b4b3) |
-| T-51 | PAR-Q style screen (gate before training) | AI | T-50 | TODO |
+| T-51 | PAR-Q style screen (gate before training) | AI | T-50 | REVIEW |
 | T-52 | Exercise library (~60, own words) + 4 fixed templates | AI | T-50, T-42 | TODO |
 | T-53 | Logic: double progression, deload, PRs, start loads | AI | T-52 | TODO |
 | T-54 | Pick template + workout logger + rest timer + last session | AI | T-51, T-52, T-53 | TODO |

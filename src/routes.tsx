@@ -19,6 +19,8 @@ import Privacy from './pages/Legal/Privacy';
 import Terms from './pages/Legal/Terms';
 import Onboarding from './pages/Onboarding/Onboarding';
 import StepConsent from './pages/Onboarding/StepConsent';
+import Parq from './pages/Training/Parq';
+import TrainingGate from './pages/Training/TrainingGate';
 import Anime from './pages/Settings/Anime';
 import AvatarEditor from './pages/Settings/AvatarEditor';
 import DeleteAccount, { Goodbye } from './pages/Settings/DeleteAccount';
@@ -27,6 +29,16 @@ import Reminders from './pages/Settings/Reminders';
 import Settings from './pages/Settings/Settings';
 
 const Components = lazy(() => import('./pages/Dev/Components'));
+
+// Placeholder until the workout screens (T-53/T-54) replace it.
+function TrainingHome() {
+  return (
+    <main className="mx-auto flex max-w-xl flex-col gap-3 p-4">
+      <h1 className="text-xl font-semibold">Training</h1>
+      <p>Your training plans are coming soon.</p>
+    </main>
+  );
+}
 
 function Loading() {
   return <p className="p-4 text-text dark:text-text-dark">Loading…</p>;
@@ -137,6 +149,10 @@ export function AppRoutes() {
             <Route path="/foods" element={<Foods />} />
             <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<CheckIn />} />
+            <Route path="/training/parq" element={<Parq />} />
+            <Route path="/training" element={<TrainingGate />}>
+              <Route index element={<TrainingHome />} />
+            </Route>
             <Route path="/settings" element={<Settings />} />
             <Route path="/settings/export" element={<ExportData />} />
             <Route path="/settings/anime" element={<Anime />} />

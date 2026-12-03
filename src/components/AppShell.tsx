@@ -9,6 +9,7 @@ const navItems = [
   { key: 'today', label: 'Today', icon: '◔' },
   { key: 'foods', label: 'Foods', icon: '🍽' },
   { key: 'weight', label: 'Weight', icon: '⚖' },
+  { key: 'training', label: 'Train', icon: '🏋' },
   { key: 'checkin', label: 'Check-in', icon: '✓' },
   { key: 'settings', label: 'Settings', icon: '⚙' },
 ];
