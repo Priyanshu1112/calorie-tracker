@@ -65,6 +65,23 @@ Honest note: the workout logger is NOT a differentiator (Hevy/Strong/wger are fr
 | 6 | Safety copy | "Stop if you feel pain or dizziness." |
 | 7 | Progress | Measurements (waist, chest, arm, shoulder), personal records. |
 
+### Release v0.15 — Anime mode (after v0.1 ships, before v0.2; ~4 tasks)
+Optional look, switched on in Settings (default off). Original art only — no characters, names or art from any existing anime. Motion style inspired by Sakuga VFX (github.com/finktheartist/sakuga-vfx, MIT — attribute in About).
+
+| # | Feature | Details |
+|---|---|---|
+| 1 | Anime controls | Buttons, toggles, sliders, tabs, toasts, progress ring/bars react like anime: squash/overshoot springs, impact bursts, speed lines, manga SFX words ("LOGGED!", "TARGET HIT!"). Honour `prefers-reduced-motion` (static fallback). No new runtime deps beyond the allowlist; vendor the MIT files with licence header. |
+| 2 | Avatar from selfie (on-device) | Optional. Camera/photo runs **only in the browser** (MediaPipe Face Landmarker); extracts features only: skin tone, hair colour/length, face shape, beard, glasses. **The photo is never uploaded or stored**; only the chosen feature values are saved. User can edit every feature by hand or skip the selfie. Not a photo filter: the face is drawn from our own layered SVG parts, so no AI image model, no cost, no copyright-trained style. |
+| 3 | Body that follows real progress | Parametric SVG body (shoulder width, waist, arm/chest size, body-fat look). Driven by real data only: weight trend (EMA) vs start, logged measurements (waist, chest, arm, shoulder), physique goal (sets the target silhouette), and in v0.2 training consistency/PRs. Changes are gradual (max one step per weekly check-in), shown as "direction", never as a promise of the user's real body. |
+| 4 | Personal selections | Outfit, colour theme, aura colour, pose, SFX on/off, intensity (calm / normal / hype). |
+| 5 | Goal theme | Physique goal picks the default symbol, palette and target silhouette (V-taper, Mass, Lean, …); gain/lose/maintain sets the direction of change. |
+| 6 | Ranks + arcs | Rank E→D→C→B→A→S from logging consistency (complete days) and trend moving toward goal at a safe rate — never from eating less. Weekly check-in shown as a short "training arc" scene. Outfits/auras unlock with rank. |
+| 7 | Extras | Streak aura (glow grows with consecutive complete days, resets gently), protein "power-up" when protein target hit, rest/recovery pose, PR burst (v0.2). |
+
+Safety (hard rules): if any safety flag is set, Anime mode shows controls only — no body changes, no ranks, no calorie celebrations. Never reward a deficit beyond limits or "losing too fast". No before/after body comparison sharing. Avatar feature values are personal data: included in export and deletion; consent item added (consent version bumped).
+
+Risks: art quality of AI-drawn SVG (mitigate: review screenshots at 360 px, keep style simple/flat); bundle size (lazy-load Anime mode + MediaPipe model only when enabled); battery (cap animation frame work).
+
 ### Phase 2 (only if ≥30% of beta users still logging at week 4, with ≥20 non-friend beta users)
 Physique-goal custom training emphasis; offline writes with sync; barcode scan (ZXing primary — BarcodeDetector unsupported on iOS); meal plan generator + swaps; grocery list; water/sleep.
 
