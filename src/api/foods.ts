@@ -7,12 +7,23 @@ export type UserFoodInput = Omit<Database['public']['Tables']['user_foods']['Ins
 export type UserFoodUpdate = Omit<Database['public']['Tables']['user_foods']['Update'], 'user_id'>;
 
 // Full-text search on the generated `search` column ('simple' config, matches name and Hindi name).
+// Curated rows first, then USDA, then others. PostgREST cannot order by ts_rank, so ties are by name.
+// 'curated' < 'off' < 'usda' alphabetically, so USDA is moved ahead of 'off' after the query.
+const SOURCE_ORDER: Record<string, number> = { curated: 0, usda: 1, off: 2 };
+
 export async function searchFoods(query: string, limit = 25) {
-  return supabase
+  const res = await supabase
     .from('foods')
     .select('*')
     .textSearch('search', query, { type: 'websearch', config: 'simple' })
+    .order('source_type')
+    .order('name')
     .limit(limit);
+  const rows = res.data as Food[] | null;
+  if (rows) {
+    rows.sort((a, b) => (SOURCE_ORDER[a.source_type] ?? 9) - (SOURCE_ORDER[b.source_type] ?? 9));
+  }
+  return res;
 }
 
 export async function listUserFoods() {

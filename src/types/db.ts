@@ -79,14 +79,14 @@ isOneToOne: false
                   ]
                 },"foods": {
                   Row: {
-                    "carbs_100g": number,"created_at": string,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"search": unknown,"source": string,"verified": boolean
+                    "carbs_100g": number,"created_at": string,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"search": unknown,"source": string,"source_type": string,"usda_fdc_id": number | null,"verified": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "carbs_100g": number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"search"?: never,"source": string,"verified"?: boolean
+                    "carbs_100g": number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g": number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g": number,"name": string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g": number,"search"?: never,"source": string,"source_type"?: string,"usda_fdc_id"?: number | null,"verified"?: boolean
                   }
                   Update: {
-                    "carbs_100g"?: number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"search"?: never,"source"?: string,"verified"?: boolean
+                    "carbs_100g"?: number,"created_at"?: string,"diet_tags"?: (string)[] | null,"fat_100g"?: number,"fiber_100g"?: number | null,"id"?: string,"kcal_100g"?: number,"name"?: string,"name_hi"?: string | null,"portions"?: NonNullable<Json>,"protein_100g"?: number,"search"?: never,"source"?: string,"source_type"?: string,"usda_fdc_id"?: number | null,"verified"?: boolean
                   }
                   Relationships: [
                     
