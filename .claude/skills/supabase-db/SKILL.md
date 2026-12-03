@@ -37,6 +37,17 @@ create policy weights_delete on public.weights for delete to authenticated using
 - `security definer` / RPCs that receive ids must check each referenced row belongs to `auth.uid()` (foreign keys are NOT checked by RLS).
 - `foods`, `exercises` (public): RLS on, `select to authenticated using (true)`, no write policies.
 
+## Grants (mandatory for every new table)
+Supabase grants anon/authenticated all privileges on new public tables, and RLS does not cover TRUNCATE. Migration 0015 trims the defaults, but every new table must still state its grants explicitly. Add after the policies:
+```sql
+-- user table: clients may only do CRUD (RLS limits rows); anon gets nothing
+revoke all on public.weights from anon;
+revoke truncate, references, trigger on public.weights from authenticated;
+-- read-only table (foods, exercises, targets, adjustments, ...): also drop writes
+revoke insert, update, delete on public.exercises from authenticated;
+```
+Add a pgTAP check (`truncate` as authenticated throws 42501; anon has 0 grants). Never grant TRUNCATE to a client role.
+
 ## RLS test (required for every new table) — pgTAP in `supabase/tests/`
 Create user A and user B, insert a row as A, then as B assert: select returns 0 rows, update affects 0 rows, delete affects 0 rows, insert with A's user_id fails. Include `supabase/tests/_helpers.psql` (created in T-03, see its test-file shape).
 To switch back to the service role inside a test, use `reset role;` (the `tests` schema is not usable as `authenticated`). `tests.as_user()` is called while still the postgres role.
