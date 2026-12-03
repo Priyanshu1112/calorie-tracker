@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import {
@@ -10,8 +10,10 @@ import {
 } from '../../hooks/useWorkout';
 import type { TrainingSuggestion } from '../../api/trainingSuggestions';
 import type { WorkoutSet } from '../../api/workouts';
-import { deloadSets } from '../../lib/training';
-import type { Exercise, TemplateSlot } from '../../lib/training';
+import { emitPr, prKind } from '../../lib/prEvents';
+import type { PrKind } from '../../lib/prEvents';
+import { deloadSets, isNewPr, personalRecords } from '../../lib/training';
+import type { Exercise, ExerciseSession, TemplateSlot } from '../../lib/training';
 import { SetRow } from './SetRow';
 import type { SetRowState } from './SetRow';
 
@@ -27,6 +29,10 @@ export interface ExerciseCardProps {
   lastSets: readonly WorkoutSet[];
   lastDate: string | null;
   suggestions: readonly TrainingSuggestion[];
+  /** Finished-session history of THIS exercise (for PR detection). */
+  history: readonly ExerciseSession[];
+  /** Session date (user-local), used for the PR history entry. */
+  date: string;
   onRest: (seconds: number) => void;
   onInfo: (exercise: Exercise) => void;
 }
@@ -59,11 +65,23 @@ function initialRows(p: ExerciseCardProps, kg: number | null): SetRowState[] {
 }
 
 export function ExerciseCard(props: ExerciseCardProps) {
-  const { sessionId, slot, exercise, deload, lastSets, lastDate, suggestions, onRest, onInfo } =
-    props;
+  const {
+    sessionId,
+    slot,
+    exercise,
+    deload,
+    lastSets,
+    lastDate,
+    suggestions,
+    history,
+    date,
+    onRest,
+    onInfo,
+  } = props;
   const bodyweight = isBodyweight(exercise);
   const startKg = prefillKg(exercise, suggestions, lastSets);
   const [rows, setRows] = useState<SetRowState[]>(() => initialRows(props, startKg));
+  const pendingKind = useRef<PrKind>('weight');
   const save = useSaveSet(sessionId);
   const remove = useDeleteSet(sessionId);
   const targetSets = deload ? deloadSets(slot.sets) : slot.sets;
@@ -72,8 +90,32 @@ export function ExerciseCard(props: ExerciseCardProps) {
   const patch = (id: string, p: Partial<SetRowState>) =>
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...p } : r)));
 
+  // New PR when this set beats the records from finished sessions + the other saved sets of
+  // this session. The first ever session of an exercise has nothing to beat, so no PR.
+  function beatsRecord(row: SetRowState): boolean {
+    if (row.warmup || history.length === 0) return false;
+    const toSet = (r: SetRowState) => ({
+      kg: bodyweight ? 0 : Number(r.kg),
+      reps: r.reps,
+      warmup: r.warmup,
+    });
+    const others = rows.filter((r) => r.saved && r.id !== row.id).map(toSet);
+    const entry = (sets: ReturnType<typeof toSet>[]): ExerciseSession => ({
+      date,
+      exerciseId: exercise.id,
+      sets,
+    });
+    const before = personalRecords([...history, entry(others)], exercise);
+    const after = personalRecords([...history, entry([...others, toSet(row)])], exercise);
+    if (!isNewPr(before, after)) return false;
+    pendingKind.current = prKind(before, after);
+    return true;
+  }
+
   function done(row: SetRowState) {
-    patch(row.id, { saved: true }); // optimistic
+    const pr = beatsRecord(row);
+    const kind = pendingKind.current;
+    patch(row.id, { saved: true, pr }); // optimistic
     save.mutate(
       {
         id: row.id,
@@ -85,8 +127,11 @@ export function ExerciseCard(props: ExerciseCardProps) {
         warmup: row.warmup,
       },
       {
-        onSuccess: () => onRest(slot.restSec),
-        onError: () => patch(row.id, { saved: false }),
+        onSuccess: () => {
+          if (pr) emitPr({ exerciseId: exercise.id, kind });
+          onRest(slot.restSec);
+        },
+        onError: () => patch(row.id, { saved: false, pr: false }),
       },
     );
   }

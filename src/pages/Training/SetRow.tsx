@@ -10,6 +10,8 @@ export interface SetRowState {
   warmup: boolean;
   /** True once this exact content is saved. Editing makes it dirty again. */
   saved: boolean;
+  /** True when saving this set beat a personal record. */
+  pr?: boolean;
 }
 
 export interface SetRowProps {
@@ -42,6 +44,11 @@ export function SetRow({
         <span className="min-w-[3.5rem] pb-3 text-sm text-muted dark:text-muted-dark">
           Set {position}
         </span>
+        {row.pr && row.saved && (
+          <span className="mb-3 rounded-full bg-primary px-2 py-1 text-xs font-semibold text-[#0B0F14]">
+            New PR!
+          </span>
+        )}
         {bodyweight ? (
           <span className="pb-3">Bodyweight</span>
         ) : (

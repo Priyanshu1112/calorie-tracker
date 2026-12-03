@@ -32,3 +32,16 @@ export async function respondSuggestion(id: string, status: 'accepted' | 'dismis
     .select()
     .single();
 }
+
+// Accepted harder_variant / add_set suggestions since a week; the logger applies them to the slot.
+export async function listAcceptedChanges(userId: string, fromWeek: string) {
+  return supabase
+    .from('training_suggestions')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('status', 'accepted')
+    .in('kind', ['harder_variant', 'add_set'])
+    .gte('week_start', fromWeek)
+    .is('deleted_at', null)
+    .order('created_at');
+}

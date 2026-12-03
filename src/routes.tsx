@@ -21,6 +21,7 @@ import Onboarding from './pages/Onboarding/Onboarding';
 import StepConsent from './pages/Onboarding/StepConsent';
 import Parq from './pages/Training/Parq';
 import PickTemplate from './pages/Training/PickTemplate';
+import Progress from './pages/Training/Progress';
 import TrainingGate from './pages/Training/TrainingGate';
 import TrainingHome from './pages/Training/TrainingHome';
 import WorkoutLogger from './pages/Training/WorkoutLogger';
@@ -146,6 +147,7 @@ export function AppRoutes() {
             <Route path="/training" element={<TrainingGate />}>
               <Route index element={<TrainingHome />} />
               <Route path="pick" element={<PickTemplate />} />
+              <Route path="progress" element={<Progress />} />
               <Route path="workout/:sessionId" element={<WorkoutLogger />} />
             </Route>
             <Route path="/settings" element={<Settings />} />
