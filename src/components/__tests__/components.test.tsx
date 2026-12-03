@@ -205,4 +205,11 @@ describe('BottomNav', () => {
     await userEvent.click(screen.getByRole('button', { name: /Weight/ }));
     expect(onSelect).toHaveBeenCalledWith('weight');
   });
+  it('shows a badge only on items that ask for one', () => {
+    const withBadge = items.map((i) => (i.key === 'check-in' ? { ...i, badge: true } : i));
+    const { rerender } = render(<BottomNav items={items} activeKey="today" onSelect={vi.fn()} />);
+    expect(screen.queryByTestId('badge-check-in')).toBeNull();
+    rerender(<BottomNav items={withBadge} activeKey="today" onSelect={vi.fn()} />);
+    expect(screen.getByTestId('badge-check-in')).toBeInTheDocument();
+  });
 });
