@@ -27,6 +27,11 @@ export default function Privacy() {
           phone and is never uploaded or stored. This data is included in your export and deleted
           with your account.
         </li>
+        <li>
+          If you use training: your health questionnaire answers (PAR-Q), training programs,
+          workouts and sets, and training suggestions. This data is included in your export and
+          deleted with your account.
+        </li>
         <li>If you opt in, a daily reminder notification. You can turn it off at any time.</li>
         <li>Error reports that contain no personal data, so we can fix bugs.</li>
       </ul>

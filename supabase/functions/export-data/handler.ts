@@ -22,6 +22,11 @@ export const EXPORT_TABLES: ReadonlyArray<readonly [string, string]> = [
   ['recipes', 'id'],
   ['recipe_items', 'id'],
   ['anime_profiles', 'id'],
+  ['parq_responses', 'id'],
+  ['training_programs', 'id'],
+  ['workout_sessions', 'id'],
+  ['workout_sets', 'id'],
+  ['training_suggestions', 'id'],
 ];
 
 const PAGE = 1000; // PostgREST returns at most 1000 rows per request by default.
