@@ -153,10 +153,13 @@ export function isNewPr(before: PRs, after: PRs): boolean {
   );
 }
 
-/** Conservative beginner start load (fitness-science); null = user types the stack kg. */
+/**
+ * Conservative beginner start load (fitness-science); null = user types the stack kg.
+ * Any barbell lift (incl. barbell curl, the only barbell isolation) starts at the empty bar.
+ */
 export function startLoadKg(ex: Exercise): number | null {
   if (ex.kind === 'bodyweight' || ex.equipment === 'bodyweight') return 0;
-  if (ex.equipment === 'barbell' && ex.kind === 'compound') return 20;
+  if (ex.equipment === 'barbell') return 20;
   if (ex.equipment === 'dumbbell') return 5;
   return null;
 }

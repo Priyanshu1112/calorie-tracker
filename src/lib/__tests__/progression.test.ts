@@ -149,5 +149,6 @@ describe('startLoadKg', () => {
     expect(startLoadKg(ex('dumbbell_curl'))).toBe(5);
     expect(startLoadKg(ex('push_up'))).toBe(0);
     expect(startLoadKg(ex('lat_pulldown'))).toBeNull();
+    expect(startLoadKg(ex('barbell_curl'))).toBe(20);
   });
 });
