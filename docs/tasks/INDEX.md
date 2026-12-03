@@ -25,7 +25,7 @@
 | T-20 | Weekly check-in screen | AI | T-14, T-18, T-19 | TODO |
 | T-21 | Settings + target override | AI | T-15 | DONE |
 | T-22 | Export + delete account | AI | T-21 | TODO |
-| T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | REVIEW |
+| T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
 | T-24 | Daily push reminder | AI | T-21 | TODO |
 | T-25 | PWA + offline read | AI | T-17 | TODO |
 | T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | TODO |
