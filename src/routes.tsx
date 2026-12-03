@@ -13,6 +13,7 @@ import Foods from './pages/Foods/Foods';
 import CheckIn from './pages/CheckIn/CheckIn';
 import Today from './pages/Today/Today';
 import Weight from './pages/Weight/Weight';
+import About from './pages/Legal/About';
 import Disclaimer from './pages/Legal/Disclaimer';
 import Privacy from './pages/Legal/Privacy';
 import Terms from './pages/Legal/Terms';
@@ -126,6 +127,7 @@ export function AppRoutes() {
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/disclaimer" element={<Disclaimer />} />
+      <Route path="/about" element={<About />} />
       <Route element={<RequireSession />}>
         <Route path="/onboarding" element={<OnboardingGate />} />
         <Route element={<RequireProfile />}>

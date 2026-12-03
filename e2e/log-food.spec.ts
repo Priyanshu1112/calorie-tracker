@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import type { Page } from '@playwright/test';
 import { CONSENT_VERSION } from '../src/legal/version';
 import { adminClient, loginLink } from './support/supabaseAdmin';
@@ -114,7 +115,7 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
     // Dal 198 + Rice 195 + Roti 1.5 x 40 g x 2.66 = 160 kcal => 553 eaten.
     await expect(ring).toHaveAttribute('aria-label', '1447 kcal left');
     await expect(page.getByRole('progressbar', { name: 'Protein' })).toBeVisible();
-    await page.screenshot({ path: `${SHOT}-today-360-light.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-today-360-light.png`, fullPage: true });
 
     // Edit qty: Dal 1.5 -> 2 katori = 264 kcal (+66).
     await page.getByRole('button', { name: `Options for Dal ${tag}` }).click();
@@ -150,7 +151,7 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
     ] as const) {
       await page.setViewportSize({ width: w, height: h });
       await page.emulateMedia({ colorScheme: scheme });
-      await page.screenshot({ path: `${SHOT}-today-${w}-${scheme}.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-today-${w}-${scheme}.png`, fullPage: true });
     }
     await page.setViewportSize({ width: 360, height: 800 });
     await page.getByRole('button', { name: '+ Add to Snacks' }).click();
@@ -168,9 +169,9 @@ test('today: add 3 foods, edit qty, delete, change day', async ({ page, baseURL 
       page.getByRole('list', { name: 'Search results' }).getByLabel('Verified'),
     ).toBeVisible();
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.screenshot({ path: `${SHOT}-add-360-dark.png` });
+    await shot(page, { path: `${SHOT}-add-360-dark.png` });
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.screenshot({ path: `${SHOT}-add-360-light.png` });
+    await shot(page, { path: `${SHOT}-add-360-light.png` });
   } finally {
     await admin.from('food_logs').delete().eq('user_id', userId);
     await admin.from('foods').delete().like('name', `% ${tag}`);

@@ -1,4 +1,5 @@
 import { CONSENT_VERSION } from '../src/legal/version';
+import { shot } from './support/shot';
 import { test, expect } from '@playwright/test';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { addDays, localToday } from '../src/lib/dates';
@@ -78,7 +79,7 @@ test('weight: add 3, edit one, delete one, chart renders', async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.emulateMedia({ colorScheme: scheme });
       await expect(page.getByTestId('weight-chart').locator('canvas')).toBeVisible();
-      await page.screenshot({ path: `${SHOT}-weight-${w}-${scheme}.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-weight-${w}-${scheme}.png`, fullPage: true });
     }
   } finally {
     await admin.auth.admin.deleteUser(userId);

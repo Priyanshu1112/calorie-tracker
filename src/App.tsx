@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { BrowserRouter } from 'react-router-dom';
+import { AnimeProvider } from './anime/AnimeContext';
 import { supabase } from './api/client';
 import {
   CACHE_MAX_AGE_MS,
@@ -35,12 +36,14 @@ export default function App() {
         },
       }}
     >
-      <ToastProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-        <UpdatePrompt />
-      </ToastProvider>
+      <AnimeProvider>
+        <ToastProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+          <UpdatePrompt />
+        </ToastProvider>
+      </AnimeProvider>
     </PersistQueryClientProvider>
   );
 }

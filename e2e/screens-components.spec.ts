@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+import { shot } from './support/shot';
 
 const sizes = [
   { name: '360', width: 360, height: 800 },
@@ -13,7 +14,7 @@ for (const size of sizes) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/dev/components');
       await page.getByRole('heading', { name: 'Components' }).waitFor();
-      await page.screenshot({
+      await shot(page, {
         path: `docs/tasks/reports/screens/T-05-components-${size.name}-${scheme}.png`,
         fullPage: true,
       });

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { CONSENT_VERSION } from '../src/legal/version';
 
@@ -25,7 +26,7 @@ test.describe('consent and legal pages', () => {
       await expect(page.getByText('Draft — not reviewed by a lawyer')).toBeVisible();
     }
     await page.goto('/privacy');
-    await page.screenshot({ path: `${SHOT}-privacy-360-light.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-privacy-360-light.png`, fullPage: true });
   });
 
   test('onboarding asks for consent first and the button needs the checkbox', async ({ page }) => {
@@ -37,7 +38,7 @@ test.describe('consent and legal pages', () => {
       await expect(page).toHaveURL(/\/onboarding$/);
       await expect(page.getByRole('heading', { name: 'Your data and consent' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Agree and continue' })).toBeDisabled();
-      await page.screenshot({ path: `${SHOT}-consent-360-dark.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-consent-360-dark.png`, fullPage: true });
       await page.getByLabel('I am 18 or older and agree').check();
       await page.getByRole('button', { name: 'Agree and continue' }).click();
       await expect(page.getByRole('heading', { name: 'About you' })).toBeVisible();

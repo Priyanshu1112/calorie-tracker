@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSakuga } from '../../anime/AnimeContext';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -9,11 +10,41 @@ import { useSession } from '../../hooks/useSession';
 import { useTarget } from '../../hooks/useTarget';
 import { useUserFoodMutations, useUserFoods } from '../../hooks/useUserFoods';
 import { localToday } from '../../lib/dates';
+import type { SakugaTabsElement } from '../../vendor/sakuga-vfx/sakuga.d.ts';
 import { CustomFoodForm } from './CustomFoodForm';
 import { RecipeEditor } from './RecipeEditor';
 import { RecipesList } from './RecipesList';
 import { TemplateEditor } from './TemplateEditor';
 import { TemplatesList } from './TemplatesList';
+
+type FoodsTab = 'foods' | 'recipes';
+const TABS: readonly FoodsTab[] = ['foods', 'recipes'];
+const TAB_LABEL: Record<FoodsTab, string> = { foods: 'My foods', recipes: 'My recipes' };
+
+// Anime mode: <sakuga-tabs> draws the tabs; the plain tablist stays when it is off.
+function AnimeTabs({ tab, onChange }: { tab: FoodsTab; onChange: (t: FoodsTab) => void }) {
+  const ref = useRef<SakugaTabsElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onPick = (e: Event) => {
+      const value = (e as CustomEvent<{ value: string }>).detail.value;
+      const next = TABS.find((t) => t === value);
+      if (next) onChange(next);
+    };
+    el.addEventListener('change', onPick);
+    return () => el.removeEventListener('change', onPick);
+  }, [onChange]);
+  return (
+    <sakuga-tabs ref={ref} label="Foods sections" selected={TABS.indexOf(tab)}>
+      {TABS.map((t) => (
+        <option key={t} value={t}>
+          {TAB_LABEL[t]}
+        </option>
+      ))}
+    </sakuga-tabs>
+  );
+}
 
 export default function Foods() {
   const { session } = useSession();
@@ -48,7 +79,8 @@ function FoodsBody({
   const { remove } = useUserFoodMutations();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
-  const [tab, setTab] = useState<'foods' | 'recipes'>('foods');
+  const [tab, setTab] = useState<FoodsTab>('foods');
+  const anime = useSakuga();
   // undefined = recipe list; null = new recipe; a recipe = editing it.
   const [recipe, setRecipe] = useState<Recipe | null | undefined>(undefined);
 
@@ -71,20 +103,24 @@ function FoodsBody({
     <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 pt-4">
       <h1 className="text-xl">Foods</h1>
 
-      <div role="tablist" aria-label="Foods sections" className="flex gap-1">
-        {(['foods', 'recipes'] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            role="tab"
-            aria-selected={tab === t}
-            onClick={() => setTab(t)}
-            className={`min-h-[44px] flex-1 rounded-card px-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${tab === t ? 'bg-primary font-semibold text-[#0B0F14]' : 'bg-surface dark:bg-surface-dark'}`}
-          >
-            {t === 'foods' ? 'My foods' : 'My recipes'}
-          </button>
-        ))}
-      </div>
+      {anime ? (
+        <AnimeTabs tab={tab} onChange={setTab} />
+      ) : (
+        <div role="tablist" aria-label="Foods sections" className="flex gap-1">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={tab === t}
+              onClick={() => setTab(t)}
+              className={`min-h-[44px] flex-1 rounded-card px-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${tab === t ? 'bg-primary font-semibold text-[#0B0F14]' : 'bg-surface dark:bg-surface-dark'}`}
+            >
+              {TAB_LABEL[t]}
+            </button>
+          ))}
+        </div>
+      )}
 
       {tab === 'recipes' && (
         <RecipesList

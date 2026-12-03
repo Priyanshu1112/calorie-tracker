@@ -26,7 +26,11 @@ export default defineConfig({
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
         ],
       },
-      injectManifest: { globPatterns: ['**/*.{js,css,html,png,svg,woff2}'] },
+      injectManifest: {
+        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        // Lazy Sakuga VFX chunks (the toggle is ~357 kB gzip): only Anime-mode users should download them.
+        globIgnores: ['**/assets/{button,toggle,tabs,toast,progress}-*.js'],
+      },
     }),
   ],
   test: {

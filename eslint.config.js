@@ -7,6 +7,7 @@ export default tseslint.config(
     ignores: [
       'dist',
       'src/types/db.ts',
+      'src/vendor/**',
       'legacy',
       '.claude/worktrees',
       'fix_db.js',
