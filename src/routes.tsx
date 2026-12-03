@@ -10,6 +10,7 @@ import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
 import Foods from './pages/Foods/Foods';
+import CheckIn from './pages/CheckIn/CheckIn';
 import Today from './pages/Today/Today';
 import Weight from './pages/Weight/Weight';
 import Disclaimer from './pages/Legal/Disclaimer';
@@ -26,15 +27,6 @@ const Components = lazy(() => import('./pages/Dev/Components'));
 
 function Loading() {
   return <p className="p-4 text-text dark:text-text-dark">Loading…</p>;
-}
-
-// Placeholders until each screen's own task replaces them.
-function Placeholder({ title }: { title: string }) {
-  return (
-    <main className="mx-auto max-w-xl px-4 pt-4">
-      <h1 className="text-[28px] font-semibold">{title}</h1>
-    </main>
-  );
 }
 
 function RequireSession() {
@@ -140,7 +132,7 @@ export function AppRoutes() {
             <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Foods />} />
             <Route path="/weight" element={<Weight />} />
-            <Route path="/checkin" element={<Placeholder title="Check-in" />} />
+            <Route path="/checkin" element={<CheckIn />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/settings/export" element={<ExportData />} />
             <Route path="/settings/reminders" element={<Reminders />} />

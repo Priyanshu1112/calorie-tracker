@@ -4,6 +4,8 @@ export interface BottomNavItem {
   key: string;
   label: string;
   icon: ReactNode;
+  /** Small dot for something waiting (e.g. a pending check-in suggestion). */
+  badge?: boolean;
 }
 
 export interface BottomNavProps {
@@ -32,7 +34,19 @@ export function BottomNav({ items, activeKey, onSelect }: BottomNavProps) {
                 <span aria-hidden="true" className="text-xl leading-none">
                   {item.icon}
                 </span>
-                <span className="truncate">{item.label}</span>
+                <span className="relative truncate">
+                  {item.label}
+                  {item.badge && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        data-testid={`badge-${item.key}`}
+                        className="absolute -right-3 top-0 h-2 w-2 rounded-full bg-danger"
+                      />
+                      <span className="sr-only"> (new suggestion)</span>
+                    </>
+                  )}
+                </span>
               </button>
             </li>
           );
