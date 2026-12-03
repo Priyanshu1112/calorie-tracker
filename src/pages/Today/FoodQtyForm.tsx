@@ -29,15 +29,27 @@ export function FoodQtyForm({
   food,
   onSubmit,
   onBack,
+  initial,
+  hideKcal = false,
+  submitLabel = 'Add',
 }: {
   food: FoodCandidate;
   onSubmit: (choice: QtyChoice) => void;
   onBack: () => void;
+  /** Prefill (Recent tab): the qty and unit used last time, if this food still offers that unit. */
+  initial?: { qty: number; unit: string };
+  /** Safety-flagged users never see calorie numbers. */
+  hideKcal?: boolean;
+  submitLabel?: string;
 }) {
   const units = availableUnits(food.portions);
-  const firstUnit = units.find((u) => u !== 'g') ?? 'g';
+  const prefill =
+    initial && units.some((u) => u === initial.unit)
+      ? { unit: initial.unit, qty: initial.qty }
+      : null;
+  const firstUnit = prefill?.unit ?? units.find((u) => u !== 'g') ?? 'g';
   const [unit, setUnit] = useState<string>(firstUnit);
-  const [qty, setQty] = useState(stepperFor(firstUnit).start);
+  const [qty, setQty] = useState(prefill?.qty ?? stepperFor(firstUnit).start);
   const lim = stepperFor(unit);
   const n = entryNutrition(food, qty, unit);
 
@@ -69,9 +81,11 @@ export function FoodQtyForm({
           step={lim.step}
         />
       </div>
-      <p className="text-center text-[28px] tabular-nums" aria-live="polite">
-        {n ? n.kcal : 0} kcal
-      </p>
+      {!hideKcal && (
+        <p className="text-center text-[28px] tabular-nums" aria-live="polite">
+          {n ? n.kcal : 0} kcal
+        </p>
+      )}
       <div className="flex gap-2">
         <Button variant="secondary" onClick={onBack} className="flex-1">
           Back
@@ -84,7 +98,7 @@ export function FoodQtyForm({
             if (n) onSubmit({ qty, unit, ...n });
           }}
         >
-          Add
+          {submitLabel}
         </Button>
       </div>
     </div>

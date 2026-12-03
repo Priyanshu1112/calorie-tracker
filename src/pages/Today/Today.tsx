@@ -9,6 +9,7 @@ import { NumberStepper } from '../../components/NumberStepper';
 import { ProgressRing } from '../../components/ProgressRing';
 import { useToast } from '../../components/Toast';
 import { useFoodLogMutations, useFoodLogs } from '../../hooks/useFoodLogs';
+import { useApplyTemplate, useTemplateMutations } from '../../hooks/useTemplates';
 import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
 import { useTarget } from '../../hooks/useTarget';
@@ -18,6 +19,8 @@ import type { FoodCandidate, Meal } from '../../lib/foodSearch';
 import { stepperFor } from './FoodQtyForm';
 import type { QtyChoice } from './FoodQtyForm';
 import { AddFoodSheet } from './AddFoodSheet';
+import { CopyYesterdayButton } from './CopyYesterdayButton';
+import { DayCompleteToggle } from './DayCompleteToggle';
 import { MealSection } from './MealSection';
 
 const SAVE_ERROR = "Couldn't save. Check internet and try again.";
@@ -27,17 +30,27 @@ export default function Today() {
   const userId = session?.user.id ?? '';
   const { data: profile } = useProfile(session?.user.id);
   if (!profile) return null;
-  return <TodayBody userId={userId} timezone={profile.timezone} dietType={profile.diet_type} />;
+  return (
+    <TodayBody
+      userId={userId}
+      timezone={profile.timezone}
+      dietType={profile.diet_type}
+      flagged={profile.safety_flags.length > 0}
+    />
+  );
 }
 
 function TodayBody({
   userId,
   timezone,
   dietType,
+  flagged,
 }: {
   userId: string;
   timezone: string;
   dietType: string;
+  /** Profile has safety flags: no calorie numbers anywhere (fitness-science safety rule). */
+  flagged: boolean;
 }) {
   const toast = useToast();
   const today = useMemo(() => localToday(timezone), [timezone]);
@@ -49,11 +62,15 @@ function TodayBody({
   const logs = useFoodLogs(date);
   const target = useTarget(date);
   const { add, update, remove } = useFoodLogMutations(date, userId);
+  const applyTemplate = useApplyTemplate(date);
+  const templates = useTemplateMutations();
 
   const rows = useMemo(() => logs.data ?? [], [logs.data]);
   const totals = useMemo(() => dayTotals(rows), [rows]);
   const t = target.data;
-  const showTarget = t !== null && t !== undefined && !t.hidden && t.kcal !== null;
+  // A hidden target (or any safety flag) means no calorie number is shown or asked for.
+  const hideKcal = flagged || t?.hidden === true;
+  const showTarget = !hideKcal && t !== null && t !== undefined && t.kcal !== null;
 
   const onAdd = (meal: Meal, food: FoodCandidate, c: QtyChoice) => {
     add.mutate(
@@ -75,6 +92,53 @@ function TodayBody({
         unverified: !(food.kind === 'food' && food.verified),
       },
       { onError: () => toast.show(SAVE_ERROR, 'error') },
+    );
+  };
+
+  const onQuickAdd = (meal: Meal, kcal: number) => {
+    add.mutate(
+      {
+        id: crypto.randomUUID(),
+        date,
+        meal,
+        food_id: null,
+        user_food_id: null,
+        quick_kcal: kcal,
+        name_snapshot: 'Quick add',
+        qty: 1,
+        unit: 'serving',
+        grams: 0,
+        kcal,
+        protein_g: 0,
+        fat_g: 0,
+        carbs_g: 0,
+        unverified: true,
+      },
+      { onError: () => toast.show(SAVE_ERROR, 'error') },
+    );
+  };
+
+  const onSaveTemplate = (_meal: Meal, name: string, mealLogs: FoodLog[]) => {
+    templates
+      .saveMeal(name, mealLogs)
+      .then(() => toast.show('Template saved.', 'success'))
+      .catch(() => toast.show(SAVE_ERROR, 'error'));
+  };
+
+  const onApplyTemplate = (meal: Meal, templateId: string) => {
+    applyTemplate.mutate(
+      { templateId, meal },
+      {
+        onSuccess: ({ skipped }) => {
+          if (skipped > 0) {
+            toast.show(
+              `${skipped} ${skipped === 1 ? 'item was' : 'items were'} skipped (food no longer available).`,
+              'info',
+            );
+          }
+        },
+        onError: () => toast.show(SAVE_ERROR, 'error'),
+      },
     );
   };
 
@@ -123,9 +187,19 @@ function TodayBody({
       <Card className="flex flex-col items-center gap-4">
         {showTarget && t.kcal !== null ? (
           <ProgressRing value={totals.kcal} max={t.kcal} label="kcal left" />
+        ) : hideKcal ? (
+          <p className="text-center text-xl" data-testid="logged-summary">
+            {rows.length} {rows.length === 1 ? 'food' : 'foods'} logged
+          </p>
         ) : (
           <p className="text-[40px] tabular-nums" aria-label="kcal eaten">
             {Math.round(totals.kcal)} <span className="text-sm">kcal eaten</span>
+          </p>
+        )}
+        {hideKcal && rows.length > 0 && (
+          <p className="text-sm text-muted dark:text-muted-dark" data-testid="macro-summary">
+            Protein {Math.round(totals.protein_g)} g · Fat {Math.round(totals.fat_g)} g · Carbs{' '}
+            {Math.round(totals.carbs_g)} g
           </p>
         )}
         {showTarget && t.protein_g !== null && t.fat_g !== null && t.carbs_g !== null && (
@@ -146,6 +220,9 @@ function TodayBody({
           key={m}
           meal={m}
           logs={rows.filter((l) => l.meal === m)}
+          hideKcal={hideKcal}
+          onQuickAdd={onQuickAdd}
+          onSaveTemplate={onSaveTemplate}
           onAdd={setAddMeal}
           onEdit={startEdit}
           onDelete={(l) =>
@@ -156,9 +233,16 @@ function TodayBody({
         />
       ))}
 
+      <CopyYesterdayButton date={date} existingCount={rows.length} />
+
+      <DayCompleteToggle date={date} />
+
       <AddFoodSheet
         meal={addMeal}
         dietType={dietType}
+        userId={userId}
+        hideKcal={hideKcal}
+        onApplyTemplate={onApplyTemplate}
         onClose={() => setAddMeal(null)}
         onAdd={onAdd}
       />

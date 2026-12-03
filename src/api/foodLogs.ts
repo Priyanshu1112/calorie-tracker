@@ -26,3 +26,41 @@ export async function updateFoodLog(id: string, l: FoodLogUpdate) {
 export async function softDeleteFoodLog(id: string) {
   return supabase.from('food_logs').update({ deleted_at: new Date().toISOString() }).eq('id', id);
 }
+
+/** Batch insert (copy day, apply template). New ids make a retry safe: same ids upsert in place. */
+export async function addFoodLogs(rows: FoodLogInput[]) {
+  return supabase.from('food_logs').upsert(rows, { onConflict: 'id' });
+}
+
+/** Newest food logs (any day), used for the Recent tab; the caller picks the distinct foods. */
+export async function listRecentLogs(limit = 300) {
+  return supabase
+    .from('food_logs')
+    .select('*')
+    .is('deleted_at', null)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+}
+
+export type DayStatus = Database['public']['Tables']['day_status']['Row'];
+
+export async function getDayStatus(date: string) {
+  return supabase
+    .from('day_status')
+    .select('*')
+    .eq('date', date)
+    .is('deleted_at', null)
+    .maybeSingle();
+}
+
+// day_status has a partial unique index (deleted_at is null), which upsert's ON CONFLICT cannot
+// target, so this reads first and then updates or inserts.
+export async function setDayComplete(date: string, complete: boolean) {
+  const existing = await getDayStatus(date);
+  if (existing.error) return { error: existing.error };
+  const row = existing.data as DayStatus | null;
+  if (row) {
+    return supabase.from('day_status').update({ complete }).eq('id', row.id);
+  }
+  return supabase.from('day_status').insert({ id: crypto.randomUUID(), date, complete });
+}
