@@ -9,6 +9,7 @@ import { useProfile } from './hooks/useProfile';
 import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
+import Today from './pages/Today/Today';
 import Weight from './pages/Weight/Weight';
 import Disclaimer from './pages/Legal/Disclaimer';
 import Privacy from './pages/Legal/Privacy';
@@ -135,7 +136,7 @@ export function AppRoutes() {
         <Route path="/onboarding" element={<OnboardingGate />} />
         <Route element={<RequireProfile />}>
           <Route element={<AppShell />}>
-            <Route path="/today" element={<Placeholder title="Today" />} />
+            <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Placeholder title="Foods" />} />
             <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<Placeholder title="Check-in" />} />
