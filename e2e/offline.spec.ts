@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import { CONSENT_VERSION } from '../src/legal/version';
 import { adminClient, loginLink } from './support/supabaseAdmin';
 import { addDays, localToday } from '../src/lib/dates';
@@ -86,7 +87,7 @@ test('offline: Today reloads from cache, Add is disabled with a message', async 
     await expect(page.getByRole('status').getByText('Offline')).toBeVisible();
     const add = page.getByRole('button', { name: 'Needs internet' }).first();
     await expect(add).toBeDisabled();
-    await page.screenshot({ path: `${SHOT}-offline-today-360.png`, fullPage: true });
+    await shot(page, { path: `${SHOT}-offline-today-360.png`, fullPage: true });
 
     await context.setOffline(false);
     await expect(page.getByRole('button', { name: '+ Add to Breakfast' })).toBeEnabled();

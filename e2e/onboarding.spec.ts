@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import type { Page } from '@playwright/test';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
@@ -40,7 +41,7 @@ test.describe('onboarding', () => {
     const userId = await signUp(page);
     try {
       await fillBasics(page, dobYearsAgo(25));
-      await page.screenshot({ path: `${SHOT}-basics-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-basics-360-light.png`, fullPage: true });
       await page.getByRole('button', { name: 'Next' }).click();
 
       await page.getByRole('radio', { name: /V-taper/ }).click();
@@ -48,18 +49,18 @@ test.describe('onboarding', () => {
         'aria-checked',
         'true',
       );
-      await page.screenshot({ path: `${SHOT}-goal-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-goal-360-light.png`, fullPage: true });
       await page.getByRole('button', { name: 'Next' }).click();
 
-      await page.screenshot({ path: `${SHOT}-diet-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-diet-360-light.png`, fullPage: true });
       await page.getByRole('button', { name: 'Next' }).click();
 
-      await page.screenshot({ path: `${SHOT}-safety-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-safety-360-light.png`, fullPage: true });
       await page.getByRole('button', { name: 'See my targets' }).click();
 
       await expect(page.getByTestId('kcal')).toHaveText('2815');
       await expect(page.getByText('Not medical advice.')).toBeVisible();
-      await page.screenshot({ path: `${SHOT}-result-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-result-360-light.png`, fullPage: true });
       await page.getByRole('button', { name: 'Start logging' }).click();
       await expect(page).toHaveURL(/\/today$/);
     } finally {
@@ -76,7 +77,7 @@ test.describe('onboarding', () => {
       await page.getByRole('button', { name: 'Next' }).click();
       await expect(page.getByText('This app is for people aged 18 and over.')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0);
-      await page.screenshot({ path: `${SHOT}-under18-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-under18-360-light.png`, fullPage: true });
       await expect(page).toHaveURL(/\/onboarding$/);
     } finally {
       await adminClient().auth.admin.deleteUser(userId);
@@ -104,7 +105,7 @@ test.describe('onboarding', () => {
       ).toBeVisible();
       await expect(page.getByText(/kcal/i)).toHaveCount(0);
       await expect(page.getByTestId('kcal')).toHaveCount(0);
-      await page.screenshot({ path: `${SHOT}-result-flagged-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-result-flagged-360-light.png`, fullPage: true });
     } finally {
       await adminClient().auth.admin.deleteUser(userId);
     }

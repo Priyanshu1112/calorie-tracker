@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import type { Page } from '@playwright/test';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
@@ -74,7 +75,7 @@ test.describe('data rights', () => {
       await page.goto('/settings/export');
       await page.getByRole('button', { name: 'Prepare my data' }).click();
       await expect(page.getByRole('heading', { name: 'Your data is ready' })).toBeVisible();
-      await page.screenshot({ path: `${SHOT}-export-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-export-360-light.png`, fullPage: true });
       const [jsonDownload] = await Promise.all([
         page.waitForEvent('download'),
         page.getByRole('button', { name: 'Download JSON' }).click(),
@@ -102,7 +103,7 @@ test.describe('data rights', () => {
       const deleteButton = page.getByRole('button', { name: 'Delete my account forever' });
       await expect(deleteButton).toBeDisabled();
       await page.getByLabel('Type DELETE to confirm').fill('DELETE');
-      await page.screenshot({ path: `${SHOT}-delete-360-light.png`, fullPage: true });
+      await shot(page, { path: `${SHOT}-delete-360-light.png`, fullPage: true });
       await deleteButton.click();
       await expect(page).toHaveURL(/\/goodbye$/);
       await expect(page.getByRole('heading', { name: 'Your account is deleted' })).toBeVisible();

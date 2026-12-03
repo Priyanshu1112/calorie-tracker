@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shot } from './support/shot';
 import type { Page } from '@playwright/test';
 import { adminClient, callbackUrl, loginLink } from './support/supabaseAdmin';
 import { localToday } from '../src/lib/dates';
@@ -56,7 +57,7 @@ test.describe('settings', () => {
       await expect(page.getByTestId('clamp-message')).toContainText('maximum 25% deficit');
       await expect(page.getByTestId('settings-kcal')).toHaveText('1924');
       await expect(page.getByText('Source: Set by you')).toBeVisible();
-      await page.screenshot({
+      await shot(page, {
         path: 'docs/tasks/reports/screens/T-21-targets-360-light.png',
         fullPage: true,
       });
