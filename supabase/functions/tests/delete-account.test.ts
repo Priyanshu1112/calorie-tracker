@@ -1,0 +1,163 @@
+import { assertEquals } from 'jsr:@std/assert@1';
+import { handler, hashUserId } from '../delete-account/handler.ts';
+import type { Deps } from '../delete-account/handler.ts';
+import { handler as exportHandler, EXPORT_TABLES } from '../export-data/handler.ts';
+import type { Deps as ExportDeps } from '../export-data/handler.ts';
+import type { SupabaseClient } from '../_shared/supabase.ts';
+
+interface Calls {
+  deleted: string[];
+  logged: Record<string, unknown>[];
+}
+
+function fake(
+  userId: string | null,
+  calls: Calls,
+  opts: { deleteError?: boolean; logError?: boolean } = {},
+): Deps {
+  const client = {
+    auth: {
+      getUser: () =>
+        Promise.resolve({ data: { user: userId ? { id: userId } : null }, error: null }),
+      admin: {
+        deleteUser: (id: string) => {
+          calls.deleted.push(id);
+          return Promise.resolve({ error: opts.deleteError ? { message: 'boom' } : null });
+        },
+      },
+    },
+    from: (table: string) => ({
+      insert: (row: Record<string, unknown>) => {
+        if (table === 'deletion_log') calls.logged.push(row);
+        return Promise.resolve({ error: opts.logError ? { message: 'boom' } : null });
+      },
+    }),
+  } as unknown as SupabaseClient;
+  return { userClient: () => client, adminClient: () => client };
+}
+
+const post = (body?: unknown) =>
+  new Request('http://x/delete-account', {
+    method: 'POST',
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+const fresh = (): Calls => ({ deleted: [], logged: [] });
+
+Deno.test('delete-account: 401 without a user', async () => {
+  const calls = fresh();
+  const res = await handler(post({ confirm: 'DELETE' }), fake(null, calls));
+  assertEquals(res.status, 401);
+  assertEquals(calls.deleted, []);
+});
+
+Deno.test(
+  'delete-account: missing, wrong or unreadable confirm -> 400 and nothing deleted',
+  async () => {
+    for (const body of [undefined, {}, { confirm: 'delete' }, { confirm: true }, 'DELETE']) {
+      const calls = fresh();
+      const res = await handler(post(body), fake('u1', calls));
+      assertEquals(res.status, 400);
+      assertEquals(calls.deleted, []);
+      assertEquals(calls.logged, []);
+    }
+  },
+);
+
+Deno.test('delete-account: 405 for GET', async () => {
+  const res = await handler(new Request('http://x/delete-account'), fake('u1', fresh()));
+  assertEquals(res.status, 405);
+});
+
+Deno.test('delete-account: deletes the user and logs only the sha256 hash', async () => {
+  const calls = fresh();
+  const res = await handler(post({ confirm: 'DELETE' }), fake('user-123', calls));
+  assertEquals(res.status, 200);
+  assertEquals(await res.json(), { deleted: true, logged: true });
+  assertEquals(calls.deleted, ['user-123']);
+  assertEquals(calls.logged, [{ user_hash: await hashUserId('user-123') }]);
+});
+
+Deno.test('hashUserId: known sha256 of "abc"', async () => {
+  assertEquals(
+    await hashUserId('abc'),
+    'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+  );
+});
+
+Deno.test('delete-account: 500 when deleting fails, and nothing is logged', async () => {
+  const calls = fresh();
+  const res = await handler(post({ confirm: 'DELETE' }), fake('u1', calls, { deleteError: true }));
+  assertEquals(res.status, 500);
+  assertEquals(calls.logged, []);
+});
+
+Deno.test('delete-account: a log failure after deletion still returns 200', async () => {
+  const res = await handler(post({ confirm: 'DELETE' }), fake('u1', fresh(), { logError: true }));
+  assertEquals(res.status, 200);
+  assertEquals(await res.json(), { deleted: true, logged: false });
+});
+
+// ---- export-data ----
+
+function exportDeps(
+  userId: string | null,
+  rowsByTable: Record<string, unknown[]>,
+  failTable?: string,
+): ExportDeps {
+  const client = {
+    auth: {
+      getUser: () =>
+        Promise.resolve({ data: { user: userId ? { id: userId } : null }, error: null }),
+    },
+    from: (table: string) => {
+      const b = {
+        select: () => b,
+        order: () => b,
+        range: (from: number, to: number) =>
+          Promise.resolve(
+            table === failTable
+              ? { data: null, error: { message: 'boom' } }
+              : { data: (rowsByTable[table] ?? []).slice(from, to + 1), error: null },
+          ),
+      };
+      return b;
+    },
+  } as unknown as SupabaseClient;
+  return { userClient: () => client, now: () => new Date('2026-01-02T03:04:05Z') };
+}
+
+Deno.test('export-data: 401 without a user', async () => {
+  const res = await exportHandler(
+    new Request('http://x/export-data', { method: 'POST' }),
+    exportDeps(null, {}),
+  );
+  assertEquals(res.status, 401);
+});
+
+Deno.test('export-data: returns every table, paging past 1000 rows', async () => {
+  const many = Array.from({ length: 1500 }, (_, i) => ({ id: i }));
+  const res = await exportHandler(
+    new Request('http://x/export-data', { method: 'POST' }),
+    exportDeps('u1', { food_logs: many, weights: [{ id: 'w', kg: 70 }] }),
+  );
+  assertEquals(res.status, 200);
+  const body = await res.json();
+  assertEquals(body.exported_at, '2026-01-02T03:04:05.000Z');
+  assertEquals(
+    Object.keys(body.tables),
+    EXPORT_TABLES.map(([t]) => t),
+  );
+  assertEquals(body.tables.food_logs.length, 1500);
+  assertEquals(body.tables.weights, [{ id: 'w', kg: 70 }]);
+  assertEquals(body.tables.profiles, []);
+});
+
+Deno.test('export-data: 500 when a table cannot be read; 405 for GET', async () => {
+  const res = await exportHandler(
+    new Request('http://x/export-data', { method: 'POST' }),
+    exportDeps('u1', {}, 'weights'),
+  );
+  assertEquals(res.status, 500);
+  const get = await exportHandler(new Request('http://x/export-data'), exportDeps('u1', {}));
+  assertEquals(get.status, 405);
+});

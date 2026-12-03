@@ -51,6 +51,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"deletion_log": {
+                  Row: {
+                    "deleted_at": string,"id": string,"user_hash": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "deleted_at"?: string,"id"?: string,"user_hash": string
+                  }
+                  Update: {
+                    "deleted_at"?: string,"id"?: string,"user_hash"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"food_logs": {
                   Row: {
                     "carbs_g": number,"created_at": string,"date": string,"deleted_at": string | null,"fat_g": number,"food_id": string | null,"grams": number,"id": string,"kcal": number,"meal": string | null,"name_snapshot": string,"protein_g": number,"qty": number,"quick_kcal": number | null,"unit": string,"unverified": boolean,"updated_at": string,"user_food_id": string | null,"user_id": string
