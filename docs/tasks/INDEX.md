@@ -27,7 +27,7 @@
 | T-22 | Export + delete account | AI | T-21 | DONE — export-data + delete-account Edge Functions (JWT-identified, service role server-only), deletion_log (sha256 hash only), CSV/JSON export UI, goodbye page (merge 45c3e26) |
 | T-23 | Consent + legal pages (draft, no lawyer) | AI | T-15 | DONE |
 | T-24 | Daily push reminder | AI | T-21 | DONE — send-reminders Edge Function (secret-checked, local-tz 15-min window incl. midnight wrap, 410 soft-delete), push_subscriptions + cron, Reminders page, sw-push; manual Android push check pending T-25/T-28 (merge 43a6172) |
-| T-25 | PWA + offline read | AI | T-17 | TODO |
+| T-25 | PWA + offline read | AI | T-17 | DONE — injectManifest SW (one SW, imports sw-push, offline navigation fallback), update prompt, RQ cache in IndexedDB (7 d, cleared on sign-out, nulls not persisted), OfflineChip + needsInternet buttons, manifest; Lighthouse installable passes (merge 6712fe0) |
 | T-26 | DPDP jobs + encrypted backups | AI + Author | T-22, T-24, T-31 | DONE — purge_soft_deleted cron (30 d, FK-safe), inactivity function (notice then erase after 48 h, needs RESEND key), age-encrypted weekly backup, breach + retention docs. Author steps pending (Vault URL, deploy, RESEND key, backup secrets): docs/author-steps.md (merge 4098da9) |
 | T-27 | Migrate old data | — | — | SKIPPED (start fresh) |
 | T-28 | Deploy + CSP + Sentry | AI + Author | T-25 | TODO |
