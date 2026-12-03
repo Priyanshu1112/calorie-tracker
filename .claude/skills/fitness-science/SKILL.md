@@ -71,6 +71,22 @@ Sources: ACSM Position Stand "Progression models in resistance training for heal
 - Safety copy (word for word, shown on every workout screen): "Stop if you feel pain or dizziness."
 - PAR-Q screen: any "yes" → doctor clearance text: "Please get clearance from a doctor before starting this training plan." Training stays locked until the user confirms "My doctor has cleared me" (user decides; we store the answer only).
 
+## Meal planner (T-61) — matching tolerances, not new health targets
+STATUS: proposed by the card author 2026-12-04; the Author must confirm before T-61a starts (INDEX note).
+The planner only redistributes the user's OWN current `targets` row (already limited by the hard safety limits above). It adds no new calorie or macro numbers.
+- Meal kcal shares: the user's own average share per meal over the last 28 days when ≥ 7 logged days exist; otherwise equal shares (25% each of breakfast, lunch, snacks, dinner). Equal split is a neutral default, not advice.
+- A day "fits" when: kcal within ±5% of target kcal, protein ≥ 90% of target protein, fat and carbs each within ±15% of target grams.
+- Swaps "keep macros close": same kcal (qty scaled to match), protein difference ≤ 5 g.
+- safety_flags non-empty → planner disabled (it is a diet change; doctor message applies). Target hidden or missing → planner disabled.
+- Copy (word for word, on the plan screen): "A suggested day built from foods you eat. Swap anything. Not medical advice."
+
+## Form check (T-62) — counting and range cues only
+STATUS: proposed 2026-12-04; Author must confirm before T-62a starts.
+- Squat depth (IPF Technical Rules, squat: "top surface of the legs at the hip joint lower than the top of the knees"): a rep "reached parallel" when the hip landmark is at or below the knee landmark (image y) at the bottom of the rep. Below-parallel is NOT required: the cue is information only ("Depth: above parallel"), never "wrong".
+- Push-up range: top = elbow angle ≥ 160°; bottom = elbow angle ≤ 90° (ACSM's Guidelines for Exercise Testing and Prescription, push-up test: lower until the elbows reach ~90°). Body line (shoulder–hip–ankle angle) < 160° → cue "Keep your body in a straight line".
+- Rep counted on bottom → top transition only.
+- No injury, pain, posture-diagnosis or "risk" claims. Copy (word for word): "Camera form check counts reps and shows range. It can't judge safety. Stop if you feel pain or dizziness."
+
 ## Wording rules
 - Say "suggestion", never "prescription". Always show "Not medical advice."
 - Never mention medications, supplements dosing beyond "creatine 3–5 g/day is widely studied" (Phase 2 only).

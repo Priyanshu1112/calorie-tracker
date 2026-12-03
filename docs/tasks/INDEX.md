@@ -63,11 +63,15 @@ PLAN.md §4 "Release v0.2". Numbers only from `fitness-science` → "Training (v
 | T-55 | Progression/deload suggestions (Accept), PRs, measurements progress | AI | T-54, T-19 | DONE (d6896fd): suggestions never applied without Accept, PRs (work sets, no PR on first session), Progress page |
 | T-56 | Anime × training: PR burst + training consistency | AI | T-45, T-55 | DEFERRED (with T-45) |
 
-## Next: former "ideas" (cards to be written after v0.2)
+## Next: former "ideas" (cards written 2026-12-04)
 Author decision 2026-12-04: build after v0.2, before deployment.
+Migration numbers assume merge order T-60 (0017), T-61b (0018), T-63 (0019); if the order changes, take the next free number. Consent bumps: T-60 → v4, T-63 → next.
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
-| T-60 | Barcode scanning for packaged food (ZXing; Open Food Facts ODbL, attributed) | AI | T-17 | TODO (card not written) |
-| T-61 | Meal plan generator + swaps + grocery list | AI | T-18, T-32 | TODO (card not written) |
-| T-62 | Camera form check (MediaPipe Pose, on-device only, no frames uploaded) | AI | T-54 | TODO (card not written) |
-| T-63 | Strava / Fitbit sync (verify API terms first; Fitbit→Google migration) | AI | T-54 | TODO (card not written; may be blocked by API approval) |
+| T-60 | Barcode scanning: ZXing on-device (allowlist @zxing/browser 0.2.1), Open Food Facts lookup from browser, `off_products` publishable table (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | TODO |
+| T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31, Author OK on fitness-science "Meal planner" constants | TODO |
+| T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | TODO |
+| T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + pure angle/rep rules (squat depth, push-up range) | AI | T-54, Author OK on fitness-science "Form check" constants | TODO |
+| T-62b | Camera form check screen (lazy, opt-in, no frames uploaded, reps prefill only) | AI | T-62a | TODO |
+| T-63 | Strava sync: activity:read, Vault tokens, 7-day cache + purge, deauth webhook, kcal info only (Author: register app, secrets, capacity request) | AI + Author | T-54, T-22, T-26 | TODO |
+| T-64 | Fitbit / Google Health sync | Author | Author decision | BLOCKED — Fitbit Web API off since 2026-11-02; Google Health API scopes restricted → yearly CASA (~US$500–4,500); see card |
