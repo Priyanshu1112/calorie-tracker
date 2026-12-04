@@ -8,7 +8,7 @@ import type { FoodCandidate } from '../lib/foodSearch';
 
 export const SEARCH_DEBOUNCE_MS = 250;
 
-function useDebounced(value: string, ms: number): string {
+export function useDebounced(value: string, ms: number): string {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
     const t = window.setTimeout(() => setDebounced(value), ms);

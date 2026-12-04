@@ -1,12 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { getRecipeFoodId, listCommunityDishItems } from '../../api/community';
+import type { CommunityDish, CommunityDishItem } from '../../api/community';
+import { getUserFoodsByIds } from '../../api/foods';
+import type { UserFood } from '../../api/foods';
 import type { OffProduct } from '../../api/offProducts';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { useAllTemplateItems, useTemplates } from '../../hooks/useTemplates';
 import { useFavouriteFoods, useFavourites } from '../../hooks/useFavourites';
-import { useFoodSearch } from '../../hooks/useFoodSearch';
+import { useFoodSearch, useDebounced, SEARCH_DEBOUNCE_MS } from '../../hooks/useFoodSearch';
 import { useRecentFoods } from '../../hooks/useRecentFoods';
+import { useCommunityMutations, useCommunitySearch } from '../../hooks/useCommunityDish';
+import { useToast } from '../../components/Toast';
+import { candidateFromCommunityDish, communityMessage } from '../../lib/community';
+import { communityErrorCode } from '../../api/community';
+import { candidateFromUserFood } from '../../lib/fastLog';
+import { CommunityResults } from './CommunityResults';
 import { MEAL_LABEL } from '../../lib/foodSearch';
 import type { FoodCandidate, Meal } from '../../lib/foodSearch';
 import { FoodQtyForm } from './FoodQtyForm';
@@ -73,6 +83,7 @@ export function AddFoodSheet({
           dietType={dietType}
           userId={userId}
           hideKcal={hideKcal}
+          community
           onPick={(food, choice) => {
             onAdd(meal, food, choice);
             close();
@@ -164,6 +175,7 @@ export function FoodPicker({
   submitLabel,
   initialQuery = '',
   preferredUnit,
+  community = false,
   onPick,
   onApplyTemplate,
   onScan,
@@ -176,6 +188,8 @@ export function FoodPicker({
   initialQuery?: string;
   /** Unit selected first when the food offers it (recipe builder: "tbsp" for oil). */
   preferredUnit?: string;
+  /** Adds the "Community" section below the search results (Add food only). */
+  community?: boolean;
   onPick: (food: FoodCandidate, choice: QtyChoice) => void;
   onApplyTemplate?: (templateId: string) => void;
   /** Shows a "Scan barcode" button on the Search tab. */
@@ -186,8 +200,14 @@ export function FoodPicker({
   const [picked, setPicked] = useState<{
     food: FoodCandidate;
     initial?: { qty: number; unit: string };
+    community?: CommunityDish;
   } | null>(null);
+  const toast = useToast();
+  const { copy } = useCommunityMutations();
+  const copying = useRef(false);
   const { results, searching, isError, hasQuery } = useFoodSearch(text, dietType);
+  const debounced = useDebounced(text, SEARCH_DEBOUNCE_MS);
+  const communityDishes = useCommunitySearch(debounced, dietType, community && tab === 'search');
   const fav = useFavourites(userId);
   const recent = useRecentFoods(tab === 'recent');
   const favFoods = useFavouriteFoods(fav.keys, tab === 'favourites');
@@ -200,6 +220,43 @@ export function FoodPicker({
     return () => window.cancelAnimationFrame(id);
   }, []);
 
+  // A community dish: quantity first; on Add it is copied to my recipes (use_dish) and the created
+  // user food is what gets logged, so later changes never alter old logs.
+  const pickCommunity = async (dish: CommunityDish) => {
+    const items = await listCommunityDishItems(dish.id);
+    if (items.error) {
+      toast.show("Couldn't open this dish. Check internet and try again.", 'error');
+      return;
+    }
+    setPicked({
+      food: candidateFromCommunityDish(
+        dish,
+        (items.data as CommunityDishItem[]).map((i) => i.grams),
+      ),
+      community: dish,
+    });
+  };
+  const logCommunity = async (dish: CommunityDish, choice: QtyChoice) => {
+    if (copying.current) return;
+    copying.current = true;
+    try {
+      const recipeId = await copy.mutateAsync(dish.id);
+      const recipe = await getRecipeFoodId(recipeId);
+      if (recipe.error || recipe.data.user_food_id === null) throw new Error('NOT_FOUND');
+      const foods = await getUserFoodsByIds([recipe.data.user_food_id]);
+      const row = (foods.data ?? [])[0] as UserFood | undefined;
+      if (foods.error || !row) throw new Error('NOT_FOUND');
+      onPick(candidateFromUserFood(row), choice);
+    } catch (err) {
+      toast.show(
+        communityMessage(communityErrorCode(err instanceof Error ? err.message : null)),
+        'error',
+      );
+    } finally {
+      copying.current = false;
+    }
+  };
+
   if (picked) {
     return (
       <FoodQtyForm
@@ -209,7 +266,11 @@ export function FoodPicker({
         hideKcal={hideKcal}
         submitLabel={submitLabel}
         onBack={() => setPicked(null)}
-        onSubmit={(choice) => onPick(picked.food, choice)}
+        onSubmit={(choice) =>
+          picked.community
+            ? void logCommunity(picked.community, choice)
+            : onPick(picked.food, choice)
+        }
       />
     );
   }
@@ -272,6 +333,14 @@ export function FoodPicker({
               />
             ))}
           </ul>
+          {community && hasQuery && (
+            <CommunityResults
+              dishes={communityDishes.data ?? []}
+              hideKcal={hideKcal}
+              disabled={false}
+              onPick={(d) => void pickCommunity(d)}
+            />
+          )}
         </>
       )}
 

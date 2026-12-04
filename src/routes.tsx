@@ -9,6 +9,7 @@ import { useProfile } from './hooks/useProfile';
 import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
+import CommunityDish from './pages/Community/CommunityDish';
 import Foods from './pages/Foods/Foods';
 import CheckIn from './pages/CheckIn/CheckIn';
 import Grocery from './pages/Plan/GroceryList';
@@ -143,6 +144,7 @@ export function AppRoutes() {
           <Route element={<AppShell />}>
             <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Foods />} />
+            <Route path="/community/:id" element={<CommunityDish />} />
             <Route path="/plan" element={<Plan />} />
             <Route path="/plan/grocery" element={<Grocery />} />
             <Route path="/weight" element={<Weight />} />

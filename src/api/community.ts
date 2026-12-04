@@ -102,3 +102,85 @@ export async function useDish(dishId: string) {
 export async function getMyPublicProfile() {
   return supabase.from('public_profiles').select('*').maybeSingle<PublicProfile>();
 }
+
+export const COMMENTS_PAGE_SIZE = 20;
+export const COMMUNITY_SEARCH_LIMIT = 10;
+
+/** One dish through the filtered view (null when hidden, unshared or missing). */
+export async function getCommunityDish(dishId: string) {
+  return supabase
+    .from('community_dishes_public')
+    .select('*')
+    .eq('id', dishId)
+    .maybeSingle<CommunityDish>();
+}
+
+/** Community search: every word must appear in the normalised name; only dishes tagged for the user's diet. */
+export async function searchCommunityDishes(
+  words: string[],
+  dietType: string,
+  limit = COMMUNITY_SEARCH_LIMIT,
+) {
+  let q = supabase.from('community_dishes_public').select('*').contains('diet_tags', [dietType]);
+  for (const w of words) q = q.ilike('normalized_name', `%${w}%`);
+  return q.order('used_count', { ascending: false }).order('name').limit(limit);
+}
+
+/** Newest first, one page of 20. */
+export async function listCommentsPage(dishId: string, page: number) {
+  const from = page * COMMENTS_PAGE_SIZE;
+  return supabase
+    .from('community_comments_public')
+    .select('*')
+    .eq('dish_id', dishId)
+    .order('created_at', { ascending: false })
+    .range(from, from + COMMENTS_PAGE_SIZE - 1);
+}
+
+/** The caller's own rating of a dish (RLS: own rows only). */
+export async function getMyRating(dishId: string) {
+  return supabase
+    .from('community_ratings')
+    .select('accuracy')
+    .eq('dish_id', dishId)
+    .is('deleted_at', null)
+    .maybeSingle<{ accuracy: number }>();
+}
+
+/** The caller's own shared dishes (the view marks them `is_mine`). */
+export async function listMyDishes() {
+  return supabase
+    .from('community_dishes_public')
+    .select('*')
+    .eq('is_mine', true)
+    .order('created_at', { ascending: false });
+}
+
+/** An existing dish with the same normalised name (for the DUPLICATE link); own dish first. */
+export async function findDishByNormalizedName(normalized: string) {
+  return supabase
+    .from('community_dishes_public')
+    .select('id, is_mine')
+    .eq('normalized_name', normalized)
+    .order('is_mine', { ascending: false })
+    .limit(1)
+    .maybeSingle<{ id: string; is_mine: boolean }>();
+}
+
+/** Creates or renames the caller's public display name. */
+export async function saveDisplayName(displayName: string) {
+  return supabase
+    .from('public_profiles')
+    .upsert({ display_name: displayName }, { onConflict: 'user_id' })
+    .select()
+    .single();
+}
+
+/** The user_food behind a recipe (after "Copy to my recipes"). */
+export async function getRecipeFoodId(recipeId: string) {
+  return supabase
+    .from('recipes')
+    .select('user_food_id')
+    .eq('id', recipeId)
+    .single<{ user_food_id: string | null }>();
+}
