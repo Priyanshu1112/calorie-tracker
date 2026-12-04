@@ -73,5 +73,17 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
   const { data: follows, error: followsError } = await user.rpc('export_my_follows');
   if (followsError) return json(500, { error: 'EXPORT_FAILED' });
   tables.follows = Array.isArray(follows) ? follows : [];
+  // Own posted diets, items, ratings and comments (definer RPC; the views carry no author id).
+  const { data: diets, error: dietsError } = await user.rpc('export_my_posted_diets');
+  if (dietsError) return json(500, { error: 'EXPORT_FAILED' });
+  const d = (diets ?? {}) as Record<string, unknown>;
+  for (const key of [
+    'posted_diets',
+    'posted_diet_items',
+    'posted_diet_ratings',
+    'posted_diet_comments',
+  ]) {
+    tables[key] = Array.isArray(d[key]) ? (d[key] as unknown[]) : [];
+  }
   return json(200, { exported_at: deps.now().toISOString(), tables });
 }

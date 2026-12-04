@@ -151,14 +151,14 @@ isOneToOne: false
                   ]
                 },"community_reports": {
                   Row: {
-                    "comment_id": string | null,"created_at": string,"deleted_at": string | null,"dish_id": string | null,"id": string,"note": string | null,"reason": string,"updated_at": string,"user_id": string
+                    "comment_id": string | null,"created_at": string,"deleted_at": string | null,"diet_comment_id": string | null,"diet_id": string | null,"dish_id": string | null,"id": string,"note": string | null,"reason": string,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason": string,"updated_at"?: string,"user_id"?: string
+                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"diet_comment_id"?: string | null,"diet_id"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason": string,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason"?: string,"updated_at"?: string,"user_id"?: string
+                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"diet_comment_id"?: string | null,"diet_id"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -172,6 +172,30 @@ isOneToOne: false
       columns: ["comment_id"]
 isOneToOne: false
       referencedRelation: "community_comments_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_diet_comment_id_fkey"
+      columns: ["diet_comment_id"]
+isOneToOne: false
+      referencedRelation: "posted_diet_comments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_diet_comment_id_fkey"
+      columns: ["diet_comment_id"]
+isOneToOne: false
+      referencedRelation: "posted_diet_comments_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets_public"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "community_reports_dish_id_fkey"
@@ -272,6 +296,20 @@ isOneToOne: false
       referencedRelation: "exercises"
       referencedColumns: ["id"]
     }
+                  ]
+                },"follow_log": {
+                  Row: {
+                    "created_at": string,"follower_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"follower_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"follower_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"follows": {
                   Row: {
@@ -483,6 +521,104 @@ isOneToOne: false
                   }
                   Update: {
                     "answers"?: (boolean)[],"any_yes"?: never,"created_at"?: string,"deleted_at"?: string | null,"doctor_cleared"?: boolean,"id"?: string,"updated_at"?: string,"user_id"?: string,"version"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"posted_diet_comments": {
+                  Row: {
+                    "body": string,"created_at": string,"deleted_at": string | null,"diet_id": string,"hidden": boolean,"id": string,"report_count": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"deleted_at"?: string | null,"diet_id": string,"hidden"?: boolean,"id"?: string,"report_count"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"deleted_at"?: string | null,"diet_id"?: string,"hidden"?: boolean,"id"?: string,"report_count"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posted_diet_comments_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posted_diet_comments_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"posted_diet_items": {
+                  Row: {
+                    "day_index": number,"diet_id": string,"food_id": string,"grams": number,"id": string,"meal": string,"name_snapshot": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day_index": number,"diet_id": string,"food_id": string,"grams": number,"id"?: string,"meal": string,"name_snapshot": string
+                  }
+                  Update: {
+                    "day_index"?: number,"diet_id"?: string,"food_id"?: string,"grams"?: number,"id"?: string,"meal"?: string,"name_snapshot"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posted_diet_items_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posted_diet_items_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posted_diet_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"posted_diet_ratings": {
+                  Row: {
+                    "created_at": string,"diet_id": string,"id": string,"updated_at": string,"useful": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"diet_id": string,"id"?: string,"updated_at"?: string,"useful": number,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"diet_id"?: string,"id"?: string,"updated_at"?: string,"useful"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "posted_diet_ratings_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posted_diet_ratings_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"posted_diets": {
+                  Row: {
+                    "author_id": string,"avg_carbs_g": number,"avg_fat_g": number,"avg_protein_g": number,"created_at": string,"day_kcal": (number)[],"deleted_at": string | null,"description": string | null,"diet_type": string,"for_sex": string,"hidden": boolean,"hidden_reason": string | null,"id": string,"rating_count": number,"rating_sum": number,"report_count": number,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"avg_carbs_g": number,"avg_fat_g": number,"avg_protein_g": number,"created_at"?: string,"day_kcal": (number)[],"deleted_at"?: string | null,"description"?: string | null,"diet_type": string,"for_sex": string,"hidden"?: boolean,"hidden_reason"?: string | null,"id"?: string,"rating_count"?: number,"rating_sum"?: number,"report_count"?: number,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"avg_carbs_g"?: number,"avg_fat_g"?: number,"avg_protein_g"?: number,"created_at"?: string,"day_kcal"?: (number)[],"deleted_at"?: string | null,"description"?: string | null,"diet_type"?: string,"for_sex"?: string,"hidden"?: boolean,"hidden_reason"?: string | null,"id"?: string,"rating_count"?: number,"rating_sum"?: number,"report_count"?: number,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -766,11 +902,48 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"posted_diet_comments_public": {
+                  Row: {
+                    "body": string,"created_at": string,"diet_id": string,"hidden": boolean,"id": string,"is_mine": boolean | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "body"?: string | null,"created_at"?: string | null,"diet_id"?: string | null,"hidden"?: boolean | null,"id"?: string | null,"is_mine"?: never
+                         }
+                        Update: {
+                           "body"?: string | null,"created_at"?: string | null,"diet_id"?: string | null,"hidden"?: boolean | null,"id"?: string | null,"is_mine"?: never
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "posted_diet_comments_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "posted_diet_comments_diet_id_fkey"
+      columns: ["diet_id"]
+isOneToOne: false
+      referencedRelation: "posted_diets_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"posted_diets_public": {
+                  Row: {
+                    "author_name": string | null,"author_role": string | null,"author_role_verified": boolean | null,"avg_carbs_g": number,"avg_fat_g": number,"avg_protein_g": number,"avg_rating": number | null,"created_at": string,"day_kcal": (number)[],"description": string | null,"diet_type": string,"for_sex": string,"hidden": boolean,"hidden_reason": string | null,"id": string,"is_mine": boolean | null,"rating_count": number,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Functions: {
             "cache_off_product":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"comment_diet":
+{ Args: { "p_body": string,"p_id": string }; Returns: string
                            },
 "comment_dish":
 { Args: { "p_body": string,"p_id": string }; Returns: string
@@ -781,13 +954,25 @@ isOneToOne: false
 "consent_at_least":
 { Args: { "p_minimum": string,"p_version": string }; Returns: boolean
                            },
+"copy_diet_to_plan":
+{ Args: { "p_id": string,"p_week_start": string }; Returns: string
+                           },
 "delete_comment":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"delete_diet_comment":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"diet_guard":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "export_my_community_dishes":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "export_my_follows":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"export_my_posted_diets":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "has_blocked_word":
@@ -796,8 +981,14 @@ isOneToOne: false
 "is_banned":
 { Args: { "uid": string }; Returns: boolean
                            },
+"is_flagged":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "normalize_dish_name":
 { Args: { "n": string }; Returns: string
+                           },
+"posted_diet_kcal_ok":
+{ Args: { "k": (number)[],"sex": string }; Returns: boolean
                            },
 "profile_counts":
 { Args: { "p_user": string }; Returns: {
@@ -809,14 +1000,20 @@ isOneToOne: false
               "id": string,"name": string,"used_count": number
             }[]
                            },
+"publish_diet":
+{ Args: { "p": Json }; Returns: string
+                           },
 "purge_soft_deleted":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"rate_diet":
+{ Args: { "p_id": string,"p_useful": number }; Returns: undefined
                            },
 "rate_dish":
 { Args: { "p_accuracy": number,"p_id": string }; Returns: undefined
                            },
 "report_item":
-{ Args: { "p_comment_id"?: string,"p_dish_id"?: string,"p_note"?: string,"p_reason"?: string }; Returns: undefined
+{ Args: { "p_comment_id"?: string,"p_diet_comment_id"?: string,"p_diet_id"?: string,"p_dish_id"?: string,"p_note"?: string,"p_reason"?: string }; Returns: undefined
                            },
 "respond_adjustment":
 { Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
@@ -831,6 +1028,9 @@ isOneToOne: false
                            },
 "share_recipe":
 { Args: { "p_recipe_id": string,"p_show_author": boolean }; Returns: string
+                           },
+"unpublish_diet":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "unshare_dish":
 { Args: { "p_id": string }; Returns: undefined

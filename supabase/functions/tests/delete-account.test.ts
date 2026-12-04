@@ -106,6 +106,7 @@ function exportDeps(
   eqCalls: [string, string, unknown][] = [],
   dishes: unknown = [],
   follows: unknown = [],
+  postedDiets: unknown = {},
 ): ExportDeps {
   const client = {
     auth: {
@@ -118,7 +119,9 @@ function exportDeps(
           ? { data: dishes, error: null }
           : name === 'export_my_follows' && failTable !== 'follows'
             ? { data: follows, error: null }
-            : { data: null, error: { message: 'boom' } },
+            : name === 'export_my_posted_diets' && failTable !== 'posted_diets'
+              ? { data: postedDiets, error: null }
+              : { data: null, error: { message: 'boom' } },
       ),
     from: (table: string) => {
       const b = {
@@ -162,6 +165,10 @@ Deno.test('export-data: returns every table, paging past 1000 rows', async () =>
     ...EXPORT_TABLES.map(([t]) => t),
     'community_dishes',
     'follows',
+    'posted_diets',
+    'posted_diet_items',
+    'posted_diet_ratings',
+    'posted_diet_comments',
   ]);
   assertEquals(body.tables.food_logs.length, 1500);
   assertEquals(body.tables.weights, [{ id: 'w', kg: 70 }]);
@@ -224,6 +231,35 @@ Deno.test(
     const bad = await exportHandler(
       new Request('http://x/export-data', { method: 'POST' }),
       exportDeps('u1', {}, 'follows'),
+    );
+    assertEquals(bad.status, 500);
+  },
+);
+
+Deno.test(
+  'export-data: posted diets come from export_my_posted_diets; 500 when it fails',
+  async () => {
+    const payload = {
+      posted_diets: [{ id: 'p1' }],
+      posted_diet_items: [{ id: 'i1' }],
+      posted_diet_ratings: [{ id: 'r1' }],
+      posted_diet_comments: [{ id: 'c1' }],
+    };
+    const ok = await exportHandler(
+      new Request('http://x/export-data', { method: 'POST' }),
+      exportDeps('u1', {}, undefined, [], [], [], payload),
+    );
+    assertEquals(ok.status, 200);
+    const tables = (await ok.json()).tables;
+    assertEquals(tables.posted_diets, [{ id: 'p1' }]);
+    assertEquals(tables.posted_diet_items, [{ id: 'i1' }]);
+    assertEquals(tables.posted_diet_ratings, [{ id: 'r1' }]);
+    assertEquals(tables.posted_diet_comments, [{ id: 'c1' }]);
+    // community_reports is exported by its own table read (covers the new diet columns)
+    assertEquals('community_reports' in tables, true);
+    const bad = await exportHandler(
+      new Request('http://x/export-data', { method: 'POST' }),
+      exportDeps('u1', {}, 'posted_diets'),
     );
     assertEquals(bad.status, 500);
   },
