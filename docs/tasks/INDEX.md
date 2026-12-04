@@ -83,7 +83,7 @@ Author decision 2026-12-05 (moves "social" out of the PLAN.md §4 ideas parking 
 Migration numbers assume merge order T-66a (0019), T-67a (0020), T-67b (0021); if the order changes, take the next free number. Consent bumps: T-66a → v5, T-67a → v6. T-16b has no migration (seed only).
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
-| T-16b | ~200 more estimated Indian dishes (shakes, drinks, cheela, egg breakfasts, regional) via USDA recipe pipeline | AI | T-16 | REVIEW |
+| T-16b | ~200 more estimated Indian dishes (shakes, drinks, cheela, egg breakfasts, regional) via USDA recipe pipeline | AI | T-16 | DONE (201 dishes, 351 total; merge 06e7ae5) |
 | T-66a | Community dishes DB: share/rate/comment/report RPCs, server-computed nutrition, moderation, bans, consent v5 (0019) | AI | T-31, T-32, T-16b | TODO |
 | T-66b | Community dishes UI: share named/anonymous, search below curated, dish page, accuracy rating, comments, report, copy | AI | T-66a | TODO |
 | T-67a | Social profiles: public/anonymous, self-declared roles "· not verified", follow, search, consent v6 (0020) | AI | T-66a | TODO |
