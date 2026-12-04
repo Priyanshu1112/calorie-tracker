@@ -76,15 +76,27 @@ create table public.follows (
 );
 create index follows_followee_idx on public.follows (followee_id);
 
--- At most 100 new follows per user per 24 h (one write at a time per user, so it cannot be raced).
+-- At most 100 new follows per user per 24 h. Counted on follow_log, not on follows, so that
+-- unfollow + refollow cannot reset the limit. follow_log is internal bookkeeping: RLS on, no
+-- policies, no client grants (a two-user check is in the pgTAP file); rows cascade on user delete.
+create table public.follow_log (
+  follower_id uuid not null references auth.users on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index follow_log_follower_idx on public.follow_log (follower_id, created_at);
+alter table public.follow_log enable row level security;
+revoke all on public.follow_log from anon, authenticated;
+
+-- One write at a time per user (advisory lock), so the limit cannot be raced.
 create function public.follows_rate_limit() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
   perform pg_advisory_xact_lock(hashtextextended('follows:' || new.follower_id::text, 0));
-  if (select count(*) from public.follows
-      where follower_id = new.follower_id and created_at > now() - interval '24 hours') >= 100 then
+  delete from public.follow_log where follower_id = new.follower_id and created_at <= now() - interval '24 hours';
+  if (select count(*) from public.follow_log where follower_id = new.follower_id) >= 100 then
     raise exception 'RATE_LIMIT';
   end if;
+  insert into public.follow_log (follower_id) values (new.follower_id);
   return new;
 end $$;
 revoke execute on function public.follows_rate_limit() from public, anon, authenticated;

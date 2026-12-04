@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(58);
+select plan(60);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -133,6 +133,12 @@ select :'b', id from auth.users where email like 'bulk%@test.dev' order by email
 reset role;
 select tests.as_user(:'b');
 select throws_ok(format($q$insert into public.follows (followee_id) values (%L)$q$, :'a'), 'P0001', 'RATE_LIMIT', 'more than 100 follows in 24 h is rejected');
+-- unfollow + refollow must not reset the limit (the log outlives the edge)
+delete from public.follows where follower_id = :'b';
+select throws_ok(format($q$insert into public.follows (followee_id) values (%L)$q$, :'a'), 'P0001', 'RATE_LIMIT', 'unfollowing does not reset the 24 h follow limit');
+reset role;
+select is((select count(*)::int from information_schema.role_table_grants
+           where grantee in ('anon','authenticated') and table_schema = 'public' and table_name = 'follow_log'), 0, 'follow_log is not reachable by clients');
 
 -- ============ cascade ============
 reset role;
