@@ -34,9 +34,11 @@ revoke execute on function public.diet_guard() from public, anon, authenticated;
 -- upper bound is a data-validation value against typos, not nutrition advice.
 create function public.posted_diet_kcal_ok(k numeric[], sex text) returns boolean
 language sql immutable set search_path = public as $$
-  select cardinality(k) = 7 and not exists (
+  -- exactly 7 elements, no NULL (a NULL would slip through a plain < comparison) and no NaN
+  -- (NaN sorts above every number, so it fails the upper bound)
+  select k is not null and array_ndims(k) = 1 and cardinality(k) = 7 and not exists (
     select 1 from unnest(k) x
-    where x < case sex when 'male' then 1500 else 1200 end or x > 6000)
+    where x is null or x < case sex when 'male' then 1500 else 1200 end or x > 6000)
 $$;
 revoke execute on function public.posted_diet_kcal_ok(numeric[], text) from public, anon, authenticated;
 
@@ -488,6 +490,7 @@ declare
   v_bmr numeric;
   v_tdee numeric;
   v_floor numeric;
+  v_days numeric[];
   v_plan uuid := gen_random_uuid();
   v_today date;
 begin
@@ -515,14 +518,21 @@ begin
     when 'sedentary' then 1.2 when 'light' then 1.375 when 'moderate' then 1.55 else 1.725 end);
   v_floor := greatest(v_bmr, case pr.sex when 'male' then 1500 else 1200 end);
 
+  -- The stored day_kcal is a snapshot from publish time, but the plan below is built from the foods
+  -- as they are NOW (a food's kcal can be corrected later). Gate both: the stored days and the live days.
+  select d.day_kcal || coalesce(array_agg(x.k), '{}') into v_days from (
+    select sum(i.grams * f.kcal_100g / 100) as k
+    from public.posted_diet_items i join public.foods f on f.id = i.food_id
+    where i.diet_id = d.id group by i.day_index) x;
+
   -- floor max(BMR, 1500/1200); deficit <= 25% of TDEE; surplus <= TDEE + 500 (fitness-science)
-  if exists (select 1 from unnest(d.day_kcal) k
+  if exists (select 1 from unnest(v_days) k
              where k < v_floor or k < v_tdee * 0.75 or k > v_tdee + 500) then
     raise exception 'OUT_OF_RANGE' using detail = (
       select case when bool_or(k < v_floor) then 'below_floor'
                   when bool_or(k < v_tdee * 0.75) then 'over_deficit_cap'
                   else 'over_surplus_cap' end
-      from unnest(d.day_kcal) k);
+      from unnest(v_days) k);
   end if;
 
   -- Only one live plan per week: soft-delete the caller's current one first. Nothing is logged.

@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(140);
+select plan(151);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -304,6 +304,48 @@ select throws_ok(format($q$select public.copy_diet_to_plan(%L, '2026-12-14')$q$,
 reset role;
 update public.profiles set safety_flags = '{}' where user_id = :'b';
 
+-- ============ review additions: constraint hardening, known viewer values, foods that change later ============
+select tests.create_user('j@test.dev') as j \gset
+select tests.create_user('k@test.dev') as k \gset
+select tests.create_user('l@test.dev') as l \gset
+insert into public.profiles (user_id, dob, sex, height_cm, activity, goal, physique_goal, diet_type, timezone, consent_version)
+select u, case when u = :'j' then (current_date - interval '25 years 6 months')::date else '1990-01-01'::date end,
+       'male', 180, 'moderate', 'maintain', 'general', 'nonveg', 'Asia/Kolkata', '2026-12-v6'
+from (values (:'j'::uuid), (:'k'), (:'l')) t(u);
+insert into public.public_profiles (user_id, display_name, mode, role) values
+  (:'k', 'Coach Kay', 'public', 'trainer'), (:'l', 'Coach Ell', 'public', 'trainer');
+-- J: male 65 kg, 180 cm, 25 y, moderate -> BMR 1655, TDEE 2565 (T-10 values): allowed 1923.75 .. 3065
+insert into public.weights (user_id, date, kg) values (:'j', current_date, 65);
+insert into public.targets (user_id, date_from, kcal, protein_g, fat_g, carbs_g, source)
+values (:'j', current_date, 2565, 117, 65, 300, 'formula');
+insert into public.foods (id, name, kcal_100g, protein_100g, fat_100g, carbs_100g, source, verified, diet_tags)
+values ('00000000-0000-4000-8000-0000000000f3', 'tdiet changing food', 100, 1, 1, 1, 'test', true, array['veg']);
+
+-- a NULL day (or a NaN) can never be stored, even by a privileged insert
+select throws_ok(format($q$insert into public.posted_diets (author_id, title, for_sex, diet_type, day_kcal, avg_protein_g, avg_fat_g, avg_carbs_g)
+  values (%L, 'Null day', 'male', 'veg', array[1500,1500,1500,1500,1500,1500,null]::numeric[], 1, 1, 1)$q$, :'k'),
+  '23514', null, 'a NULL day kcal violates the check constraint');
+
+select tests.as_user(:'k');
+select lives_ok(format($q$select public.publish_diet(%L)$q$, public.zz_mk('male', array[1924,1924,1924,1924,1924,1924,3065], 'veg', 'Edge ok plan')), 'K publishes 1924..3065');
+select lives_ok(format($q$select public.publish_diet(%L)$q$, public.zz_mk('male', array[1923,2000,2000,2000,2000,2000,2000], 'veg', 'Edge deficit plan')), 'K publishes a 1923 day');
+select lives_ok(format($q$select public.publish_diet(%L)$q$, public.zz_mk('male', array[2000,2000,2000,2000,2000,2000,3066], 'veg', 'Edge surplus plan')), 'K publishes a 3066 day');
+reset role;
+select tests.as_user(:'l');
+select lives_ok(format($q$select public.publish_diet(%L)$q$, public.zz_mk('male', array[2000,2000,2000,2000,2000,2000,2000], 'veg', 'Changing food plan', '00000000-0000-4000-8000-0000000000f3')), 'L publishes a plan on a food that changes later');
+reset role;
+select tests.as_user(:'j');
+select lives_ok(format($q$select public.copy_diet_to_plan(%L, '2026-12-07')$q$, (select id from public.posted_diets_public where title = 'Edge ok plan')), 'known values: 1924 and 3065 are inside J''s limits (BMR 1655, TDEE 2565)');
+select is(public.zz_err(format($q$select public.copy_diet_to_plan(%L, '2026-12-07')$q$, (select id from public.posted_diets_public where title = 'Edge deficit plan'))), 'OUT_OF_RANGE|over_deficit_cap', 'known values: 1923 < 2565 x 0.75 = 1923.75');
+select is(public.zz_err(format($q$select public.copy_diet_to_plan(%L, '2026-12-07')$q$, (select id from public.posted_diets_public where title = 'Edge surplus plan'))), 'OUT_OF_RANGE|over_surplus_cap', 'known values: 3066 > 2565 + 500');
+select lives_ok(format($q$select public.copy_diet_to_plan(%L, '2026-12-14')$q$, (select id from public.posted_diets_public where title = 'Changing food plan')), 'changing-food plan copies while its foods are unchanged');
+reset role;
+update public.foods set kcal_100g = 60 where id = '00000000-0000-4000-8000-0000000000f3'; -- live day = 1200 kcal now
+select tests.as_user(:'j');
+select is(public.zz_err(format($q$select public.copy_diet_to_plan(%L, '2026-12-21')$q$, (select id from public.posted_diets_public where title = 'Changing food plan'))), 'OUT_OF_RANGE|below_floor', 'a food whose kcal dropped after publishing is gated on its live kcal, not the stored snapshot');
+reset role;
+select is((select count(*)::int from public.meal_plans where user_id = :'j' and week_start = '2026-12-21'), 0, 'and no plan was created for it');
+
 -- ============ export, unpublish, cascade ============
 select tests.as_user(:'a');
 select is(jsonb_array_length(public.export_my_posted_diets() -> 'posted_diets'), 3, 'export: A''s 3 diets');
@@ -327,7 +369,7 @@ delete from auth.users where id = :'a';
 select is((select count(*)::int from public.posted_diets where title in ('Floor plan', 'Client lies plan', 'To be reported')), 0, 'deleting the author removes the diets');
 select is((select count(*)::int from public.posted_diet_items where diet_id not in (select id from public.posted_diets)), 0, 'and their items');
 select is((select count(*)::int from public.community_reports where diet_id is not null or diet_comment_id is not null), 0, 'and the reports about them');
-select is((select count(*)::int from public.posted_diets), 3, 'other authors'' diets stay');
+select is((select count(*)::int from public.posted_diets), 7, 'other authors'' diets stay (A kept none of its own; H 3, K 3, L 1)');
 
 select * from finish();
 rollback;
