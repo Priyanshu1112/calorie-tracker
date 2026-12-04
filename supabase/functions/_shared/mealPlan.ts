@@ -107,7 +107,7 @@ function makeItem(food: PlanFood, meal: Meal, kcalNeeded: number): PlanItem | nu
   return { foodKey: foodKeyOf(food), name: food.name, meal, grams: s.grams, qty: s.qty, unit: s.unit, ...n };
 }
 
-function sumItems(items: PlanItem[]): PlanTarget {
+export function sumItems(items: PlanItem[]): PlanTarget {
   return {
     kcal: Math.round(items.reduce((s, i) => s + i.kcal, 0)),
     protein_g: round1(items.reduce((s, i) => s + i.protein_g, 0)),
@@ -116,7 +116,7 @@ function sumItems(items: PlanItem[]): PlanTarget {
   };
 }
 
-function evaluate(totals: PlanTarget, target: PlanTarget): PlanMiss[] {
+export function evaluate(totals: PlanTarget, target: PlanTarget): PlanMiss[] {
   const misses: PlanMiss[] = [];
   if (Math.abs(totals.kcal - target.kcal) > KCAL_TOL * target.kcal) misses.push('kcal');
   if (totals.protein_g < PROTEIN_MIN * target.protein_g) misses.push('protein');

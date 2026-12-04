@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useSakuga } from '../../anime/AnimeContext';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
@@ -102,6 +103,9 @@ function FoodsBody({
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 pt-4">
       <h1 className="text-xl">Foods</h1>
+      <Link to="/plan" className="flex min-h-[44px] items-center underline">
+        Suggested meal plan
+      </Link>
 
       {anime ? (
         <AnimeTabs tab={tab} onChange={setTab} />
