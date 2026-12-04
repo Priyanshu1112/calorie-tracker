@@ -159,39 +159,49 @@ test('meal plan: make plan, veg only, swap, log a meal, Today shows it, grocery 
     await shot(page, { path: `${SHOTS}-day-360-dark.png`, fullPage: true });
     await page.emulateMedia({ colorScheme: 'light' });
 
-    // Swap: open items until one has a close swap, pick the first option.
-    const swapButtons = page.getByRole('button', { name: /^Swap / });
-    const total = await swapButtons.count();
+    // Swap: which items have a close swap depends on the generated plan, so try today's tab first,
+    // then the other days, until one item has an option; then reload to go back to today's tab.
     let swapped = false;
-    for (let i = 0; i < total && !swapped; i++) {
-      const button = swapButtons.nth(i);
-      const label = (await button.getAttribute('aria-label')) ?? '';
-      await button.click();
-      const dialog = page.getByRole('dialog');
-      await expect(dialog).toBeVisible();
-      const options = dialog.getByRole('list', { name: 'Swap options' }).getByRole('button');
-      if ((await options.count()) > 0) {
-        await shot(page, { path: `${SHOTS}-swap-360-light.png`, fullPage: true });
-        await page.emulateMedia({ colorScheme: 'dark' });
-        await shot(page, { path: `${SHOTS}-swap-360-dark.png`, fullPage: true });
-        await page.emulateMedia({ colorScheme: 'light' });
-        const picked = ((await options.first().getAttribute('aria-label')) ?? '').replace(
-          'Use ',
-          '',
-        );
-        const before = await page.getByRole('button', { name: label, exact: true }).count();
-        await options.first().click();
-        await expect(dialog).toBeHidden();
-        // The old item is gone once the saved swap is read back (waits on the real change).
-        await expect(page.getByRole('button', { name: label, exact: true })).toHaveCount(
-          before - 1,
-        );
-        await expect(page.getByRole('button', { name: `Swap ${picked}` }).first()).toBeVisible();
-        swapped = true;
-      } else {
-        await dialog.getByRole('button', { name: 'Close' }).click();
-        await expect(dialog).toBeHidden();
+    const dayTabs = ['today', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    for (const dayTab of dayTabs) {
+      if (swapped) break;
+      if (dayTab !== 'today') await page.getByRole('tab', { name: dayTab }).click();
+      const swapButtons = page.getByRole('button', { name: /^Swap / });
+      const total = await swapButtons.count();
+      for (let i = 0; i < total && !swapped; i++) {
+        const button = swapButtons.nth(i);
+        const label = (await button.getAttribute('aria-label')) ?? '';
+        await button.click();
+        const dialog = page.getByRole('dialog');
+        await expect(dialog).toBeVisible();
+        const options = dialog.getByRole('list', { name: 'Swap options' }).getByRole('button');
+        if ((await options.count()) > 0) {
+          await shot(page, { path: `${SHOTS}-swap-360-light.png`, fullPage: true });
+          await page.emulateMedia({ colorScheme: 'dark' });
+          await shot(page, { path: `${SHOTS}-swap-360-dark.png`, fullPage: true });
+          await page.emulateMedia({ colorScheme: 'light' });
+          const picked = ((await options.first().getAttribute('aria-label')) ?? '').replace(
+            'Use ',
+            '',
+          );
+          const before = await page.getByRole('button', { name: label, exact: true }).count();
+          await options.first().click();
+          await expect(dialog).toBeHidden();
+          // The old item is gone once the saved swap is read back (waits on the real change).
+          await expect(page.getByRole('button', { name: label, exact: true })).toHaveCount(
+            before - 1,
+          );
+          await expect(page.getByRole('button', { name: `Swap ${picked}` }).first()).toBeVisible();
+          swapped = true;
+        } else {
+          await dialog.getByRole('button', { name: 'Close' }).click();
+          await expect(dialog).toBeHidden();
+        }
       }
+    }
+    if (swapped) {
+      await page.reload();
+      await expect(page.getByRole('tab', { selected: true })).toBeVisible();
     }
     expect(swapped).toBe(true);
 
