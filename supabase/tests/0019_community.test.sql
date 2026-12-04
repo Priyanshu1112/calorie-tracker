@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(143);
+select plan(147);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -310,7 +310,13 @@ select results_eq(format($q$select uf.kcal_100g, uf.recipe_id = %L from public.u
 select is((select oil_answered from public.recipes where id = :'r1'), true, 'oil_answered true');
 select public.use_dish(:'d1') as r1b \gset
 select is((select used_count from public.community_dishes_public where id = :'d1'), 1, 'used_count counts a user once');
-select is((select count(*)::int from public.user_foods where name like 'Dal Tadka (community%'), 2, 'second copy gets a distinct name');
+select is(:'r1b'::uuid, :'r1'::uuid, 'second use_dish of the same dish returns the existing copy');
+select is((select count(*)::int from public.user_foods where name like 'Dal Tadka (community%' and user_id = :'b'), 1, 'two uses -> one copy (no clutter)');
+select is((select count(*)::int from public.recipes where user_id = :'b' and name like 'Dal Tadka (community%'), 1, 'two uses -> one recipe');
+update public.recipes set deleted_at = now() where id = :'r1';
+select public.use_dish(:'d1') as r1c \gset
+select isnt(:'r1c'::uuid, :'r1'::uuid, 'after deleting the copy, use_dish makes a fresh one');
+select is((select used_count from public.community_dishes_public where id = :'d1'), 1, 're-copy does not double count');
 reset role;
 select tests.as_user(:'c');
 select public.use_dish(:'d1');

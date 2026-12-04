@@ -186,6 +186,13 @@ test('community dishes: share anonymously, search, copy, rate, comment, report, 
 
     // ---- B searches, sees the community row below curated ----
     const pb = await ctxB.newPage();
+    const leaks: string[] = [];
+    pb.on('response', (res) => {
+      if (!res.url().includes('/rest/v1/community_')) return;
+      void res.text().then((t) => {
+        if (t.includes('author_id')) leaks.push(res.url());
+      });
+    });
     await pb.goto(await loginLink(b.email, callbackUrl()));
     await expect(pb).toHaveURL(/\/today$/);
     await pb.getByRole('button', { name: '+ Add to Dinner' }).click();
@@ -261,6 +268,40 @@ test('community dishes: share anonymously, search, copy, rate, comment, report, 
         .first(),
     ).toBeVisible();
 
+    // Logging the same community dish again reuses B's one copy: no "(community 2)" clutter.
+    await pb.getByRole('button', { name: '+ Add to Dinner' }).click();
+    await pb.getByLabel('Search food').fill(`poha test ${tag}`);
+    await pb
+      .getByRole('list', { name: 'Community results' })
+      .getByRole('button', { name: new RegExp(dishName) })
+      .click();
+    await pb.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(pb.getByRole('button', { name: '+ Add to Dinner' })).toBeVisible();
+    const copies = await admin
+      .from('recipes')
+      .select('id,name')
+      .eq('user_id', b.userId)
+      .like('name', `${dishName}%`)
+      .returns<{ id: string; name: string }[]>();
+    if (copies.error) throw copies.error;
+    expect(copies.data.map((r) => r.name)).toEqual([`${dishName} (community)`]);
+    await expect
+      .poll(async () => {
+        const logged = await admin
+          .from('food_logs')
+          .select('id')
+          .eq('user_id', b.userId)
+          .like('name_snapshot', `${dishName}%`);
+        return logged.error ? -1 : logged.data.length;
+      })
+      .toBe(2);
+    const copies2 = await admin
+      .from('recipes')
+      .select('id')
+      .eq('user_id', b.userId)
+      .like('name', `${dishName}%`);
+    expect(copies2.data?.length).toBe(1);
+
     // A sees "used by 1" in Settings and the average is still hidden (fewer than 3 ratings).
     await page.goto('/settings');
     await expect(page.getByRole('list', { name: 'My shared recipes' })).toContainText('used by 1');
@@ -280,6 +321,8 @@ test('community dishes: share anonymously, search, copy, rate, comment, report, 
     const fc = pf.getByRole('list', { name: 'Community results' });
     await expect(fc).toContainText('Community · anonymous');
     await expect(fc).not.toContainText(/kcal/i);
+
+    expect(leaks).toEqual([]);
 
     // ---- A unshares: gone for everyone ----
     await page.getByRole('button', { name: `Unshare ${dishName}` }).click();
