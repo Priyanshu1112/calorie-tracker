@@ -105,6 +105,7 @@ function exportDeps(
   failTable?: string,
   eqCalls: [string, string, unknown][] = [],
   dishes: unknown = [],
+  follows: unknown = [],
 ): ExportDeps {
   const client = {
     auth: {
@@ -115,7 +116,9 @@ function exportDeps(
       Promise.resolve(
         name === 'export_my_community_dishes' && failTable !== 'community_dishes'
           ? { data: dishes, error: null }
-          : { data: null, error: { message: 'boom' } },
+          : name === 'export_my_follows' && failTable !== 'follows'
+            ? { data: follows, error: null }
+            : { data: null, error: { message: 'boom' } },
       ),
     from: (table: string) => {
       const b = {
@@ -155,7 +158,11 @@ Deno.test('export-data: returns every table, paging past 1000 rows', async () =>
   assertEquals(res.status, 200);
   const body = await res.json();
   assertEquals(body.exported_at, '2026-01-02T03:04:05.000Z');
-  assertEquals(Object.keys(body.tables), [...EXPORT_TABLES.map(([t]) => t), 'community_dishes']);
+  assertEquals(Object.keys(body.tables), [
+    ...EXPORT_TABLES.map(([t]) => t),
+    'community_dishes',
+    'follows',
+  ]);
   assertEquals(body.tables.food_logs.length, 1500);
   assertEquals(body.tables.weights, [{ id: 'w', kg: 70 }]);
   assertEquals(body.tables.profiles, []);
@@ -201,6 +208,24 @@ Deno.test(
       ),
       true,
     );
+  },
+);
+
+Deno.test(
+  'export-data: follows come from the export_my_follows RPC; 500 when it fails',
+  async () => {
+    const edges = [{ direction: 'following', followee_id: 'x', created_at: 't' }];
+    const ok = await exportHandler(
+      new Request('http://x/export-data', { method: 'POST' }),
+      exportDeps('u1', {}, undefined, [], [], edges),
+    );
+    assertEquals(ok.status, 200);
+    assertEquals((await ok.json()).tables.follows, edges);
+    const bad = await exportHandler(
+      new Request('http://x/export-data', { method: 'POST' }),
+      exportDeps('u1', {}, 'follows'),
+    );
+    assertEquals(bad.status, 500);
   },
 );
 

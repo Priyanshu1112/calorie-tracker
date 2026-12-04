@@ -211,6 +211,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "community_dishes_public"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_uses_recipe_id_fkey"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
     }
                   ]
                 },"day_status": {
@@ -266,6 +272,20 @@ isOneToOne: false
       referencedRelation: "exercises"
       referencedColumns: ["id"]
     }
+                  ]
+                },"follows": {
+                  Row: {
+                    "created_at": string,"followee_id": string,"follower_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"followee_id": string,"follower_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"followee_id"?: string,"follower_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"food_logs": {
                   Row: {
@@ -483,14 +503,14 @@ isOneToOne: false
                   ]
                 },"public_profiles": {
                   Row: {
-                    "created_at": string,"display_name": string,"updated_at": string,"user_id": string
+                    "bio": string | null,"created_at": string,"display_name": string,"mode": string,"public_consent_at": string | null,"role": string,"role_verified": boolean,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"display_name": string,"updated_at"?: string,"user_id"?: string
+                    "bio"?: string | null,"created_at"?: string,"display_name": string,"mode"?: string,"public_consent_at"?: string | null,"role"?: string,"role_verified"?: boolean,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "created_at"?: string,"display_name"?: string,"updated_at"?: string,"user_id"?: string
+                    "bio"?: string | null,"created_at"?: string,"display_name"?: string,"mode"?: string,"public_consent_at"?: string | null,"role"?: string,"role_verified"?: boolean,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -758,10 +778,16 @@ isOneToOne: false
 "community_guard":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"consent_at_least":
+{ Args: { "p_minimum": string,"p_version": string }; Returns: boolean
+                           },
 "delete_comment":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "export_my_community_dishes":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"export_my_follows":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "has_blocked_word":
@@ -772,6 +798,16 @@ isOneToOne: false
                            },
 "normalize_dish_name":
 { Args: { "n": string }; Returns: string
+                           },
+"profile_counts":
+{ Args: { "p_user": string }; Returns: {
+              "followers": number,"following": number
+            }[]
+                           },
+"profile_dishes":
+{ Args: { "p_user": string }; Returns: {
+              "id": string,"name": string,"used_count": number
+            }[]
                            },
 "purge_soft_deleted":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -787,6 +823,11 @@ isOneToOne: false
                            },
 "save_recipe":
 { Args: { "p": Json }; Returns: string
+                           },
+"search_profiles":
+{ Args: { "p_q": string,"p_role"?: string }; Returns: {
+              "bio": string,"display_name": string,"followers": number,"role": string,"role_verified": boolean,"user_id": string
+            }[]
                            },
 "share_recipe":
 { Args: { "p_recipe_id": string,"p_show_author": boolean }; Returns: string

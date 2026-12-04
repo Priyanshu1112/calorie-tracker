@@ -10,6 +10,9 @@ import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
 import CommunityDish from './pages/Community/CommunityDish';
+import PeopleSearch from './pages/Social/PeopleSearch';
+import Profile from './pages/Social/Profile';
+import ProfileEdit from './pages/Social/ProfileEdit';
 import Foods from './pages/Foods/Foods';
 import CheckIn from './pages/CheckIn/CheckIn';
 import Grocery from './pages/Plan/GroceryList';
@@ -145,6 +148,8 @@ export function AppRoutes() {
             <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Foods />} />
             <Route path="/community/:id" element={<CommunityDish />} />
+            <Route path="/people" element={<PeopleSearch />} />
+            <Route path="/u/:id" element={<Profile />} />
             <Route path="/plan" element={<Plan />} />
             <Route path="/plan/grocery" element={<Grocery />} />
             <Route path="/weight" element={<Weight />} />
@@ -157,6 +162,7 @@ export function AppRoutes() {
               <Route path="workout/:sessionId" element={<WorkoutLogger />} />
             </Route>
             <Route path="/settings" element={<Settings />} />
+            <Route path="/settings/profile" element={<ProfileEdit />} />
             <Route path="/settings/export" element={<ExportData />} />
             <Route path="/settings/anime" element={<Anime />} />
             <Route path="/settings/anime/avatar" element={<AvatarEditor />} />

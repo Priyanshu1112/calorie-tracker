@@ -47,6 +47,13 @@ export default function Privacy() {
           your shared recipes stay as anonymous. This data is included in your export.
         </li>
         <li>
+          If you make your profile public: your display name, role (self-declared, shown as not
+          verified), short bio and follower count, and the list of people you follow (visible only
+          to you). Profiles are anonymous by default; public mode needs your separate consent and you
+          can switch back at any time. The people who follow you are not listed; only the number is shown. Included in
+          your export and deleted with your account.
+        </li>
+        <li>
           When you scan a barcode, your browser sends only the barcode number to Open Food Facts (a
           non-profit in France), which sees your IP address. The camera picture never leaves your
           phone. The product we looked up is kept in a shared list with no link to you.
@@ -55,6 +62,15 @@ export default function Privacy() {
         <li>Error reports that contain no personal data, so we can fix bugs.</li>
       </ul>
       <p>We do not sell your data, share it for ads, or use it for anything else.</p>
+
+      <h2 className="text-xl font-semibold">Your public profile</h2>
+      <p>
+        By default your profile is anonymous: other users cannot see it, find it in search or follow
+        you. If you turn public mode on (after you agree to the separate consent), other signed-in
+        users can see your display name, role, short bio and follower count, and can find and follow
+        you. Recipes you shared with your name still show your name in anonymous mode. Switching
+        back to anonymous hides your profile again and removes your public consent record.
+      </p>
 
       <h2 className="text-xl font-semibold">Who processes your data</h2>
       <ul className="list-disc space-y-1 pl-5">

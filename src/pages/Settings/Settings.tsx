@@ -13,6 +13,8 @@ export const SETTINGS_LINKS = [
   { to: '/terms', label: 'Terms', ready: true },
   { to: '/disclaimer', label: 'Disclaimer', ready: true },
   { to: '/about', label: 'About and licences', ready: true },
+  { to: '/settings/profile', label: 'Public profile', ready: true },
+  { to: '/people', label: 'Find people', ready: true },
   { to: '/settings/anime', label: 'Anime mode', ready: true },
   { to: '/settings/reminders', label: 'Reminders', ready: true },
   { to: '/settings/export', label: 'Export my data', ready: true },
