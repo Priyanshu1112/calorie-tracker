@@ -53,6 +53,19 @@ export default function Terms() {
         <li>You can stop sharing a recipe at any time; it is then removed from the shared list.</li>
       </ul>
 
+      <h2 className="text-xl font-semibold">Profiles and roles</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>
+          A role such as trainer, dietitian or physiotherapist is declared by the user. We do not
+          check it, and the app shows it as &quot;not verified&quot;. Do not rely on it as proof of
+          a qualification.
+        </li>
+        <li>
+          Impersonation and fake credentials are banned. We may remove a profile or suspend a user
+          who pretends to be someone else or claims a qualification they do not have.
+        </li>
+      </ul>
+
       <h2 className="text-xl font-semibold">Free service, no promises</h2>
       <p>
         The app is free and has no ads. It is provided as it is, without any guarantee that it is

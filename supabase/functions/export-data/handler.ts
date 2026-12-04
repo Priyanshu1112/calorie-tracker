@@ -69,5 +69,9 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
   const { data: dishes, error: dishError } = await user.rpc('export_my_community_dishes');
   if (dishError) return json(500, { error: 'EXPORT_FAILED' });
   tables.community_dishes = Array.isArray(dishes) ? dishes : [];
+  // Follow edges: a definer RPC (people who follow the caller appear without their ids).
+  const { data: follows, error: followsError } = await user.rpc('export_my_follows');
+  if (followsError) return json(500, { error: 'EXPORT_FAILED' });
+  tables.follows = Array.isArray(follows) ? follows : [];
   return json(200, { exported_at: deps.now().toISOString(), tables });
 }

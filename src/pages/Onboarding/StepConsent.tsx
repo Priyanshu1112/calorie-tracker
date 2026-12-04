@@ -43,6 +43,11 @@ const ITEMS = [
     text: 'If you share a recipe with the community: the recipe name, ingredients and computed nutrition become public, credited to your display name or shown as anonymous (your choice). Anyone using the app may view, copy and use shared recipes. If you delete your account, shared recipes stay but become anonymous.',
     required: false,
   },
+  {
+    id: 'h',
+    text: 'If you make your profile public: your display name, role, short bio and follower count are visible to other users and you appear in search. You can switch back to anonymous at any time.',
+    required: false,
+  },
   { id: 'd', text: 'We send error reports that contain no personal data.', required: false },
 ];
 

@@ -117,7 +117,7 @@ select throws_ok($q$insert into public.public_profiles (display_name) values ('a
 select throws_ok(format($q$insert into public.public_profiles (user_id, display_name) values (%L, 'Forged')$q$, :'a'), '42501', null, 'B cannot insert with A user_id');
 with u as (update public.public_profiles set display_name = 'Hijacked' returning 1) select is((select count(*)::int from u), 0, 'B update public_profiles affects 0 rows');
 with dl as (delete from public.public_profiles returning 1) select is((select count(*)::int from dl), 0, 'B delete public_profiles affects 0 rows');
-select is((select display_name from public.public_profiles limit 1), 'ChefAsha', 'public_profiles are readable by other signed-in users');
+select is((select display_name from public.public_profiles limit 1), null, 'T-67a: anonymous (default) profiles are not readable by other users');
 reset role;
 select tests.as_user(:'h');
 select lives_ok($q$insert into public.public_profiles (display_name) values ('  Bhai   Jaan ')$q$, 'padded name is accepted once normalised');
