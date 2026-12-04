@@ -77,3 +77,16 @@ Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); i
 | T-62c | Form check from a recorded video, on-device only (object URL, 200 MB / 3 min, 15 fps sampling, network test) | AI | T-62b | TODO |
 | T-63 | Strava sync: activity:read, Vault tokens, 7-day cache + purge, deauth webhook, kcal info only (Author: register app, secrets, capacity request) | AI + Author | T-54, T-22, T-26 | DROPPED — Author decision 2026-12-04 ("leave this") |
 | T-64 | Fitbit / Google Health sync | Author | Author decision | DROPPED (Author decision 2026-12-04: Google Health API restricted scopes need paid yearly CASA assessment; breaks free rule) |
+
+## Release v0.3 (Community)
+Author decision 2026-12-05 (moves "social" out of the PLAN.md §4 ideas parking lot; product rules unchanged: free, no ads, no data selling).
+Migration numbers assume merge order T-66a (0019), T-67a (0020), T-67b (0021); if the order changes, take the next free number. Consent bumps: T-66a → v5, T-67a → v6. T-16b has no migration (seed only).
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-16b | ~200 more estimated Indian dishes (shakes, drinks, cheela, egg breakfasts, regional) via USDA recipe pipeline | AI | T-16 | TODO |
+| T-66a | Community dishes DB: share/rate/comment/report RPCs, server-computed nutrition, moderation, bans, consent v5 (0019) | AI | T-31, T-32, T-16b | TODO |
+| T-66b | Community dishes UI: share named/anonymous, search below curated, dish page, accuracy rating, comments, report, copy | AI | T-66a | TODO |
+| T-67a | Social profiles: public/anonymous, self-declared roles "· not verified", follow, search, consent v6 (0020) | AI | T-66a | TODO |
+| T-67b | Posted diets DB: publish RPC with hard calorie floor, viewer safety gate, flagged users see nothing (0021) | AI | T-67a, T-61b | TODO |
+| T-67c | Posted diets UI: publish from plan, feed, diet page, rate/comment/report, copy to my plan | AI | T-67b, T-66b | TODO |
+| T-68 | Role verification (certificates / GST) — placeholder, needs Author decisions | Author | T-67a | TODO (not ready) |
