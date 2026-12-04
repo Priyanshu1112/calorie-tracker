@@ -33,6 +33,11 @@ export default function Privacy() {
           deleted with your account.
         </li>
         <li>
+          If you use the suggested meal plan: the plans we build from your own foods and your
+          targets, and the items in them. This data is included in your export and deleted with your
+          account.
+        </li>
+        <li>
           When you scan a barcode, your browser sends only the barcode number to Open Food Facts (a
           non-profit in France), which sees your IP address. The camera picture never leaves your
           phone. The product we looked up is kept in a shared list with no link to you.

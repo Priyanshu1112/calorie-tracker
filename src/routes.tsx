@@ -11,6 +11,8 @@ import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
 import Foods from './pages/Foods/Foods';
 import CheckIn from './pages/CheckIn/CheckIn';
+import Grocery from './pages/Plan/GroceryList';
+import Plan from './pages/Plan/Plan';
 import Today from './pages/Today/Today';
 import Weight from './pages/Weight/Weight';
 import About from './pages/Legal/About';
@@ -141,6 +143,8 @@ export function AppRoutes() {
           <Route element={<AppShell />}>
             <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Foods />} />
+            <Route path="/plan" element={<Plan />} />
+            <Route path="/plan/grocery" element={<Grocery />} />
             <Route path="/weight" element={<Weight />} />
             <Route path="/checkin" element={<CheckIn />} />
             <Route path="/training/parq" element={<Parq />} />

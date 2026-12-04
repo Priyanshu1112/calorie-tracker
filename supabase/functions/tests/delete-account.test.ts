@@ -150,6 +150,9 @@ Deno.test('export-data: returns every table, paging past 1000 rows', async () =>
   assertEquals(body.tables.food_logs.length, 1500);
   assertEquals(body.tables.weights, [{ id: 'w', kg: 70 }]);
   assertEquals(body.tables.profiles, []);
+  // T-61b: the meal plan tables are exported (and removed with the account by on delete cascade).
+  assertEquals(body.tables.meal_plans, []);
+  assertEquals(body.tables.meal_plan_items, []);
 });
 
 Deno.test('export-data: 500 when a table cannot be read; 405 for GET', async () => {

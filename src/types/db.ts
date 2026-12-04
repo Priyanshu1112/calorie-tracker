@@ -151,6 +151,58 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"meal_plan_items": {
+                  Row: {
+                    "carbs_g": number,"created_at": string,"day_index": number,"deleted_at": string | null,"fat_g": number,"food_id": string | null,"grams": number,"id": string,"kcal": number,"meal": string,"name_snapshot": string,"plan_id": string,"protein_g": number,"qty": number,"recipe_id": string | null,"unit": string,"updated_at": string,"user_food_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "carbs_g": number,"created_at"?: string,"day_index": number,"deleted_at"?: string | null,"fat_g": number,"food_id"?: string | null,"grams": number,"id"?: string,"kcal": number,"meal": string,"name_snapshot": string,"plan_id": string,"protein_g": number,"qty": number,"recipe_id"?: string | null,"unit": string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "carbs_g"?: number,"created_at"?: string,"day_index"?: number,"deleted_at"?: string | null,"fat_g"?: number,"food_id"?: string | null,"grams"?: number,"id"?: string,"kcal"?: number,"meal"?: string,"name_snapshot"?: string,"plan_id"?: string,"protein_g"?: number,"qty"?: number,"recipe_id"?: string | null,"unit"?: string,"updated_at"?: string,"user_food_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meal_plan_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meal_plan_items_plan_id_user_id_fkey"
+      columns: ["plan_id","user_id"]
+isOneToOne: false
+      referencedRelation: "meal_plans"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "meal_plan_items_recipe_id_user_id_fkey"
+      columns: ["recipe_id","user_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "meal_plan_items_user_food_id_user_id_fkey"
+      columns: ["user_food_id","user_id"]
+isOneToOne: false
+      referencedRelation: "user_foods"
+      referencedColumns: ["id","user_id"]
+    }
+                  ]
+                },"meal_plans": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"diet_type": string,"id": string,"target_carbs_g": number,"target_fat_g": number,"target_kcal": number,"target_protein_g": number,"updated_at": string,"user_id": string,"week_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"diet_type": string,"id"?: string,"target_carbs_g": number,"target_fat_g": number,"target_kcal": number,"target_protein_g": number,"updated_at"?: string,"user_id"?: string,"week_start": string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"diet_type"?: string,"id"?: string,"target_carbs_g"?: number,"target_fat_g"?: number,"target_kcal"?: number,"target_protein_g"?: number,"updated_at"?: string,"user_id"?: string,"week_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"meal_template_items": {
                   Row: {
                     "created_at": string,"deleted_at": string | null,"food_id": string | null,"grams": number,"id": string,"qty": number,"template_id": string,"unit": string,"updated_at": string,"user_food_id": string | null,"user_id": string
