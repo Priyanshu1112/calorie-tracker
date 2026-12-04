@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildCsv, buildRow, SOURCE, type Recipe, type UsdaIngredient } from '../build-dishes';
+import { buildCsv, buildRow, loadRecipes, SOURCE, type Recipe, type UsdaIngredient } from '../build-dishes';
 import { validateFoods } from '../validate-foods';
 
 const ALL = ['veg', 'egg', 'nonveg', 'jain'];
@@ -52,5 +53,37 @@ describe('buildRow (numbers checked by hand)', () => {
   it('throws on an unknown fdc_id or a name that does not match USDA', () => {
     expect(() => buildRow({ ...dal, ingredients: [{ fdc_id: 99, name: 'x', grams: 1 }] }, usda)).toThrow('unknown fdc_id');
     expect(() => buildRow({ ...dal, ingredients: [{ fdc_id: 1, name: 'Wrong', grams: 1 }] }, usda)).toThrow('not "Wrong"');
+  });
+});
+
+describe('full dish set (data/foods.csv, T-16 + T-16b)', () => {
+  const csv = readFileSync('data/foods.csv', 'utf8');
+  const res = validateFoods(csv);
+  const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+  it('has 150 + 201 dishes and every row passes the non-draft validator', () => {
+    expect(res.errors).toEqual([]);
+    expect(res.rows).toHaveLength(351);
+    expect(loadRecipes('data/recipes')).toHaveLength(351);
+  });
+  it('has no duplicate normalized names (English or Hindi)', () => {
+    const seen = new Set<string>();
+    for (const r of res.rows) {
+      for (const n of [r.name, r.name_hi]) {
+        if (n === '') continue;
+        expect(seen.has(norm(n)), `duplicate: ${n}`).toBe(false);
+        seen.add(norm(n));
+      }
+    }
+  });
+  it('every row is Estimated and unverified', () => {
+    expect(res.rows.every((x) => x.verified === 'false' && x.source === SOURCE)).toBe(true);
+  });
+  it('shakes have an ml portion', () => {
+    const shakes = loadRecipes('data/recipes').filter((r) => ['Banana shake', 'Cold coffee', 'Protein shake with milk'].includes(r.name));
+    expect(shakes).toHaveLength(3);
+    for (const s of shakes) expect(Object.keys(s.portions)).toContain('ml');
+    const row = res.rows.find((x) => x.name === 'Cold coffee');
+    expect(row?.portions).toContain('ml:');
   });
 });

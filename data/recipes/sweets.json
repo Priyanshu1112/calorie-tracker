@@ -541,5 +541,348 @@
     "grams": 50
    }
   ]
+ },
+ {
+  "name": "Mishti doi",
+  "name_hi": "मिष्टी दोई",
+  "servings": 2,
+  "cooked_weight_g": 260,
+  "portions": {
+   "katori": 130
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 20
+   }
+  ]
+ },
+ {
+  "name": "Sandesh",
+  "name_hi": "संदेश",
+  "servings": 3,
+  "cooked_weight_g": 180,
+  "portions": {
+   "piece": 40
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170845,
+    "name": "Cheese, mozzarella, whole milk",
+    "grams": 150
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.3
+   }
+  ],
+  "note": "Paneer proxy: mozzarella (as in other dishes). Serving = 3 pieces."
+ },
+ {
+  "name": "Sakkarai pongal",
+  "name_hi": "सक्कराई पोंगल",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 80
+   },
+   {
+    "fdc_id": 174256,
+    "name": "Mung beans, mature seeds, raw",
+    "grams": 25
+   },
+   {
+    "fdc_id": 168833,
+    "name": "Sugars, brown",
+    "grams": 70
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 168165,
+    "name": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Rava kesari",
+  "name_hi": "रवा केसरी",
+  "servings": 4,
+  "cooked_weight_g": 400,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169715,
+    "name": "Semolina, enriched",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 80
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 168165,
+    "name": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170934,
+    "name": "Spices, saffron",
+    "grams": 0.1
+   }
+  ]
+ },
+ {
+  "name": "Phirni",
+  "name_hi": "फिरनी",
+  "servings": 3,
+  "cooked_weight_g": 600,
+  "portions": {
+   "katori": 200
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 500
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170184,
+    "name": "Nuts, pistachio nuts, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Moong dal halwa",
+  "name_hi": "मूंग दाल हलवा",
+  "servings": 5,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 90
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174256,
+    "name": "Mung beans, mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 80
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Dudhi halwa",
+  "name_hi": "दूधी हलवा",
+  "servings": 4,
+  "cooked_weight_g": 400,
+  "portions": {
+   "katori": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169232,
+    "name": "Gourd, white-flowered (calabash), raw",
+    "grams": 400
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 200
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 80
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ]
+ },
+ {
+  "name": "Date nut ladoo",
+  "name_hi": "खजूर मेवा लड्डू",
+  "servings": 8,
+  "cooked_weight_g": 155,
+  "portions": {
+   "piece": 19
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168191,
+    "name": "Dates, medjool",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Seviyan kheer",
+  "name_hi": "सेवइयां खीर",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169736,
+    "name": "Pasta, dry, enriched",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 400
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170162,
+    "name": "Nuts, cashew nuts, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ],
+  "note": "Vermicelli proxy: dry pasta."
+ },
+ {
+  "name": "Peanut chikki",
+  "name_hi": "मूंगफली चिक्की",
+  "servings": 6,
+  "cooked_weight_g": 165,
+  "portions": {
+   "piece": 27
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 168833,
+    "name": "Sugars, brown",
+    "grams": 80
+   }
+  ],
+  "note": "Jaggery proxy: brown sugar."
  }
 ]

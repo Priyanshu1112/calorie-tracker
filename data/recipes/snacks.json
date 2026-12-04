@@ -608,5 +608,894 @@
     "grams": 2
    }
   ]
+ },
+ {
+  "name": "Handvo",
+  "name_hi": "हांडवो",
+  "servings": 4,
+  "cooked_weight_g": 400,
+  "portions": {
+   "piece": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169756,
+    "name": "Rice, white, long-grain, regular, raw, unenriched",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172436,
+    "name": "Pigeon peas (red gram), mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169232,
+    "name": "Gourd, white-flowered (calabash), raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Muthia",
+  "name_hi": "मुठिया",
+  "servings": 3,
+  "cooked_weight_g": 280,
+  "portions": {
+   "piece": 30
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 60
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 168462,
+    "name": "Spinach, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 3
+   }
+  ],
+  "note": "Serving = 3 muthia. Methi proxy: spinach."
+ },
+ {
+  "name": "Patra",
+  "name_hi": "पात्रा",
+  "servings": 3,
+  "cooked_weight_g": 250,
+  "portions": {
+   "piece": 40
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168487,
+    "name": "Taro leaves, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 80
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 168833,
+    "name": "Sugars, brown",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Khichu",
+  "name_hi": "खिचू",
+  "servings": 2,
+  "cooked_weight_g": 330,
+  "portions": {
+   "katori": 165
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169714,
+    "name": "Rice flour, white, unenriched",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Sabudana vada",
+  "name_hi": "साबूदाना वड़ा",
+  "servings": 3,
+  "cooked_weight_g": 270,
+  "portions": {
+   "piece": 30
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169717,
+    "name": "Tapioca, pearl, dry",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 25
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ],
+  "note": "Serving = 3 vada. Frying oil absorption varies."
+ },
+ {
+  "name": "Misal pav",
+  "name_hi": "मिसल पाव",
+  "servings": 2,
+  "cooked_weight_g": 750,
+  "portions": {
+   "katori": 300
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174256,
+    "name": "Mung beans, mature seeds, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 15
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 4
+   },
+   {
+    "fdc_id": 167532,
+    "name": "Bread, white wheat",
+    "grams": 160
+   }
+  ],
+  "note": "Serving = misal with 2 pav. Matki proxy: moong beans."
+ },
+ {
+  "name": "Dabeli",
+  "name_hi": "दाबेली",
+  "servings": 1,
+  "cooked_weight_g": 160,
+  "portions": {
+   "piece": 160
+  },
+  "ingredients": [
+   {
+    "fdc_id": 167532,
+    "name": "Bread, white wheat",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 169134,
+    "name": "Pomegranates, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Aloo chaat",
+  "name_hi": "आलू चाट",
+  "servings": 1,
+  "cooked_weight_g": 200,
+  "portions": {
+   "katori": 200
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 2
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Roasted makhana",
+  "name_hi": "भुना मखाना",
+  "servings": 1,
+  "cooked_weight_g": 35,
+  "portions": {
+   "katori": 35
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170149,
+    "name": "Seeds, lotus seeds, dried",
+    "grams": 30
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 5
+   }
+  ],
+  "note": "Lotus seeds (dried)."
+ },
+ {
+  "name": "Murmura bhel",
+  "name_hi": "मुरमुरा भेल",
+  "servings": 1,
+  "cooked_weight_g": 180,
+  "portions": {
+   "katori": 180
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173912,
+    "name": "Cereals ready-to-eat, rice, puffed, fortified",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 168409,
+    "name": "Cucumber, with peel, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Vegetable cutlet",
+  "name_hi": "वेज कटलेट",
+  "servings": 3,
+  "cooked_weight_g": 210,
+  "portions": {
+   "piece": 70
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170419,
+    "name": "Peas, green, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169145,
+    "name": "Beets, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   }
+  ]
+ },
+ {
+  "name": "Paneer pakora",
+  "name_hi": "पनीर पकोड़ा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 30
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170845,
+    "name": "Cheese, mozzarella, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 1
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 0.5
+   }
+  ],
+  "note": "Frying oil absorption varies."
+ },
+ {
+  "name": "Masala vada",
+  "name_hi": "मसाला वड़ा",
+  "servings": 3,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 40
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171323,
+    "name": "Spices, fennel seed",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Veg hakka noodles",
+  "name_hi": "वेज हक्का नूडल्स",
+  "servings": 2,
+  "cooked_weight_g": 500,
+  "portions": {
+   "katori": 250
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169731,
+    "name": "Noodles, egg, dry, enriched",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 169975,
+    "name": "Cabbage, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170427,
+    "name": "Peppers, sweet, green, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 174277,
+    "name": "Soy sauce made from soy and wheat (shoyu)",
+    "grams": 8
+   },
+   {
+    "fdc_id": 172237,
+    "name": "Vinegar, distilled",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Vegetable thukpa",
+  "name_hi": "वेज थुकपा",
+  "servings": 2,
+  "cooked_weight_g": 700,
+  "portions": {
+   "katori": 250
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169731,
+    "name": "Noodles, egg, dry, enriched",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169975,
+    "name": "Cabbage, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 10
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Vegetable momos",
+  "name_hi": "वेज मोमोज़",
+  "servings": 2,
+  "cooked_weight_g": 300,
+  "portions": {
+   "piece": 25
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169975,
+    "name": "Cabbage, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 3
+   }
+  ],
+  "note": "Serving = 6 momos."
+ },
+ {
+  "name": "Gobi manchurian",
+  "name_hi": "गोभी मंचूरियन",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169986,
+    "name": "Cauliflower, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170290,
+    "name": "Corn flour, whole-grain, yellow",
+    "grams": 30
+   },
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 174277,
+    "name": "Soy sauce made from soy and wheat (shoyu)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   }
+  ]
+ },
+ {
+  "name": "Bread pakora",
+  "name_hi": "ब्रेड पकोड़ा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 60
+  },
+  "ingredients": [
+   {
+    "fdc_id": 167532,
+    "name": "Bread, white wheat",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   }
+  ]
+ },
+ {
+  "name": "Aloo bonda",
+  "name_hi": "आलू बोंडा",
+  "servings": 3,
+  "cooked_weight_g": 260,
+  "portions": {
+   "piece": 65
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ],
+  "note": "Serving = 2 bonda."
+ },
+ {
+  "name": "Mirchi bajji",
+  "name_hi": "मिर्ची बज्जी",
+  "servings": 2,
+  "cooked_weight_g": 170,
+  "portions": {
+   "piece": 40
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170427,
+    "name": "Peppers, sweet, green, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   }
+  ],
+  "note": "Large mild chilli proxy: green sweet pepper."
+ },
+ {
+  "name": "Palak pakora",
+  "name_hi": "पालक पकोड़ा",
+  "servings": 2,
+  "cooked_weight_g": 190,
+  "portions": {
+   "piece": 25
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168462,
+    "name": "Spinach, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   }
+  ]
+ },
+ {
+  "name": "Corn chaat",
+  "name_hi": "कॉर्न चाट",
+  "servings": 1,
+  "cooked_weight_g": 150,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169998,
+    "name": "Corn, sweet, yellow, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 20
+   },
+   {
+    "fdc_id": 173410,
+    "name": "Butter, salted",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Peanut chaat",
+  "name_hi": "मूंगफली चाट",
+  "servings": 1,
+  "cooked_weight_g": 110,
+  "portions": {
+   "katori": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 15
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 5
+   }
+  ],
+  "note": "Raw peanuts."
+ },
+ {
+  "name": "Roasted chana",
+  "name_hi": "भुना चना",
+  "servings": 1,
+  "cooked_weight_g": 50,
+  "portions": {
+   "katori": 50
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 50
+   }
+  ],
+  "note": "Dry-roasted chickpeas; roasting changes the weight only slightly."
  }
 ]
