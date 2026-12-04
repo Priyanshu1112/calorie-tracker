@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(136);
+select plan(143);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -123,6 +123,15 @@ select tests.as_user(:'h');
 select lives_ok($q$insert into public.public_profiles (display_name) values ('  Bhai   Jaan ')$q$, 'padded name is accepted once normalised');
 select is((select display_name from public.public_profiles where user_id = auth.uid()), 'Bhai Jaan', 'display name stored trimmed with single spaces');
 reset role;
+
+-- ============ consent_at_least ============
+select ok(public.consent_at_least('2026-12-v10', '2026-12-v5'), 'v10 is at least v5 (numeric, not lexical)');
+select ok(not public.consent_at_least('2026-12-v5', '2026-12-v10'), 'v5 is below v10');
+select ok(public.consent_at_least('2026-12-v5', '2026-12-v5'), 'equal versions pass');
+select ok(not public.consent_at_least('2026-12-v4', '2026-12-v5'), 'v4 is below v5');
+select ok(public.consent_at_least('2027-01-v1', '2026-12-v5'), 'a later month passes');
+select ok(not public.consent_at_least(null, '2026-12-v5'), 'null fails');
+select ok(not public.consent_at_least('garbage', '2026-12-v5'), 'unparseable fails');
 
 -- ============ share_recipe ============
 select tests.as_user(:'b');
