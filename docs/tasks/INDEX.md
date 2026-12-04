@@ -86,7 +86,7 @@ Migration numbers: T-66a (0019), T-66b use_dish fix (0020), T-67a (0021, social)
 | T-16b | ~200 more estimated Indian dishes (shakes, drinks, cheela, egg breakfasts, regional) via USDA recipe pipeline | AI | T-16 | DONE (201 dishes, 351 total; merge 06e7ae5) |
 | T-66a | Community dishes DB: share/rate/comment/report RPCs, server-computed nutrition, moderation, bans, consent v5 (0019) | AI | T-31, T-32, T-16b | DONE (community tables + RPCs, view-only reads, anon dishes never leak author, display names normalised; merge a8d098d) |
 | T-66b | Community dishes UI: share named/anonymous, search below curated, dish page, accuracy rating, comments, report, copy | AI | T-66a | DONE (community dishes UI, use_dish reuses copy via 0020; merge 6bf5497) |
-| T-67a | Social profiles: public/anonymous, self-declared roles "· not verified", follow, search, consent v6 (0021) | AI | T-66a | REVIEW |
+| T-67a | Social profiles: public/anonymous, self-declared roles "· not verified", follow, search, consent v6 (0021) | AI | T-66a | DONE — f43067c: public/anonymous profiles with consent v6, self-declared roles "· not verified", follow + search, follow rate limit on follow_log |
 | T-67b | Posted diets DB: publish RPC with hard calorie floor, viewer safety gate, flagged users see nothing (0022) | AI | T-67a, T-61b | TODO |
 | T-67c | Posted diets UI: publish from plan, feed, diet page, rate/comment/report, copy to my plan | AI | T-67b, T-66b | TODO |
 | T-68 | Role verification (certificates / GST) — placeholder, needs Author decisions | Author | T-67a | TODO (not ready) |
