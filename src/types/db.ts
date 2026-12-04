@@ -51,6 +51,168 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"community_comments": {
+                  Row: {
+                    "body": string,"created_at": string,"deleted_at": string | null,"dish_id": string,"hidden": boolean,"id": string,"report_count": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"deleted_at"?: string | null,"dish_id": string,"hidden"?: boolean,"id"?: string,"report_count"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string,"hidden"?: boolean,"id"?: string,"report_count"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_comments_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_comments_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_dish_items": {
+                  Row: {
+                    "dish_id": string,"food_id": string,"grams": number,"id": string,"name_snapshot": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dish_id": string,"food_id": string,"grams": number,"id"?: string,"name_snapshot": string
+                  }
+                  Update: {
+                    "dish_id"?: string,"food_id"?: string,"grams"?: number,"id"?: string,"name_snapshot"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_dish_items_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_dish_items_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_dish_items_food_id_fkey"
+      columns: ["food_id"]
+isOneToOne: false
+      referencedRelation: "foods"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_dishes": {
+                  Row: {
+                    "author_id": string | null,"carbs_100g": number,"cooked_weight_g": number | null,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[],"fat_100g": number,"fiber_100g": number,"hidden": boolean,"hidden_reason": string | null,"id": string,"ingredients_hash": string,"kcal_100g": number,"name": string,"normalized_name": string,"protein_100g": number,"rating_count": number,"rating_sum": number,"report_count": number,"servings": number | null,"show_author": boolean,"updated_at": string,"used_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"carbs_100g": number,"cooked_weight_g"?: number | null,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[],"fat_100g": number,"fiber_100g": number,"hidden"?: boolean,"hidden_reason"?: string | null,"id"?: string,"ingredients_hash": string,"kcal_100g": number,"name": string,"normalized_name": string,"protein_100g": number,"rating_count"?: number,"rating_sum"?: number,"report_count"?: number,"servings"?: number | null,"show_author": boolean,"updated_at"?: string,"used_count"?: number
+                  }
+                  Update: {
+                    "author_id"?: string | null,"carbs_100g"?: number,"cooked_weight_g"?: number | null,"created_at"?: string,"deleted_at"?: string | null,"diet_tags"?: (string)[],"fat_100g"?: number,"fiber_100g"?: number,"hidden"?: boolean,"hidden_reason"?: string | null,"id"?: string,"ingredients_hash"?: string,"kcal_100g"?: number,"name"?: string,"normalized_name"?: string,"protein_100g"?: number,"rating_count"?: number,"rating_sum"?: number,"report_count"?: number,"servings"?: number | null,"show_author"?: boolean,"updated_at"?: string,"used_count"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"community_ratings": {
+                  Row: {
+                    "accuracy": number,"created_at": string,"deleted_at": string | null,"dish_id": string,"id": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accuracy": number,"created_at"?: string,"deleted_at"?: string | null,"dish_id": string,"id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "accuracy"?: number,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string,"id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_ratings_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_ratings_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_reports": {
+                  Row: {
+                    "comment_id": string | null,"created_at": string,"deleted_at": string | null,"dish_id": string | null,"id": string,"note": string | null,"reason": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "comment_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"dish_id"?: string | null,"id"?: string,"note"?: string | null,"reason"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_reports_comment_id_fkey"
+      columns: ["comment_id"]
+isOneToOne: false
+      referencedRelation: "community_comments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_comment_id_fkey"
+      columns: ["comment_id"]
+isOneToOne: false
+      referencedRelation: "community_comments_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_reports_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_uses": {
+                  Row: {
+                    "created_at": string,"dish_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dish_id": string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"dish_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "community_uses_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_uses_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"day_status": {
                   Row: {
                     "complete": boolean,"created_at": string,"date": string,"deleted_at": string | null,"id": string,"updated_at": string,"user_id": string
@@ -263,6 +425,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"moderation_words": {
+                  Row: {
+                    "word": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "word": string
+                  }
+                  Update: {
+                    "word"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"off_products": {
                   Row: {
                     "barcode": string,"brand": string | null,"carbs_100g": number,"fat_100g": number,"fetched_at": string,"fiber_100g": number | null,"kcal_100g": number,"name": string,"protein_100g": number,"serving_g": number | null,"source": string,"verified": boolean
@@ -301,6 +477,20 @@ isOneToOne: false
                   }
                   Update: {
                     "activity"?: string,"allergies"?: (string)[],"consent_at"?: string | null,"consent_version"?: string | null,"created_at"?: string,"diet_type"?: string,"dob"?: string,"goal"?: string,"height_cm"?: number,"inactivity_notice_at"?: string | null,"last_active_at"?: string,"physique_goal"?: string,"safety_flags"?: (string)[],"sex"?: string,"timezone"?: string,"updated_at"?: string,"user_id"?: string,"waist_cm"?: number | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"public_profiles": {
+                  Row: {
+                    "created_at": string,"display_name": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_name": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"display_name"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -425,6 +615,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_bans": {
+                  Row: {
+                    "created_at": string,"reason": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"reason": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"reason"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"user_foods": {
                   Row: {
                     "carbs_100g": number,"created_at": string,"deleted_at": string | null,"diet_tags": (string)[] | null,"fat_100g": number,"fiber_100g": number | null,"id": string,"kcal_100g": number,"name": string,"name_hi": string | null,"portions": NonNullable<Json>,"protein_100g": number,"recipe_id": string | null,"updated_at": string,"user_id": string
@@ -508,20 +712,90 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "community_comments_public": {
+                  Row: {
+                    "body": string,"created_at": string,"dish_id": string,"hidden": boolean,"id": string,"is_mine": boolean | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "body"?: string | null,"created_at"?: string | null,"dish_id"?: string | null,"hidden"?: boolean | null,"id"?: string | null,"is_mine"?: never
+                         }
+                        Update: {
+                           "body"?: string | null,"created_at"?: string | null,"dish_id"?: string | null,"hidden"?: boolean | null,"id"?: string | null,"is_mine"?: never
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "community_comments_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "community_comments_dish_id_fkey"
+      columns: ["dish_id"]
+isOneToOne: false
+      referencedRelation: "community_dishes_public"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"community_dishes_public": {
+                  Row: {
+                    "author_label": string | null,"avg_accuracy": number | null,"carbs_100g": number,"cooked_weight_g": number | null,"created_at": string,"diet_tags": (string)[],"fat_100g": number,"fiber_100g": number,"hidden": boolean,"hidden_reason": string | null,"id": string,"ingredients_hash": string,"is_mine": boolean | null,"kcal_100g": number,"name": string,"normalized_name": string,"protein_100g": number,"rating_count": number,"rating_sum": number,"servings": number | null,"show_author": boolean,"updated_at": string,"used_count": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "cache_off_product":
 { Args: { "p": Json }; Returns: undefined
                            },
+"comment_dish":
+{ Args: { "p_body": string,"p_id": string }; Returns: string
+                           },
+"community_guard":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"delete_comment":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"export_my_community_dishes":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"has_blocked_word":
+{ Args: { "t": string }; Returns: boolean
+                           },
+"is_banned":
+{ Args: { "uid": string }; Returns: boolean
+                           },
+"normalize_dish_name":
+{ Args: { "n": string }; Returns: string
+                           },
 "purge_soft_deleted":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"rate_dish":
+{ Args: { "p_accuracy": number,"p_id": string }; Returns: undefined
+                           },
+"report_item":
+{ Args: { "p_comment_id"?: string,"p_dish_id"?: string,"p_note"?: string,"p_reason"?: string }; Returns: undefined
                            },
 "respond_adjustment":
 { Args: { "p_accept": boolean,"p_id": string }; Returns: undefined
                            },
 "save_recipe":
 { Args: { "p": Json }; Returns: string
+                           },
+"share_recipe":
+{ Args: { "p_recipe_id": string,"p_show_author": boolean }; Returns: string
+                           },
+"unshare_dish":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"use_dish":
+{ Args: { "p_id": string }; Returns: string
                            }
           }
           Enums: {

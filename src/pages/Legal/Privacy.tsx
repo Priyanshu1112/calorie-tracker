@@ -38,6 +38,15 @@ export default function Privacy() {
           account.
         </li>
         <li>
+          If you share a recipe or use the community features: your public display name (only if you
+          create one), the recipes you share with their ingredients and computed nutrition, your
+          accuracy ratings, comments and reports. Shared recipes, and your comments, are visible to
+          other signed-in users; a recipe is credited to your display name only if you choose that,
+          otherwise it is shown as anonymous. Your ratings and reports are not shown to others. If
+          you delete your account, your display name, ratings, comments and reports are deleted and
+          your shared recipes stay as anonymous. This data is included in your export.
+        </li>
+        <li>
           When you scan a barcode, your browser sends only the barcode number to Open Food Facts (a
           non-profit in France), which sees your IP address. The camera picture never leaves your
           phone. The product we looked up is kept in a shared list with no link to you.

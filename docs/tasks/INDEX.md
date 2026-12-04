@@ -84,7 +84,7 @@ Migration numbers assume merge order T-66a (0019), T-67a (0020), T-67b (0021); i
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
 | T-16b | ~200 more estimated Indian dishes (shakes, drinks, cheela, egg breakfasts, regional) via USDA recipe pipeline | AI | T-16 | DONE (201 dishes, 351 total; merge 06e7ae5) |
-| T-66a | Community dishes DB: share/rate/comment/report RPCs, server-computed nutrition, moderation, bans, consent v5 (0019) | AI | T-31, T-32, T-16b | TODO |
+| T-66a | Community dishes DB: share/rate/comment/report RPCs, server-computed nutrition, moderation, bans, consent v5 (0019) | AI | T-31, T-32, T-16b | REVIEW |
 | T-66b | Community dishes UI: share named/anonymous, search below curated, dish page, accuracy rating, comments, report, copy | AI | T-66a | TODO |
 | T-67a | Social profiles: public/anonymous, self-declared roles "· not verified", follow, search, consent v6 (0020) | AI | T-66a | TODO |
 | T-67b | Posted diets DB: publish RPC with hard calorie floor, viewer safety gate, flagged users see nothing (0021) | AI | T-67a, T-61b | TODO |

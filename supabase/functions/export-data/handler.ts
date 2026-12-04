@@ -7,8 +7,10 @@ export interface Deps {
   now(): Date;
 }
 
-// Table -> column used for a stable page order.
-export const EXPORT_TABLES: ReadonlyArray<readonly [string, string]> = [
+// [table, column used for a stable page order, optional owner column]. Tables other users can also
+// read (public_profiles, comments) carry an owner column; the handler then adds .eq(ownerCol, userId)
+// so the export only ever contains the caller's own rows.
+export const EXPORT_TABLES: ReadonlyArray<readonly [string, string, string?]> = [
   ['profiles', 'user_id'],
   ['targets', 'id'],
   ['adjustments', 'id'],
@@ -29,6 +31,11 @@ export const EXPORT_TABLES: ReadonlyArray<readonly [string, string]> = [
   ['training_suggestions', 'id'],
   ['meal_plans', 'id'],
   ['meal_plan_items', 'id'],
+  ['public_profiles', 'user_id', 'user_id'],
+  ['community_ratings', 'id'],
+  ['community_comments', 'id', 'user_id'],
+  ['community_reports', 'id'],
+  ['community_uses', 'dish_id', 'user_id'],
 ];
 
 const PAGE = 1000; // PostgREST returns at most 1000 rows per request by default.
@@ -41,13 +48,14 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
   const { data: auth } = await user.auth.getUser();
   if (!auth?.user?.id) return json(401, { error: 'UNAUTHENTICATED' });
 
+  const userId = auth.user.id;
   const tables: Record<string, unknown[]> = {};
-  for (const [table, orderBy] of EXPORT_TABLES) {
+  for (const [table, orderBy, ownerCol] of EXPORT_TABLES) {
     const rows: unknown[] = [];
     for (let from = 0; ; from += PAGE) {
-      const { data, error } = await user
-        .from(table)
-        .select('*')
+      let q = user.from(table).select('*');
+      if (ownerCol) q = q.eq(ownerCol, userId);
+      const { data, error } = await q
         .order(orderBy, { ascending: true })
         .range(from, from + PAGE - 1);
       if (error) return json(500, { error: 'EXPORT_FAILED' });
@@ -57,5 +65,9 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
     }
     tables[table] = rows;
   }
+  // Own shared dishes (incl. hidden): the public view has no author_id, so a definer RPC lists them.
+  const { data: dishes, error: dishError } = await user.rpc('export_my_community_dishes');
+  if (dishError) return json(500, { error: 'EXPORT_FAILED' });
+  tables.community_dishes = Array.isArray(dishes) ? dishes : [];
   return json(200, { exported_at: deps.now().toISOString(), tables });
 }
