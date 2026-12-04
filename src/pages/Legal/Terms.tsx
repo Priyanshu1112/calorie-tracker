@@ -33,6 +33,26 @@ export default function Terms() {
         <li>Do not misuse the app or try to access other people&apos;s data.</li>
       </ul>
 
+      <h2 className="text-xl font-semibold">Shared recipes</h2>
+      <p>
+        You can share a recipe you made with other users. When you share it, you give every user of
+        the app a free, worldwide, non-exclusive, perpetual licence to use, copy and adapt that
+        recipe. The recipe name, ingredients and computed nutrition become public, shown with your
+        display name or as anonymous, as you choose. If you delete your account, shared recipes stay
+        but become anonymous.
+      </p>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>
+          Content rules: no abuse or hate, no spam, and no false nutrition. Ratings and comments
+          follow the same rules.
+        </li>
+        <li>
+          We may hide or remove shared content, and suspend a user&apos;s right to post, for example
+          after reports. Other users can report content.
+        </li>
+        <li>You can stop sharing a recipe at any time; it is then removed from the shared list.</li>
+      </ul>
+
       <h2 className="text-xl font-semibold">Free service, no promises</h2>
       <p>
         The app is free and has no ads. It is provided as it is, without any guarantee that it is

@@ -103,15 +103,27 @@ function exportDeps(
   userId: string | null,
   rowsByTable: Record<string, unknown[]>,
   failTable?: string,
+  eqCalls: [string, string, unknown][] = [],
+  dishes: unknown = [],
 ): ExportDeps {
   const client = {
     auth: {
       getUser: () =>
         Promise.resolve({ data: { user: userId ? { id: userId } : null }, error: null }),
     },
+    rpc: (name: string) =>
+      Promise.resolve(
+        name === 'export_my_community_dishes' && failTable !== 'community_dishes'
+          ? { data: dishes, error: null }
+          : { data: null, error: { message: 'boom' } },
+      ),
     from: (table: string) => {
       const b = {
         select: () => b,
+        eq: (col: string, val: unknown) => {
+          eqCalls.push([table, col, val]);
+          return b;
+        },
         order: () => b,
         range: (from: number, to: number) =>
           Promise.resolve(
@@ -143,16 +155,61 @@ Deno.test('export-data: returns every table, paging past 1000 rows', async () =>
   assertEquals(res.status, 200);
   const body = await res.json();
   assertEquals(body.exported_at, '2026-01-02T03:04:05.000Z');
-  assertEquals(
-    Object.keys(body.tables),
-    EXPORT_TABLES.map(([t]) => t),
-  );
+  assertEquals(Object.keys(body.tables), [...EXPORT_TABLES.map(([t]) => t), 'community_dishes']);
   assertEquals(body.tables.food_logs.length, 1500);
   assertEquals(body.tables.weights, [{ id: 'w', kg: 70 }]);
   assertEquals(body.tables.profiles, []);
   // T-61b: the meal plan tables are exported (and removed with the account by on delete cascade).
   assertEquals(body.tables.meal_plans, []);
   assertEquals(body.tables.meal_plan_items, []);
+});
+
+Deno.test(
+  'export-data: community tables are filtered to the caller; own dishes come from the RPC',
+  async () => {
+    const eqCalls: [string, string, unknown][] = [];
+    const res = await exportHandler(
+      new Request('http://x/export-data', { method: 'POST' }),
+      exportDeps('u1', {}, undefined, eqCalls, [{ id: 'd1', items: [] }]),
+    );
+    assertEquals(res.status, 200);
+    const body = await res.json();
+    assertEquals(body.tables.community_dishes, [{ id: 'd1', items: [] }]);
+    for (const t of [
+      'public_profiles',
+      'community_ratings',
+      'community_comments',
+      'community_reports',
+      'community_uses',
+    ]) {
+      assertEquals(t in body.tables, true);
+    }
+    // every table that defines an owner column is filtered by it, with the caller's id
+    const owned = EXPORT_TABLES.filter(([, , o]) => o).map(([t, , o]) => [t, o, 'u1']);
+    assertEquals(eqCalls.length > 0, true);
+    assertEquals(
+      owned.every((e) => eqCalls.some((c) => c[0] === e[0] && c[1] === e[1] && c[2] === 'u1')),
+      true,
+    );
+    assertEquals(
+      eqCalls.every((c) => c[2] === 'u1'),
+      true,
+    );
+    assertEquals(
+      ['public_profiles', 'community_comments', 'community_uses'].every((t) =>
+        owned.some((o) => o[0] === t),
+      ),
+      true,
+    );
+  },
+);
+
+Deno.test('export-data: 500 when the dishes RPC fails', async () => {
+  const res = await exportHandler(
+    new Request('http://x/export-data', { method: 'POST' }),
+    exportDeps('u1', {}, 'community_dishes'),
+  );
+  assertEquals(res.status, 500);
 });
 
 Deno.test('export-data: 500 when a table cannot be read; 405 for GET', async () => {

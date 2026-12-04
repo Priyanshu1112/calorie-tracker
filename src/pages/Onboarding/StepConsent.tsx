@@ -38,6 +38,11 @@ const ITEMS = [
     text: 'If you scan a barcode: your browser sends only the barcode number to Open Food Facts, which sees your IP address. The camera picture never leaves your phone.',
     required: false,
   },
+  {
+    id: 'g',
+    text: 'If you share a recipe with the community: the recipe name, ingredients and computed nutrition become public, credited to your display name or shown as anonymous (your choice). Anyone using the app may view, copy and use shared recipes. If you delete your account, shared recipes stay but become anonymous.',
+    required: false,
+  },
   { id: 'd', text: 'We send error reports that contain no personal data.', required: false },
 ];
 

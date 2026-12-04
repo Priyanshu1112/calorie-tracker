@@ -15,8 +15,9 @@ describe('needsConsent', () => {
   it('asks again for the previous versions', () => {
     expect(needsConsent('2026-12-v1')).toBe(true);
     expect(needsConsent('2026-12-v2')).toBe(true);
+    expect(needsConsent('2026-12-v4')).toBe(true);
   });
   it('uses the agreed version string', () => {
-    expect(CONSENT_VERSION).toBe('2026-12-v4');
+    expect(CONSENT_VERSION).toBe('2026-12-v5');
   });
 });
