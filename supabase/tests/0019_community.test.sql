@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(136);
+select plan(147);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -123,6 +123,15 @@ select tests.as_user(:'h');
 select lives_ok($q$insert into public.public_profiles (display_name) values ('  Bhai   Jaan ')$q$, 'padded name is accepted once normalised');
 select is((select display_name from public.public_profiles where user_id = auth.uid()), 'Bhai Jaan', 'display name stored trimmed with single spaces');
 reset role;
+
+-- ============ consent_at_least ============
+select ok(public.consent_at_least('2026-12-v10', '2026-12-v5'), 'v10 is at least v5 (numeric, not lexical)');
+select ok(not public.consent_at_least('2026-12-v5', '2026-12-v10'), 'v5 is below v10');
+select ok(public.consent_at_least('2026-12-v5', '2026-12-v5'), 'equal versions pass');
+select ok(not public.consent_at_least('2026-12-v4', '2026-12-v5'), 'v4 is below v5');
+select ok(public.consent_at_least('2027-01-v1', '2026-12-v5'), 'a later month passes');
+select ok(not public.consent_at_least(null, '2026-12-v5'), 'null fails');
+select ok(not public.consent_at_least('garbage', '2026-12-v5'), 'unparseable fails');
 
 -- ============ share_recipe ============
 select tests.as_user(:'b');
@@ -301,7 +310,13 @@ select results_eq(format($q$select uf.kcal_100g, uf.recipe_id = %L from public.u
 select is((select oil_answered from public.recipes where id = :'r1'), true, 'oil_answered true');
 select public.use_dish(:'d1') as r1b \gset
 select is((select used_count from public.community_dishes_public where id = :'d1'), 1, 'used_count counts a user once');
-select is((select count(*)::int from public.user_foods where name like 'Dal Tadka (community%'), 2, 'second copy gets a distinct name');
+select is(:'r1b'::uuid, :'r1'::uuid, 'second use_dish of the same dish returns the existing copy');
+select is((select count(*)::int from public.user_foods where name like 'Dal Tadka (community%' and user_id = :'b'), 1, 'two uses -> one copy (no clutter)');
+select is((select count(*)::int from public.recipes where user_id = :'b' and name like 'Dal Tadka (community%'), 1, 'two uses -> one recipe');
+update public.recipes set deleted_at = now() where id = :'r1';
+select public.use_dish(:'d1') as r1c \gset
+select isnt(:'r1c'::uuid, :'r1'::uuid, 'after deleting the copy, use_dish makes a fresh one');
+select is((select used_count from public.community_dishes_public where id = :'d1'), 1, 're-copy does not double count');
 reset role;
 select tests.as_user(:'c');
 select public.use_dish(:'d1');

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { useToast } from '../../components/Toast';
@@ -5,6 +6,7 @@ import { useRecipeMutations, useRecipes } from '../../hooks/useRecipes';
 import { useUserFoods } from '../../hooks/useUserFoods';
 import type { Recipe } from '../../api/recipes';
 import { parsePortions } from '../../lib/foodSearch';
+import { ShareRecipeSheet } from './ShareRecipeSheet';
 
 export function RecipesList({
   hideKcal,
@@ -19,6 +21,7 @@ export function RecipesList({
   const recipes = useRecipes();
   const foods = useUserFoods();
   const { remove } = useRecipeMutations();
+  const [sharing, setSharing] = useState<Recipe | null>(null);
 
   const perServingKcal = (r: Recipe): number | null => {
     const f = (foods.data ?? []).find((x) => x.id === r.user_food_id);
@@ -51,14 +54,21 @@ export function RecipesList({
               <button
                 type="button"
                 onClick={() => onOpen(r)}
-                className="flex min-h-[44px] min-w-0 flex-1 items-center justify-between gap-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                className="flex min-h-[44px] min-w-0 flex-1 flex-col justify-center text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <span className="truncate">{r.name}</span>
-                <span className="whitespace-nowrap text-sm tabular-nums text-muted dark:text-muted-dark">
+                <span className="break-words">{r.name}</span>
+                <span className="text-sm tabular-nums text-muted dark:text-muted-dark">
                   {r.servings} {r.servings === 1 ? 'serving' : 'servings'}
                   {kcal !== null && ` · ${kcal} kcal each`}
                 </span>
               </button>
+              <Button
+                variant="ghost"
+                aria-label={`Share recipe ${r.name}`}
+                onClick={() => setSharing(r)}
+              >
+                Share
+              </Button>
               <Button
                 variant="ghost"
                 aria-label={`Delete recipe ${r.name}`}
@@ -75,6 +85,7 @@ export function RecipesList({
           );
         })}
       </ul>
+      <ShareRecipeSheet recipe={sharing} onClose={() => setSharing(null)} />
     </Card>
   );
 }

@@ -289,6 +289,19 @@ create trigger community_ratings_after_delete after delete on public.community_r
 -- ---------------------------------------------------------------------------------------------
 -- RPCs
 -- ---------------------------------------------------------------------------------------------
+-- Consent versions look like '2026-12-v5'. Plain string comparison is wrong ('2026-12-v10' < '2026-12-v5'),
+-- so compare (year, month, number) numerically. Unparseable or missing -> false.
+create function public.consent_at_least(p_version text, p_minimum text) returns boolean
+language plpgsql immutable set search_path = public as $$
+declare
+  a text[] := regexp_match(coalesce(p_version, ''), '^(\d{4})-(\d{2})-v(\d+)$');
+  m text[] := regexp_match(coalesce(p_minimum, ''), '^(\d{4})-(\d{2})-v(\d+)$');
+begin
+  if a is null or m is null then return false; end if;
+  return (a[1]::int, a[2]::int, a[3]::int) >= (m[1]::int, m[2]::int, m[3]::int);
+end $$;
+revoke execute on function public.consent_at_least(text, text) from public, anon, authenticated;
+
 -- share_recipe: nutrition is computed here from foods x grams, never taken from the client.
 -- Formula = recipeNutrition (src/lib/recipe.ts, T-31): total = sum(grams / 100 x per-100 g value);
 -- per-100 g = total x 100 / final weight (cooked weight if given, else sum of ingredient grams);
@@ -314,7 +327,7 @@ declare
   v_id uuid := gen_random_uuid();
 begin
   select consent_version into v_consent from public.profiles where user_id = uid;
-  if coalesce(v_consent, '') collate "C" < '2026-12-v5' then
+  if not public.consent_at_least(v_consent, '2026-12-v5') then
     raise exception 'CONSENT_REQUIRED';
   end if;
 

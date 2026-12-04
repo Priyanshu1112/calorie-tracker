@@ -4,6 +4,7 @@ import { Disclaimer } from '../../components/Disclaimer';
 import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
 import ProfileForm from './ProfileForm';
+import SharedRecipes from './SharedRecipes';
 import TargetsForm from './TargetsForm';
 
 // Legal pages exist (T-23); export and delete exist (T-22); reminders exist (T-24).
@@ -31,6 +32,7 @@ export default function Settings() {
           <ProfileForm profile={profile} userId={userId} />
         </>
       )}
+      {profile && userId && <SharedRecipes />}
       <Card>
         <h2 className="mb-2 text-xl font-semibold">More</h2>
         <ul>
