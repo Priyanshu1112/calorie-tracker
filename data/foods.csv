@@ -21,10 +21,10 @@ Mixed vegetable paratha,मिक्स वेज पराठा,206,6.1,6.4,34
 Sattu paratha,सत्तू पराठा,303,10.7,9.6,46.3,7.3,serving:105|piece:105,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Kulcha,कुलचा,188,4.8,2.9,34.9,1.2,serving:115|piece:115,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Amritsari kulcha,अमृतसरी कुलचा,198,4.1,6.4,30.7,1.6,serving:150|piece:150,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
-Ragi roti,रागी रोटी,362,9.4,7.9,62.4,7.3,serving:70|piece:70,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
-Akki roti,अक्की रोटी,314,4.1,9.6,52,2.5,serving:130|piece:130,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
+Ragi roti,रागी रोटी,267,7,5.8,46,5.4,serving:95|piece:95,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Akki roti,अक्की रोटी,279,3.5,10.2,43,2.3,serving:120|piece:120,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Puran poli,पूरन पोली,255,6,5.4,46.1,2.8,serving:120|piece:120,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
-Kerala parotta,केरल पराठा,438,9.4,11.8,72.1,2.5,serving:110|piece:110,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Kerala parotta,केरल पराठा,337,7.2,9.4,54.8,1.9,serving:115|piece:115,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Baati,बाटी,397,10.3,16.1,56.6,7.9,serving:70|piece:70,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Luchi,लुची,353,6.9,13.2,50.9,1.8,serving:60|piece:30,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Thalipeeth,थालीपीठ,266,8.1,10.3,38.5,5.4,serving:100|piece:100,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
@@ -133,7 +133,7 @@ Chaas (from curd),दही वाली छाछ,21,1.2,1.1,1.7,0.1,serving:25
 Sambharam,सम्भारम (केरल मसाला छाछ),40,3.2,1,5,0.1,serving:210|ml:1.02,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Namkeen lassi,नमकीन लस्सी,38,2.2,2,3,0.1,serving:250|ml:1.03,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Orange juice,संतरे का जूस,59,1.2,0.2,14.7,3,serving:240|ml:1.04,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
-Pomegranate juice,अनार का जूस,125,2.5,1.8,28.1,6,serving:200|ml:1.05,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Pomegranate juice,अनार का जूस,58,1.2,0.8,13.1,2.8,serving:200|ml:1.05,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Pineapple juice,अनानास का जूस,63,0.7,0.2,16.4,1.8,serving:200|ml:1.04,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Watermelon juice,तरबूज का जूस,32,0.7,0.2,8.1,0.4,serving:280|ml:1,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Adrak chai,अदरक चाय,51,1.9,2,6.5,0,serving:250|ml:1.02,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
@@ -311,7 +311,7 @@ Aloo chaat,आलू चाट,137,1.7,7.6,16.6,1.9,serving:200|katori:200,veg|e
 Roasted makhana,भुना मखाना,413,13.2,16,55.3,0,serving:35|katori:35,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Murmura bhel,मुरमुरा भेल,122,3.1,2.9,21.6,1.6,serving:180|katori:180,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Vegetable cutlet,वेज कटलेट,161,2.5,9.7,16.8,3,serving:70|piece:70,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
-Paneer pakora,पनीर पकोड़ा,378,17.7,26.7,16.9,3.1,serving:95|piece:30,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
+Paneer pakora,पनीर पकोड़ा,312,14.6,22,14,2.5,serving:115|piece:30,veg|egg|nonveg|jain,Estimated: standard recipe from USDA ingredients,false
 Masala vada,मसाला वड़ा,290,9.3,15.8,29.6,6,serving:76.7|piece:40,veg|egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Veg hakka noodles,वेज हक्का नूडल्स,113,3.3,3.9,16.3,1.3,serving:250|katori:250,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
 Vegetable thukpa,वेज थुकपा,64,1.9,2,9.8,0.8,serving:350|katori:250,egg|nonveg,Estimated: standard recipe from USDA ingredients,false
