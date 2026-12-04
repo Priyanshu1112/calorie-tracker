@@ -1,6 +1,6 @@
 begin;
 \ir _helpers.psql
-select plan(132);
+select plan(136);
 
 select tests.create_user('a@test.dev') as a \gset
 select tests.create_user('b@test.dev') as b \gset
@@ -110,12 +110,18 @@ select throws_ok($q$insert into public.public_profiles (user_id, display_name) v
 reset role;
 select tests.as_user(:'b');
 select throws_ok($q$insert into public.public_profiles (display_name) values ('chefasha')$q$, '23505', null, 'display name unique case-insensitively');
+select throws_ok($q$insert into public.public_profiles (display_name) values ('chefasha ')$q$, '23505', null, 'trailing space cannot dodge display name uniqueness');
+select throws_ok($q$insert into public.public_profiles (display_name) values (E'\tChefAsha  ')$q$, '23505', null, 'tab/space padding cannot dodge display name uniqueness');
 select throws_ok($q$insert into public.public_profiles (display_name) values ('Madarchod')$q$, 'P0001', 'BLOCKED_WORD', 'blocked display name rejected');
 select throws_ok($q$insert into public.public_profiles (display_name) values ('ab')$q$, '23514', null, 'display name shorter than 3 rejected');
 select throws_ok(format($q$insert into public.public_profiles (user_id, display_name) values (%L, 'Forged')$q$, :'a'), '42501', null, 'B cannot insert with A user_id');
 with u as (update public.public_profiles set display_name = 'Hijacked' returning 1) select is((select count(*)::int from u), 0, 'B update public_profiles affects 0 rows');
 with dl as (delete from public.public_profiles returning 1) select is((select count(*)::int from dl), 0, 'B delete public_profiles affects 0 rows');
 select is((select display_name from public.public_profiles limit 1), 'ChefAsha', 'public_profiles are readable by other signed-in users');
+reset role;
+select tests.as_user(:'h');
+select lives_ok($q$insert into public.public_profiles (display_name) values ('  Bhai   Jaan ')$q$, 'padded name is accepted once normalised');
+select is((select display_name from public.public_profiles where user_id = auth.uid()), 'Bhai Jaan', 'display name stored trimmed with single spaces');
 reset role;
 
 -- ============ share_recipe ============

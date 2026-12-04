@@ -100,6 +100,9 @@ create function public.public_profiles_check() returns trigger
 language plpgsql set search_path = public as $$
 begin
   if public.is_banned(new.user_id) then raise exception 'BANNED'; end if;
+  -- Trim and collapse whitespace so 'Bob', 'Bob ' and 'Bo  b'-style padding cannot dodge the
+  -- unique lower(display_name) index (impersonation). Runs before CHECKs and the unique index.
+  new.display_name := btrim(regexp_replace(new.display_name, '\s+', ' ', 'g'));
   if public.has_blocked_word(new.display_name) then raise exception 'BLOCKED_WORD'; end if;
   return new;
 end $$;
