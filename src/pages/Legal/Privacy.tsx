@@ -32,6 +32,11 @@ export default function Privacy() {
           workouts and sets, and training suggestions. This data is included in your export and
           deleted with your account.
         </li>
+        <li>
+          When you scan a barcode, your browser sends only the barcode number to Open Food Facts (a
+          non-profit in France), which sees your IP address. The camera picture never leaves your
+          phone. The product we looked up is kept in a shared list with no link to you.
+        </li>
         <li>If you opt in, a daily reminder notification. You can turn it off at any time.</li>
         <li>Error reports that contain no personal data, so we can fix bugs.</li>
       </ul>

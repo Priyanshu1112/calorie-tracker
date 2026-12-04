@@ -24,14 +24,34 @@ function num(text: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-export function CustomFoodForm({ onDone }: { onDone: () => void }) {
+export interface CustomFoodInitial {
+  name: string;
+  kcal: number;
+  protein: number;
+  fat: number;
+  carbs: number;
+}
+
+const round1 = (n: number) => String(Math.round(n * 10) / 10);
+
+export function CustomFoodForm({
+  onDone,
+  initial,
+  hint,
+}: {
+  onDone: () => void;
+  /** Pre-filled values (scanned product the user wants to correct). */
+  initial?: CustomFoodInitial;
+  /** Short note above the form (the scanned barcode digits). */
+  hint?: string;
+}) {
   const toast = useToast();
   const { add } = useUserFoodMutations();
-  const [name, setName] = useState('');
-  const [kcal, setKcal] = useState('');
-  const [protein, setProtein] = useState('');
-  const [fat, setFat] = useState('');
-  const [carbs, setCarbs] = useState('');
+  const [name, setName] = useState(initial?.name ?? '');
+  const [kcal, setKcal] = useState(initial ? round1(initial.kcal) : '');
+  const [protein, setProtein] = useState(initial ? round1(initial.protein) : '');
+  const [fat, setFat] = useState(initial ? round1(initial.fat) : '');
+  const [carbs, setCarbs] = useState(initial ? round1(initial.carbs) : '');
   const [portions, setPortions] = useState<PortionRow[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
@@ -96,6 +116,7 @@ export function CustomFoodForm({ onDone }: { onDone: () => void }) {
         submit();
       }}
     >
+      {hint && <p className="text-sm text-muted dark:text-muted-dark">{hint}</p>}
       <Input
         label="Name"
         maxLength={80}

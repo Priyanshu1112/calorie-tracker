@@ -31,6 +31,31 @@ export default function About() {
       <h2 className="text-xl font-semibold">Food data</h2>
       <p>Food data: USDA FoodData Central (public domain).</p>
 
+      <h2 className="text-xl font-semibold">Barcode data</h2>
+      <p>
+        Product data from{' '}
+        <a
+          href="https://world.openfoodfacts.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center underline"
+        >
+          Open Food Facts (openfoodfacts.org)
+        </a>
+        , available under the{' '}
+        <a
+          href="https://opendatacommons.org/licenses/odbl/1-0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center underline"
+        >
+          Open Database License (ODbL)
+        </a>
+        . Our copy of the products we looked up is kept in a separate table and can be shared under
+        the same licence.
+      </p>
+      <p>Barcode reading uses ZXing (Apache License 2.0).</p>
+
       <nav aria-label="Legal" className="flex gap-4 text-sm underline">
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>

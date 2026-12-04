@@ -33,6 +33,7 @@ export function FoodQtyForm({
   preferredUnit,
   hideKcal = false,
   submitLabel = 'Add',
+  hideTitle = false,
 }: {
   food: FoodCandidate;
   onSubmit: (choice: QtyChoice) => void;
@@ -44,6 +45,8 @@ export function FoodQtyForm({
   /** Safety-flagged users never see calorie numbers. */
   hideKcal?: boolean;
   submitLabel?: string;
+  /** The caller already shows the food name (scan product card). */
+  hideTitle?: boolean;
 }) {
   const units = availableUnits(food.portions);
   const prefill =
@@ -64,10 +67,14 @@ export function FoodQtyForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <h3 className="text-xl">{food.name}</h3>
-        {food.name_hi && <p className="text-sm text-muted dark:text-muted-dark">{food.name_hi}</p>}
-      </div>
+      {!hideTitle && (
+        <div>
+          <h3 className="text-xl">{food.name}</h3>
+          {food.name_hi && (
+            <p className="text-sm text-muted dark:text-muted-dark">{food.name_hi}</p>
+          )}
+        </div>
+      )}
       <Select
         label="Unit"
         value={unit}

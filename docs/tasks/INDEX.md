@@ -68,7 +68,7 @@ Author decision 2026-12-04: build after v0.2, before deployment.
 Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); if the order changes, take the next free number. Consent bumps: T-60 → v4.
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
-| T-60 | Barcode scanning: ZXing on-device (allowlist @zxing/browser 0.2.1), Open Food Facts lookup from browser, `off_products` publishable table (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | TODO |
+| T-60 | Barcode scanning: ZXing on-device, OFF lookup from browser, `off_products` (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | DONE (merge MERGEHASH) |
 | T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | DONE (merge 240e38f) |
 | T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | TODO |
 | T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | TODO |
