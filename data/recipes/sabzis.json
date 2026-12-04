@@ -1410,5 +1410,995 @@
     "grams": 8
    }
   ]
+ },
+ {
+  "name": "Aloo posto",
+  "name_hi": "आलू पोस्तो",
+  "servings": 2,
+  "cooked_weight_g": 280,
+  "portions": {
+   "katori": 140
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 171330,
+    "name": "Spices, poppy seed",
+    "grams": 25
+   },
+   {
+    "fdc_id": 172337,
+    "name": "Oil, mustard",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Begun bhaja",
+  "name_hi": "बेगुन भाजा",
+  "servings": 2,
+  "cooked_weight_g": 190,
+  "portions": {
+   "piece": 95
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 169714,
+    "name": "Rice flour, white, unenriched",
+    "grams": 15
+   },
+   {
+    "fdc_id": 172337,
+    "name": "Oil, mustard",
+    "grams": 25
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ],
+  "note": "Serving = about 4 slices. Frying oil absorption varies."
+ },
+ {
+  "name": "Shukto",
+  "name_hi": "शुक्तो",
+  "servings": 3,
+  "cooked_weight_g": 500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 168215,
+    "name": "Plantains, green, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 169961,
+    "name": "Beans, snap, green, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171330,
+    "name": "Spices, poppy seed",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172337,
+    "name": "Oil, mustard",
+    "grams": 15
+   },
+   {
+    "fdc_id": 169231,
+    "name": "Ginger root, raw",
+    "grams": 5
+   }
+  ],
+  "note": "Bitter gourd left out; raw banana proxy: green plantain."
+ },
+ {
+  "name": "Undhiyu",
+  "name_hi": "उंधियू",
+  "servings": 4,
+  "cooked_weight_g": 800,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 168482,
+    "name": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+    "grams": 80
+   },
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 168215,
+    "name": "Plantains, green, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169961,
+    "name": "Beans, snap, green, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170419,
+    "name": "Peas, green, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Sev tamatar",
+  "name_hi": "सेव टमाटर",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ],
+  "note": "Sev = besan, fried in extra oil; oil varies."
+ },
+ {
+  "name": "Pithla",
+  "name_hi": "पिठला",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170929,
+    "name": "Spices, mustard seed, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Bharli vangi",
+  "name_hi": "भरली वांगी",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 10
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 8
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Bagara baingan",
+  "name_hi": "बघारा बैंगन",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169228,
+    "name": "Eggplant, raw",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 20
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   }
+  ]
+ },
+ {
+  "name": "Avial",
+  "name_hi": "अवियल",
+  "servings": 3,
+  "cooked_weight_g": 500,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170071,
+    "name": "Yam, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 168215,
+    "name": "Plantains, green, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 169961,
+    "name": "Beans, snap, green, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 60
+   },
+   {
+    "fdc_id": 171412,
+    "name": "Oil, coconut",
+    "grams": 15
+   }
+  ],
+  "note": "Raw banana proxy: green plantain."
+ },
+ {
+  "name": "Cabbage thoran",
+  "name_hi": "कैबेज थोरन",
+  "servings": 3,
+  "cooked_weight_g": 280,
+  "portions": {
+   "katori": 90
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169975,
+    "name": "Cabbage, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171412,
+    "name": "Oil, coconut",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170929,
+    "name": "Spices, mustard seed, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Olan",
+  "name_hi": "ओलन",
+  "servings": 2,
+  "cooked_weight_g": 350,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170069,
+    "name": "Waxgourd, (chinese preserving melon), raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 173758,
+    "name": "Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170173,
+    "name": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171412,
+    "name": "Oil, coconut",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Beans poriyal",
+  "name_hi": "बीन्स पोरियल",
+  "servings": 3,
+  "cooked_weight_g": 270,
+  "portions": {
+   "katori": 90
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169961,
+    "name": "Beans, snap, green, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170929,
+    "name": "Spices, mustard seed, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Mirchi ka salan",
+  "name_hi": "मिर्ची का सालन",
+  "servings": 4,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170170,
+    "name": "Nuts, coconut meat, dried (desiccated), not sweetened",
+    "grams": 20
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 15
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   }
+  ],
+  "note": "Hot green chili in USDA is much hotter than bhavnagri chilli; chilli quantity is the main variation."
+ },
+ {
+  "name": "Aloo chokha",
+  "name_hi": "आलू चोखा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "katori": 115
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172337,
+    "name": "Oil, mustard",
+    "grams": 15
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Gatte ki sabzi",
+  "name_hi": "गट्टे की सब्ज़ी",
+  "servings": 3,
+  "cooked_weight_g": 450,
+  "portions": {
+   "katori": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 35
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170922,
+    "name": "Spices, coriander seed",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Gobi masala (dry)",
+  "name_hi": "गोभी मसाला (सूखा)",
+  "servings": 3,
+  "cooked_weight_g": 330,
+  "portions": {
+   "katori": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169986,
+    "name": "Cauliflower, raw",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Aloo shimla mirch",
+  "name_hi": "आलू शिमला मिर्च",
+  "servings": 3,
+  "cooked_weight_g": 350,
+  "portions": {
+   "katori": 120
+  },
+  "ingredients": [
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170427,
+    "name": "Peppers, sweet, green, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Tori sabzi",
+  "name_hi": "तोरी की सब्ज़ी",
+  "servings": 3,
+  "cooked_weight_g": 370,
+  "portions": {
+   "katori": 120
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168414,
+    "name": "Gourd, dishcloth (towelgourd), raw",
+    "grams": 300
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 50
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Arbi masala",
+  "name_hi": "अरबी मसाला",
+  "servings": 3,
+  "cooked_weight_g": 330,
+  "portions": {
+   "katori": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169308,
+    "name": "Taro, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 20
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Bhindi fry",
+  "name_hi": "भिंडी फ्राई",
+  "servings": 3,
+  "cooked_weight_g": 240,
+  "portions": {
+   "katori": 80
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169260,
+    "name": "Okra, raw",
+    "grams": 250
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 15
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 25
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Tofu bhurji",
+  "name_hi": "टोफू भुर्जी",
+  "servings": 2,
+  "cooked_weight_g": 280,
+  "portions": {
+   "katori": 140
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172476,
+    "name": "Tofu, raw, regular, prepared with calcium sulfate",
+    "grams": 200
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 170457,
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "grams": 50
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 172231,
+    "name": "Spices, turmeric, ground",
+    "grams": 1
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Pineapple raita",
+  "name_hi": "अनानास रायता",
+  "servings": 1,
+  "cooked_weight_g": 180,
+  "portions": {
+   "katori": 180
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 150
+   },
+   {
+    "fdc_id": 169124,
+    "name": "Pineapple, raw, all varieties",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Onion raita",
+  "name_hi": "प्याज़ रायता",
+  "servings": 1,
+  "cooked_weight_g": 170,
+  "portions": {
+   "katori": 170
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 150
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Mint chutney",
+  "name_hi": "पुदीना चटनी",
+  "servings": 4,
+  "cooked_weight_g": 100,
+  "portions": {
+   "tbsp": 15
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173475,
+    "name": "Spearmint, fresh",
+    "grams": 40
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 167747,
+    "name": "Lemon juice, raw",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170923,
+    "name": "Spices, cumin seed",
+    "grams": 1
+   }
+  ]
+ },
+ {
+  "name": "Peanut chutney",
+  "name_hi": "मूंगफली चटनी",
+  "servings": 4,
+  "cooked_weight_g": 120,
+  "portions": {
+   "tbsp": 15
+  },
+  "ingredients": [
+   {
+    "fdc_id": 172430,
+    "name": "Peanuts, all types, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 169230,
+    "name": "Garlic, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171319,
+    "name": "Spices, chili powder",
+    "grams": 2
+   },
+   {
+    "fdc_id": 167763,
+    "name": "Tamarinds, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 5
+   }
+  ]
  }
 ]

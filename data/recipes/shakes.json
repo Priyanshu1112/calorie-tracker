@@ -1,0 +1,597 @@
+[
+ {
+  "name": "Banana shake",
+  "name_hi": "केला शेक",
+  "servings": 1,
+  "cooked_weight_g": 360,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 10
+   }
+  ],
+  "note": "Sugar varies."
+ },
+ {
+  "name": "Banana shake without sugar",
+  "name_hi": "बिना चीनी केला शेक",
+  "servings": 1,
+  "cooked_weight_g": 350,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "name": "Peanut butter banana shake",
+  "name_hi": "पीनट बटर केला शेक",
+  "servings": 1,
+  "cooked_weight_g": 370,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172470,
+    "name": "Peanut butter, smooth style, without salt",
+    "grams": 20
+   }
+  ]
+ },
+ {
+  "name": "Protein shake with milk",
+  "name_hi": "प्रोटीन शेक (दूध के साथ)",
+  "servings": 1,
+  "cooked_weight_g": 280,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173177,
+    "name": "Beverages, Whey protein powder isolate",
+    "grams": 30
+   }
+  ],
+  "note": "Whey = USDA whey protein powder isolate; scoop size varies by brand."
+ },
+ {
+  "name": "Protein shake with water",
+  "name_hi": "प्रोटीन शेक (पानी के साथ)",
+  "servings": 1,
+  "cooked_weight_g": 330,
+  "portions": {
+   "ml": 1.0
+  },
+  "ingredients": [
+   {
+    "fdc_id": 173177,
+    "name": "Beverages, Whey protein powder isolate",
+    "grams": 30
+   }
+  ],
+  "note": "Whey = USDA whey protein powder isolate; scoop size varies by brand."
+ },
+ {
+  "name": "Protein banana shake",
+  "name_hi": "प्रोटीन केला शेक",
+  "servings": 1,
+  "cooked_weight_g": 380,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173177,
+    "name": "Beverages, Whey protein powder isolate",
+    "grams": 30
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "name": "Oats banana shake",
+  "name_hi": "ओट्स केला शेक",
+  "servings": 1,
+  "cooked_weight_g": 380,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173904,
+    "name": "Cereals, oats, regular and quick, not fortified, dry",
+    "grams": 30
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 100
+   }
+  ]
+ },
+ {
+  "name": "Oats dates shake",
+  "name_hi": "ओट्स खजूर शेक",
+  "servings": 1,
+  "cooked_weight_g": 370,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 173904,
+    "name": "Cereals, oats, regular and quick, not fortified, dry",
+    "grams": 30
+   },
+   {
+    "fdc_id": 168191,
+    "name": "Dates, medjool",
+    "grams": 30
+   }
+  ]
+ },
+ {
+  "name": "Dates shake",
+  "name_hi": "खजूर शेक",
+  "servings": 1,
+  "cooked_weight_g": 290,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 168191,
+    "name": "Dates, medjool",
+    "grams": 40
+   }
+  ]
+ },
+ {
+  "name": "Dates almond shake",
+  "name_hi": "खजूर बादाम शेक",
+  "servings": 1,
+  "cooked_weight_g": 300,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 168191,
+    "name": "Dates, medjool",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 12
+   }
+  ]
+ },
+ {
+  "name": "Cold coffee",
+  "name_hi": "कोल्ड कॉफी",
+  "servings": 1,
+  "cooked_weight_g": 300,
+  "portions": {
+   "ml": 1.02
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171890,
+    "name": "Beverages, coffee, brewed, prepared with tap water",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 200
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 15
+   }
+  ],
+  "note": "Sugar varies."
+ },
+ {
+  "name": "Cold coffee without sugar",
+  "name_hi": "बिना चीनी कोल्ड कॉफी",
+  "servings": 1,
+  "cooked_weight_g": 300,
+  "portions": {
+   "ml": 1.02
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171890,
+    "name": "Beverages, coffee, brewed, prepared with tap water",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 200
+   }
+  ]
+ },
+ {
+  "name": "Chikoo shake",
+  "name_hi": "चीकू शेक",
+  "servings": 1,
+  "cooked_weight_g": 380,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 167759,
+    "name": "Sapodilla, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Mango shake",
+  "name_hi": "आम शेक",
+  "servings": 1,
+  "cooked_weight_g": 400,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169910,
+    "name": "Mangos, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 8
+   }
+  ],
+  "note": "Sugar varies with the mango."
+ },
+ {
+  "name": "Mango shake without sugar",
+  "name_hi": "बिना चीनी आम शेक",
+  "servings": 1,
+  "cooked_weight_g": 400,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169910,
+    "name": "Mangos, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   }
+  ]
+ },
+ {
+  "name": "Badam milk",
+  "name_hi": "बादाम दूध",
+  "servings": 1,
+  "cooked_weight_g": 270,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 15
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170934,
+    "name": "Spices, saffron",
+    "grams": 0.1
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.3
+   }
+  ],
+  "note": "Sugar varies."
+ },
+ {
+  "name": "Badam milk without sugar",
+  "name_hi": "बिना चीनी बादाम दूध",
+  "servings": 1,
+  "cooked_weight_g": 265,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170934,
+    "name": "Spices, saffron",
+    "grams": 0.1
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.3
+   }
+  ]
+ },
+ {
+  "name": "Chocolate milkshake",
+  "name_hi": "चॉकलेट शेक",
+  "servings": 1,
+  "cooked_weight_g": 270,
+  "portions": {
+   "ml": 1.04
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169593,
+    "name": "Cocoa, dry powder, unsweetened",
+    "grams": 8
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 15
+   }
+  ]
+ },
+ {
+  "name": "Strawberry shake",
+  "name_hi": "स्ट्रॉबेरी शेक",
+  "servings": 1,
+  "cooked_weight_g": 380,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 167762,
+    "name": "Strawberries, raw",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "name": "Papaya shake",
+  "name_hi": "पपीता शेक",
+  "servings": 1,
+  "cooked_weight_g": 380,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169926,
+    "name": "Papayas, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 8
+   }
+  ]
+ },
+ {
+  "name": "Thandai",
+  "name_hi": "ठंडाई",
+  "servings": 1,
+  "cooked_weight_g": 290,
+  "portions": {
+   "ml": 1.05
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 250
+   },
+   {
+    "fdc_id": 170567,
+    "name": "Nuts, almonds",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170184,
+    "name": "Nuts, pistachio nuts, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 171330,
+    "name": "Spices, poppy seed",
+    "grams": 3
+   },
+   {
+    "fdc_id": 171323,
+    "name": "Spices, fennel seed",
+    "grams": 2
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   },
+   {
+    "fdc_id": 170931,
+    "name": "Spices, pepper, black",
+    "grams": 0.3
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 15
+   }
+  ],
+  "note": "Sugar and nut quantity vary."
+ },
+ {
+  "name": "Oats peanut butter banana shake",
+  "name_hi": "ओट्स पीनट बटर केला शेक (हाई कैलोरी)",
+  "servings": 1,
+  "cooked_weight_g": 500,
+  "portions": {
+   "ml": 1.06
+  },
+  "ingredients": [
+   {
+    "fdc_id": 171265,
+    "name": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "grams": 300
+   },
+   {
+    "fdc_id": 173904,
+    "name": "Cereals, oats, regular and quick, not fortified, dry",
+    "grams": 40
+   },
+   {
+    "fdc_id": 173944,
+    "name": "Bananas, raw",
+    "grams": 120
+   },
+   {
+    "fdc_id": 172470,
+    "name": "Peanut butter, smooth style, without salt",
+    "grams": 30
+   },
+   {
+    "fdc_id": 173177,
+    "name": "Beverages, Whey protein powder isolate",
+    "grams": 30
+   }
+  ],
+  "note": "High-calorie gym shake; quantities vary."
+ }
+]

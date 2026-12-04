@@ -514,5 +514,423 @@
     "grams": 2
    }
   ]
+ },
+ {
+  "name": "Mooli paratha",
+  "name_hi": "मूली पराठा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 115
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169276,
+    "name": "Radishes, raw",
+    "grams": 150
+   },
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   }
+  ]
+ },
+ {
+  "name": "Pyaaz paratha",
+  "name_hi": "प्याज़ पराठा",
+  "servings": 2,
+  "cooked_weight_g": 220,
+  "portions": {
+   "piece": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 2
+   }
+  ]
+ },
+ {
+  "name": "Mixed vegetable paratha",
+  "name_hi": "मिक्स वेज पराठा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 115
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170393,
+    "name": "Carrots, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 169975,
+    "name": "Cabbage, raw",
+    "grams": 30
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   }
+  ]
+ },
+ {
+  "name": "Sattu paratha",
+  "name_hi": "सत्तू पराठा",
+  "servings": 2,
+  "cooked_weight_g": 210,
+  "portions": {
+   "piece": 105
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172337,
+    "name": "Oil, mustard",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 2
+   }
+  ],
+  "note": "Sattu is roasted chana flour; besan used as the proxy."
+ },
+ {
+  "name": "Kulcha",
+  "name_hi": "कुलचा",
+  "servings": 2,
+  "cooked_weight_g": 230,
+  "portions": {
+   "piece": 115
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171284,
+    "name": "Yogurt, plain, whole milk",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 5
+   }
+  ]
+ },
+ {
+  "name": "Amritsari kulcha",
+  "name_hi": "अमृतसरी कुलचा",
+  "servings": 2,
+  "cooked_weight_g": 300,
+  "portions": {
+   "piece": 150
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 100
+   },
+   {
+    "fdc_id": 170026,
+    "name": "Potatoes, flesh and skin, raw",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 10
+   },
+   {
+    "fdc_id": 173410,
+    "name": "Butter, salted",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "name": "Ragi roti",
+  "name_hi": "रागी रोटी",
+  "servings": 1,
+  "cooked_weight_g": 70,
+  "portions": {
+   "piece": 70
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169702,
+    "name": "Millet, raw",
+    "grams": 60
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 3
+   }
+  ],
+  "note": "Finger millet (ragi) not in USDA; millet used as the proxy."
+ },
+ {
+  "name": "Akki roti",
+  "name_hi": "अक्की रोटी",
+  "servings": 1,
+  "cooked_weight_g": 130,
+  "portions": {
+   "piece": 130
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169714,
+    "name": "Rice flour, white, unenriched",
+    "grams": 80
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 3
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 8
+   },
+   {
+    "fdc_id": 170169,
+    "name": "Nuts, coconut meat, raw",
+    "grams": 10
+   }
+  ]
+ },
+ {
+  "name": "Puran poli",
+  "name_hi": "पूरन पोली",
+  "servings": 2,
+  "cooked_weight_g": 240,
+  "portions": {
+   "piece": 120
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 60
+   },
+   {
+    "fdc_id": 173756,
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 168833,
+    "name": "Sugars, brown",
+    "grams": 40
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 10
+   },
+   {
+    "fdc_id": 170919,
+    "name": "Spices, cardamom",
+    "grams": 0.5
+   }
+  ],
+  "note": "Chana dal proxy: whole chickpeas."
+ },
+ {
+  "name": "Kerala parotta",
+  "name_hi": "केरल पराठा",
+  "servings": 1,
+  "cooked_weight_g": 110,
+  "portions": {
+   "piece": 110
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 100
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 12
+   },
+   {
+    "fdc_id": 169655,
+    "name": "Sugars, granulated",
+    "grams": 3
+   }
+  ]
+ },
+ {
+  "name": "Baati",
+  "name_hi": "बाटी",
+  "servings": 2,
+  "cooked_weight_g": 140,
+  "portions": {
+   "piece": 70
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 100
+   },
+   {
+    "fdc_id": 171314,
+    "name": "Butter, Clarified butter (ghee)",
+    "grams": 20
+   },
+   {
+    "fdc_id": 169715,
+    "name": "Semolina, enriched",
+    "grams": 10
+   }
+  ],
+  "note": "Serving = 2 baati. Baati is baked; ghee is typically dipped after."
+ },
+ {
+  "name": "Luchi",
+  "name_hi": "लुची",
+  "servings": 2,
+  "cooked_weight_g": 120,
+  "portions": {
+   "piece": 30
+  },
+  "ingredients": [
+   {
+    "fdc_id": 168894,
+    "name": "Wheat flour, white, all-purpose, enriched, bleached",
+    "grams": 80
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   }
+  ],
+  "note": "Serving = 2 luchis. Frying oil absorption varies."
+ },
+ {
+  "name": "Thalipeeth",
+  "name_hi": "थालीपीठ",
+  "servings": 2,
+  "cooked_weight_g": 200,
+  "portions": {
+   "piece": 100
+  },
+  "ingredients": [
+   {
+    "fdc_id": 169716,
+    "name": "Sorghum grain",
+    "grams": 40
+   },
+   {
+    "fdc_id": 168893,
+    "name": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+    "grams": 40
+   },
+   {
+    "fdc_id": 174288,
+    "name": "Chickpea flour (besan)",
+    "grams": 25
+   },
+   {
+    "fdc_id": 170000,
+    "name": "Onions, raw",
+    "grams": 40
+   },
+   {
+    "fdc_id": 172336,
+    "name": "Oil, canola",
+    "grams": 15
+   },
+   {
+    "fdc_id": 170150,
+    "name": "Seeds, sesame seeds, whole, dried",
+    "grams": 3
+   },
+   {
+    "fdc_id": 169997,
+    "name": "Coriander (cilantro) leaves, raw",
+    "grams": 5
+   },
+   {
+    "fdc_id": 170497,
+    "name": "Peppers, hot chili, green, raw",
+    "grams": 3
+   }
+  ]
  }
 ]
