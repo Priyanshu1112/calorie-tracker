@@ -11,6 +11,7 @@ import { useToast } from '../../components/Toast';
 import { useSession } from '../../hooks/useSession';
 import { ageOn, isValidDateString, localToday } from '../../lib/dates';
 import { UNDER_18_MESSAGE, validateOnboarding } from '../../lib/safety';
+import { canonicalTimezone } from '../../lib/timezone';
 import type { Goal, Sex } from '../../lib/safety';
 import type { Activity, PhysiqueGoal } from '../../lib/targets';
 import { CONSENT_VERSION } from '../../legal/version';
@@ -104,7 +105,7 @@ const STEPS = ['Consent', 'Basics', 'Goal', 'Diet', 'Safety', 'Result'] as const
 
 function browserTimezone(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return canonicalTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
   } catch {
     return 'Asia/Kolkata';
   }

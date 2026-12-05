@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Dark-only app: always paint an explicit page background so no page can fall back to the
+   browser's default (white) canvas, and render native controls (date picker, select) dark. */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    @apply bg-bg-dark text-text-dark;
+    min-height: 100%;
+  }
+}
