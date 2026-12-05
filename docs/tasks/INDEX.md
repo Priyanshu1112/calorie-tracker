@@ -71,7 +71,7 @@ Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); i
 | T-60 | Barcode scanning: ZXing on-device, OFF lookup from browser, `off_products` (RPC-only writes), ODbL attribution, consent v4 | AI | T-17, T-18, T-25 | DONE (merge 27ce2c6) |
 | T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | DONE (merge 240e38f) |
 | T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | DONE (cb995d2: 7-day meal plan, swaps, grocery list, log from plan; flagged/hidden target disabled; useExercises persist fix) |
-| T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | TODO |
+| T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | REVIEW |
 | T-62d | Form check rule table: all 63 exercises (A 7 / B 41 / C 15), data only, completeness tests | AI | T-62a | TODO |
 | T-62b | Live camera form check screen (lazy, opt-in, tier-honest links, no frames uploaded, prefill only) | AI | T-62d | TODO |
 | T-62c | Form check from a recorded video, on-device only (object URL, 200 MB / 3 min, 15 fps sampling, network test) | AI | T-62b | TODO |

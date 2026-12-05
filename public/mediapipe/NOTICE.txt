@@ -1,0 +1,1 @@
+MediaPipe Tasks Vision and Pose Landmarker model, Apache License 2.0, Google LLC.
