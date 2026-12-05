@@ -22,7 +22,7 @@ export interface AngleSpec {
  * Tier A only. Evaluated over the extreme seen while away from the top:
  * - min_angle_le: fires when min angle <= value
  * - min_angle_gt: fires when min angle > value
- * - hip_below_knee: value 1 (or omitted) fires when hip y >= knee y at some point; value 0 fires when it never was
+ * - hip_below_knee: value 1 (or omitted) fires when hip y > knee y (strictly below) at some point; value 0 fires when it never was
  * - min_line_lt: fires when min line angle < value
  */
 export interface CueSpec {

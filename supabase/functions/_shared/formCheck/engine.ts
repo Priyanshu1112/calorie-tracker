@@ -112,7 +112,7 @@ function cueFires(cue: CueSpec, extreme: number | undefined): boolean {
     case 'min_line_lt':
       return cue.value !== undefined && extreme < cue.value;
     case 'hip_below_knee':
-      return extreme >= 0 === (cue.value !== 0);
+      return extreme > 0 === (cue.value !== 0); // strictly below (IPF: hip crease lower than top of knee)
   }
 }
 

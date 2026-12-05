@@ -137,6 +137,10 @@ describe('step: squat-like (tier A, hip_below_knee)', () => {
     expect(s.reps).toBe(1);
     expect(reps).toEqual([{ counted: true, cues: ['depth_above_parallel'] }]);
   });
+  it('hip level with knee (0.60 = 0.60) is not below ⇒ depth_above_parallel', () => {
+    const { reps } = run(squatLike, [legFrame(175), legFrame(90, 0.6), legFrame(170)]);
+    expect(reps).toEqual([{ counted: true, cues: ['depth_above_parallel'] }]);
+  });
   it('175→140→175 ⇒ 0 reps (no partial_range cue in this rule)', () => {
     const { s, reps } = run(squatLike, [legFrame(175), legFrame(140), legFrame(175)]);
     expect(s.reps).toBe(0);
