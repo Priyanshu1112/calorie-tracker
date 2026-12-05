@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Card } from '../../components/Card';
 import { EmptyState } from '../../components/EmptyState';
 import { Input } from '../../components/Input';
@@ -9,14 +9,34 @@ import { useOnline } from '../../hooks/useOnline';
 import { usePeopleSearch } from '../../hooks/useSocial';
 import { FollowButton } from './FollowButton';
 import { RoleBadge } from './RoleBadge';
+import { parseOptionalEnumParam, withParam } from '../../lib/urlParams';
 
 const FILTERS = ROLES.filter((r) => r !== 'user');
+const URL_DEBOUNCE_MS = 300;
 
 /** Find public profiles by name, optionally by role. Needs internet. */
 export default function PeopleSearch() {
   const online = useOnline();
-  const [text, setText] = useState('');
-  const [role, setRole] = useState<Role | null>(null);
+  const [params, setParams] = useSearchParams();
+  const urlQ = params.get('q') ?? '';
+  // Text is local so typing stays instant; the URL catches up after a pause.
+  const [text, setText] = useState(urlQ);
+  const role: Role | null = parseOptionalEnumParam(params.get('role'), FILTERS);
+  const setRole = (r: Role | null): void => setParams((p) => withParam(p, 'role', r));
+
+  // Debounced URL write; replace so each keystroke does not add a history entry.
+  useEffect(() => {
+    if (text === urlQ) return;
+    const id = window.setTimeout(() => {
+      setParams((p) => withParam(p, 'q', text), { replace: true });
+    }, URL_DEBOUNCE_MS);
+    return () => window.clearTimeout(id);
+  }, [text, urlQ, setParams]);
+
+  // Back/forward changes the URL: show its text.
+  useEffect(() => {
+    setText(urlQ);
+  }, [urlQ]);
   const search = usePeopleSearch(text, role);
   const long = text.trim().length >= SEARCH_MIN_CHARS;
 
