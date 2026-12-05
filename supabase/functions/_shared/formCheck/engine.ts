@@ -3,9 +3,9 @@
 // B (count / hold only, never cues), C (not offered). top/bottom are hysteresis counting thresholds,
 // not form standards. Cue sources: [IPF] Technical Rules (squat depth), [ACSM] push-up test.
 // Landmark indices: MediaPipe Pose (33-point) model.
-import type { AngleSpec, CueSpec, FcState, Joint, Pt, RepResult, Rule, Side } from './types.ts';
+import type { AngleSpec, CueSpec, DriveSpec, FcState, Joint, Pt, RepResult, Rule, Side } from './types.ts';
 
-export type { AngleSpec, CueSpec, FcState, Joint, Pt, RepResult, Rule, Side, Tier, View } from './types.ts';
+export type { AngleSpec, CueSpec, DriveSpec, FcState, Joint, Pt, RepResult, Rule, Side, Tier, View, RatioSpec } from './types.ts';
 
 export const LANDMARK_INDEX: Record<Side, Record<Joint, number>> = {
   left: { shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27 },
@@ -59,10 +59,32 @@ function specAngle(lm: Pt[], sides: Side[], spec: AngleSpec): number {
   return mean(sides, (s) => angleDeg(pt(lm, s, spec.a), pt(lm, s, spec.b), pt(lm, s, spec.c)));
 }
 
+function isRatio(d: DriveSpec): d is Extract<DriveSpec, { kind: 'ratio' }> {
+  return 'kind' in d;
+}
+
+function dist(p: Pt, q: Pt): number {
+  return Math.hypot(p.x - q.x, p.y - q.y);
+}
+
+/** Drive value: an angle (mean, or min for both_min), or a left–right distance ratio (0 if the denominator is 0). */
+function driveValue(rule: Rule, drive: DriveSpec, lm: Pt[], sides: Side[]): number {
+  if (isRatio(drive)) {
+    const den = dist(pt(lm, 'left', drive.den), pt(lm, 'right', drive.den));
+    return den === 0 ? 0 : dist(pt(lm, 'left', drive.num), pt(lm, 'right', drive.num)) / den;
+  }
+  if (rule.bilateral === 'both_min') {
+    return Math.min(...sides.map((s) => angleDeg(pt(lm, s, drive.a), pt(lm, s, drive.b), pt(lm, s, drive.c))));
+  }
+  return specAngle(lm, sides, drive);
+}
+
 function neededJoints(rule: Rule): Joint[] {
   const set = new Set<Joint>();
-  const add = (spec: AngleSpec | null | undefined): void => {
-    if (spec) [spec.a, spec.b, spec.c].forEach((j) => set.add(j));
+  const add = (spec: DriveSpec | null | undefined): void => {
+    if (!spec) return;
+    if (isRatio(spec)) [spec.num, spec.den].forEach((j) => set.add(j));
+    else [spec.a, spec.b, spec.c].forEach((j) => set.add(j));
   };
   add(rule.drive);
   for (const c of rule.cues) {
@@ -77,8 +99,10 @@ function neededJoints(rule: Rule): Joint[] {
 
 function usableSides(rule: Rule, lm: Pt[]): Side[] {
   const joints = neededJoints(rule);
-  if (rule.bilateral === 'both_mean') {
-    return (['left', 'right'] as const).filter((s) => sideVisibility(lm, s, joints) >= MIN_VISIBILITY);
+  if (rule.bilateral !== 'one_side' || (rule.drive !== null && isRatio(rule.drive))) {
+    const vis = (['left', 'right'] as const).filter((s) => sideVisibility(lm, s, joints) >= MIN_VISIBILITY);
+    // A ratio drive spans both sides, so it needs both visible.
+    return rule.drive !== null && isRatio(rule.drive) && vis.length < 2 ? [] : vis;
   }
   const s = visibleSide(lm, joints);
   return s === null ? [] : [s];
@@ -125,7 +149,7 @@ export function step(rule: Rule, s: FcState, lm: Pt[], dtMs: number): FcState {
   if (rule.tier === 'C' || rule.mode === null || rule.drive === null || rule.top === null) return s;
   const sides = usableSides(rule, lm);
   if (sides.length === 0) return s;
-  const angle = specAngle(lm, sides, rule.drive);
+  const angle = driveValue(rule, rule.drive, lm, sides);
   const cuesOn = rule.tier === 'A';
 
   if (rule.mode === 'hold') {

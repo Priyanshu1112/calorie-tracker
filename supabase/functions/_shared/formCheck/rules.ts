@@ -8,7 +8,7 @@
 // Tier-A drive top/bottom values are also counting thresholds (hysteresis), not form standards.
 // Angles: knee = hip–knee–ankle; elbow = shoulder–elbow–wrist; hip = shoulder–hip–knee;
 // line = shoulder–hip–ankle; shoulder = hip–shoulder–elbow.
-import type { AngleSpec, CueSpec, Rule, Tier, View } from './types.ts';
+import type { AngleSpec, CueSpec, DriveSpec, Rule, Tier, View } from './types.ts';
 
 export const COUNTING_NOTE = 'counting threshold, not a form standard';
 const IPF = 'IPF Technical Rules 2024, squat';
@@ -24,7 +24,7 @@ const SHOULDER: AngleSpec = { a: 'hip', b: 'shoulder', c: 'elbow' };
 function reps(
   tier: 'A' | 'B',
   view: View,
-  drive: AngleSpec | null,
+  drive: DriveSpec | null,
   top: number,
   bottom: number,
   cues: CueSpec[] = [],
@@ -70,7 +70,8 @@ const pushUp = (line: AngleSpec): Rule => reps('A', 'side', ELBOW, 160, 90, push
 const press = (): Rule => reps('B', 'side', ELBOW, 150, 100);
 const curl = (): Rule => reps('B', 'side', ELBOW, 150, 70);
 const hinge = (): Rule => reps('B', 'side', HIP, 160, 120);
-const lunge = (): Rule => reps('B', 'side', KNEE, 160, 120);
+// "Front knee": the more flexed knee of the visible sides (both_min); the engine no longer just takes the more visible side.
+const lunge = (): Rule => reps('B', 'side', KNEE, 160, 120, [], 'both_min');
 const pull = (): Rule => reps('B', 'front', ELBOW, 150, 100, [], 'both_mean');
 
 export const FORM_RULES: Readonly<Record<string, Rule>> = {
@@ -110,9 +111,8 @@ export const FORM_RULES: Readonly<Record<string, Rule>> = {
   band_triceps_pushdown: press(),
   overhead_triceps_extension: press(),
   face_pull: press(),
-  // Skill: wrist distance / shoulder width 1.8 / 1.2 (ratio, not angle). The engine has no ratio drive yet,
-  // so drive is null and step() never counts it until the engine supports one.
-  band_pull_apart: reps('B', 'front', null, 1.8, 1.2),
+  // Skill: wrist distance / shoulder width 1.8 / 1.2 (ratio drive, counting threshold only).
+  band_pull_apart: reps('B', 'front', { kind: 'ratio', num: 'wrist', den: 'shoulder' }, 1.8, 1.2, [], 'both_mean'),
   // Shoulder abduction 70 / 30; top = arms up.
   dumbbell_lateral_raise: reps('B', 'front', SHOULDER, 70, 30, [], 'both_mean'),
   conventional_deadlift: hinge(),
@@ -122,7 +122,7 @@ export const FORM_RULES: Readonly<Record<string, Rule>> = {
   hip_thrust: reps('B', 'side', HIP, 160, 130),
   glute_bridge: reps('B', 'side', HIP, 160, 130),
   hanging_knee_raise: reps('B', 'side', HIP, 160, 110),
-  reverse_lunge: lunge(), // front knee (engine uses the more visible side)
+  reverse_lunge: lunge(),
   bulgarian_split_squat: lunge(),
   dumbbell_step_up: lunge(),
   leg_extension: reps('B', 'side', KNEE, 150, 110), // top = knee straight

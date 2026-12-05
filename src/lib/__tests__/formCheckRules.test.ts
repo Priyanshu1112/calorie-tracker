@@ -111,6 +111,49 @@ describe('tier-B fixtures through step()', () => {
   });
 });
 
+/** Front view: shoulders 0.2 apart, wrists `ratio` × shoulder width apart. */
+function pullApartFrame(ratio: number, vis = 1): Pt[] {
+  let lm = blank(0.1);
+  lm = setJoints(lm, 'left', { shoulder: { x: 0.6, y: 0.3 }, wrist: { x: 0.5 + 0.1 * ratio, y: 0.3 } }, vis);
+  return setJoints(lm, 'right', { shoulder: { x: 0.4, y: 0.3 }, wrist: { x: 0.5 - 0.1 * ratio, y: 0.3 } });
+}
+
+/** Lunge side view: left (more visible) knee at `leftDeg`, right knee at `rightDeg` with lower visibility. */
+function lungeFrame(leftDeg: number, rightDeg: number): Pt[] {
+  const right = legFrame(rightDeg, undefined, 'right', 0.7);
+  const left = legFrame(leftDeg, undefined, 'left', 1);
+  return right.map((p, i) => ((left[i]?.visibility ?? 0) > 0.5 ? (left[i] ?? p) : p));
+}
+
+describe('band_pull_apart ratio drive (regression: never counted with drive null)', () => {
+  it('counts 2 reps over 1.2 → 1.8 → 1.2 → 1.8, no cue', () => {
+    const f = [1.0, 1.9, 1.1, 1.85].map((r) => pullApartFrame(r));
+    expect(run(rule('band_pull_apart'), f)).toEqual({
+      reps: 2,
+      last: [
+        { counted: true, cues: [] },
+        { counted: true, cues: [] },
+      ],
+    });
+  });
+  it('no count when one side is not visible', () => {
+    const f = [1.0, 1.9, 1.1, 1.85].map((r) => pullApartFrame(r, 0.2));
+    expect(run(rule('band_pull_apart'), f).reps).toBe(0);
+  });
+});
+
+describe('lunges / step-up use the more flexed (front) knee', () => {
+  const frames = [lungeFrame(175, 175), lungeFrame(170, 90), lungeFrame(175, 175)];
+  for (const id of ['reverse_lunge', 'bulgarian_split_squat', 'dumbbell_step_up']) {
+    it(`${id}: counts when only the less visible knee flexes`, () => {
+      expect(run(rule(id), frames).reps).toBe(1);
+    });
+  }
+  it('one_side would miss it (regression)', () => {
+    expect(run({ ...rule('reverse_lunge'), bilateral: 'one_side' }, frames).reps).toBe(0);
+  });
+});
+
 describe('formSupport', () => {
   it('leg_press is C, unknown id is C, squat is A, curl is B', () => {
     expect(formSupport('leg_press')).toBe('C');
