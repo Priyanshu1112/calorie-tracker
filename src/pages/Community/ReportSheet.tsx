@@ -4,7 +4,9 @@ import { Button } from '../../components/Button';
 import { useToast } from '../../components/Toast';
 import { communityErrorCode } from '../../api/community';
 import type { ReportReason } from '../../api/community';
+import { postedDietErrorText } from '../../api/postedDiets';
 import { useCommunityMutations } from '../../hooks/useCommunityDish';
+import { usePostedDietMutations } from '../../hooks/usePostedDiets';
 import { REPORT_NOTE_MAX, communityMessage } from '../../lib/community';
 
 const REASONS: { value: ReportReason; label: string }[] = [
@@ -14,11 +16,15 @@ const REASONS: { value: ReportReason; label: string }[] = [
   { value: 'other', label: 'Other' },
 ];
 
-export type ReportTarget = { dishId: string } | { commentId: string };
+export type ReportTarget =
+  { dishId: string } | { commentId: string } | { dietId: string } | { dietCommentId: string };
 
 function ReportForm({ target, onClose }: { target: ReportTarget; onClose: () => void }) {
   const toast = useToast();
-  const { report } = useCommunityMutations();
+  const community = useCommunityMutations();
+  const diets = usePostedDietMutations();
+  const isDiet = 'dietId' in target || 'dietCommentId' in target;
+  const report = isDiet ? diets.report : community.report;
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -30,16 +36,27 @@ function ReportForm({ target, onClose }: { target: ReportTarget; onClose: () => 
         e.preventDefault();
         if (!reason) return;
         setError(null);
-        report.mutate(
-          { target, reason, note: note.trim() === '' ? undefined : note.trim() },
-          {
-            onSuccess: () => {
-              toast.show('Thanks, we will review it', 'success');
-              onClose();
-            },
-            onError: (err) => setError(communityMessage(communityErrorCode(err.message))),
+        const trimmed = note.trim() === '' ? undefined : note.trim();
+        const done = {
+          onSuccess: () => {
+            toast.show('Thanks, we will review it', 'success');
+            onClose();
           },
-        );
+        };
+        if ('dietId' in target || 'dietCommentId' in target) {
+          diets.report.mutate(
+            { target, reason, note: trimmed },
+            { ...done, onError: (err) => setError(postedDietErrorText(err)) },
+          );
+        } else {
+          community.report.mutate(
+            { target, reason, note: trimmed },
+            {
+              ...done,
+              onError: (err) => setError(communityMessage(communityErrorCode(err.message))),
+            },
+          );
+        }
       }}
     >
       <fieldset className="flex flex-col gap-1">
