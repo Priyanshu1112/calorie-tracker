@@ -19,18 +19,26 @@ vi.mock('../client', () => {
         return b;
       };
     }
+    b.maybeSingle = () => {
+      call.ops.push(['maybeSingle', []]);
+      return Promise.resolve({ data: null, error: null });
+    };
     b.then = (resolve: (v: unknown) => unknown) => resolve({ data: [], error: null });
     return b;
+  };
+  const auth = {
+    getSession: () => Promise.resolve({ data: { session: { user: { id: 'me-1' } } } }),
   };
   const rpc = (name: string, args: unknown) => {
     calls.push({ kind: 'rpc', name, args, ops: [] });
     return Promise.resolve({ data: null, error: null });
   };
-  return { supabase: { from, rpc } };
+  return { supabase: { from, rpc, auth } };
 });
 
 import {
   communityErrorCode,
+  getMyPublicProfile,
   listCommunityComments,
   listCommunityDishes,
   rateDish,
@@ -45,6 +53,12 @@ beforeEach(() => {
 });
 
 describe('community api', () => {
+  it('getMyPublicProfile reads only the caller own row (all public profiles are readable)', async () => {
+    await getMyPublicProfile();
+    expect(calls[0]).toMatchObject({ kind: 'from', name: 'public_profiles' });
+    expect(calls[0]!.ops).toContainEqual(['eq', ['user_id', 'me-1']]);
+  });
+
   it('reads dishes only through the filtered views, never the tables', async () => {
     await listCommunityDishes();
     await listCommunityComments('d1');
