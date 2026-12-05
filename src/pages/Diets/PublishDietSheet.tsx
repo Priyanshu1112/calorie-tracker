@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { Link, useNavigate } from 'react-router-dom';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
@@ -56,16 +58,30 @@ export function PublishDietSheet({
   const toast = useToast();
   const navigate = useNavigate();
   const { publish } = usePostedDietMutations();
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [sex, setSex] = useState<DietSex>(defaultSex);
-  const [dietType, setDietType] = useState<DietType>(defaultDiet);
+  // Draft (title, description, choices) survives a reload; cleared on publish or cancel.
+  const [draft, setDraft, clearDraft] = useDraft('publish-diet', {
+    title: '',
+    description: '',
+    sex: defaultSex,
+    dietType: defaultDiet,
+  });
+  const { title, description } = draft;
+  const sex: DietSex = draft.sex === 'female' || draft.sex === 'male' ? draft.sex : defaultSex;
+  const dietType: DietType = TYPES.find((d) => d === draft.dietType) ?? defaultDiet;
+  const setTitle = (v: string) => setDraft((d) => ({ ...d, title: v }));
+  const setDescription = (v: string) => setDraft((d) => ({ ...d, description: v }));
+  const setSex = (v: DietSex) => setDraft((d) => ({ ...d, sex: v }));
+  const setDietType = (v: DietType) => setDraft((d) => ({ ...d, dietType: v }));
+  const cancel = () => {
+    clearDraft();
+    onClose();
+  };
   const [error, setError] = useState<{ text: string; code: string | null } | null>(null);
   const { items, hasOwnFoods } = publishItems(rows);
   const valid = title.trim().length >= 3 && title.trim().length <= 80 && !hasOwnFoods;
 
   return (
-    <BottomSheet open={open} onClose={onClose} title="Publish this plan">
+    <BottomSheet open={open} onClose={cancel} title="Publish this plan">
       <form
         className="flex flex-col gap-3"
         onSubmit={(e) => {
@@ -83,6 +99,7 @@ export function PublishDietSheet({
             {
               onSuccess: (id) => {
                 toast.show('Plan published', 'success');
+                clearDraft();
                 onClose();
                 navigate(`/diets/${id}`);
               },
@@ -171,7 +188,10 @@ export function PublishThisPlan({
   const access = useDietsAccess();
   const { data: profile } = useProfile(session?.user.id);
   const own = useOwnSocialProfile(session?.user.id);
-  const [open, setOpen] = useState(false);
+  // ?sheet=publish keeps the sheet open across a reload; Back closes it.
+  const url = useUrlDialog();
+  const open = url.params.get('sheet') === 'publish';
+  const setOpen = (on: boolean) => (on ? url.open({ sheet: 'publish' }) : url.close(['sheet']));
   const p = own.data;
   if (access !== 'ok' || !profile || !p || p.role === 'user' || p.mode !== 'public') return null;
   return (

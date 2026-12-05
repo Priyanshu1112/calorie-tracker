@@ -139,8 +139,7 @@ function DietBody({ diet }: { diet: PostedDiet }) {
   const [day, setDay] = useState(0);
   const report = useReportParam(['diet']);
   const reporting = report.target !== null;
-  const setReporting = (on: boolean) =>
-    on ? report.open({ dietId: diet.id }) : report.close();
+  const setReporting = (on: boolean) => (on ? report.open({ dietId: diet.id }) : report.close());
   const [confirming, setConfirming] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 

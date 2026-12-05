@@ -5,6 +5,9 @@ import { Card } from '../../components/Card';
 import { Input } from '../../components/Input';
 import { useToast } from '../../components/Toast';
 import { useMeasurement, useSaveMeasurement } from '../../hooks/useWeights';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
+import { isValidDateString } from '../../lib/dates';
 import type { Measurement } from '../../api/measurements';
 
 const MIN_CM = 20;
@@ -29,7 +32,8 @@ function Inner({
 }) {
   const toast = useToast();
   const save = useSaveMeasurement();
-  const [vals, setVals] = useState<Record<Field, string>>({
+  // Measurements are health data: a session draft per date, never in the URL; cleared on save.
+  const [vals, setVals, clearVals] = useDraft<Record<Field, string>>(`measurements:${date}`, {
     waist_cm: existing?.waist_cm?.toString() ?? '',
     chest_cm: existing?.chest_cm?.toString() ?? '',
     arm_cm: existing?.arm_cm?.toString() ?? '',
@@ -65,7 +69,10 @@ function Inner({
     save.mutate(
       { id: existing?.id ?? crypto.randomUUID(), date, ...parsed },
       {
-        onSuccess: () => toast.show('Measurements saved.', 'success'),
+        onSuccess: () => {
+          clearVals();
+          toast.show('Measurements saved.', 'success');
+        },
         onError: () => toast.show("Couldn't save. Check internet and try again.", 'error'),
       },
     );
@@ -100,7 +107,11 @@ function Inner({
 }
 
 export function MeasurementsForm({ today, online }: { today: string; online: boolean }) {
-  const [date, setDate] = useState(today);
+  // The picked date is kept in the URL (?mdate=), validated and never in the future.
+  const url = useUrlDialog();
+  const raw = url.params.get('mdate');
+  const date = raw !== null && isValidDateString(raw) && raw < today ? raw : today;
+  const setDate = (d: string) => url.set({ mdate: d === today ? null : d });
   const q = useMeasurement(date);
   return (
     <Card>

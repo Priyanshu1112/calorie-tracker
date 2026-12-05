@@ -98,8 +98,7 @@ function FoodsBody({
   const recipeParam = dialog.params.get('recipe');
   const [params, setParams] = useSearchParams();
   const tab = parseEnumParam(params.get('tab'), TABS, 'foods');
-  const setTab = (t: FoodsTab): void =>
-    setParams((p) => withParam(p, 'tab', t, 'foods'));
+  const setTab = (t: FoodsTab): void => setParams((p) => withParam(p, 'tab', t, 'foods'));
   const anime = useSakuga();
   // undefined = recipe list; null = new recipe; a recipe = editing it.
   const recipe: Recipe | null | undefined =

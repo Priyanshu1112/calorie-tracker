@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { useToast } from '../../components/Toast';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { parseKg, useDeleteWeight, useSaveWeight } from '../../hooks/useWeights';
 import type { Weight } from '../../api/weights';
 
@@ -9,8 +11,14 @@ function Row({ w, online }: { w: Weight; online: boolean }) {
   const toast = useToast();
   const save = useSaveWeight();
   const del = useDeleteWeight();
-  const [editing, setEditing] = useState(false);
-  const [text, setText] = useState('');
+  // The row being edited is in the URL (?editw=<date>); the typed kg is a session draft.
+  const url = useUrlDialog();
+  const editing = url.params.get('editw') === w.date;
+  const [text, setText, clearText] = useDraft(`weight-edit:${w.date}`, '');
+  const setEditing = (on: boolean) => {
+    if (!on) clearText();
+    url.set({ editw: on ? w.date : null });
+  };
   const [error, setError] = useState<string>();
 
   const startEdit = () => {

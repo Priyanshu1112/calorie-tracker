@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -57,13 +59,24 @@ export function PublicConsentSheet({
 function Form({ existing }: { existing: SocialProfile | null }) {
   const toast = useToast();
   const save = useSaveSocialProfile();
-  const [name, setName] = useState(existing?.display_name ?? '');
-  const [role, setRole] = useState<Role>(
-    existing && isRole(existing.role) ? existing.role : 'user',
-  );
-  const [bio, setBio] = useState(existing?.bio ?? '');
-  const [pub, setPub] = useState(existing?.mode === 'public');
-  const [sheet, setSheet] = useState(false);
+  // Unsaved edits are a session draft (display names never go in the URL); cleared on save.
+  const initialRole: Role = existing && isRole(existing.role) ? existing.role : 'user';
+  const [draft, setDraft, clearDraft] = useDraft('profile-edit', {
+    name: existing?.display_name ?? '',
+    role: initialRole,
+    bio: existing?.bio ?? '',
+    pub: existing?.mode === 'public',
+  });
+  const { name, bio, pub } = draft;
+  const role: Role = isRole(draft.role) ? draft.role : initialRole;
+  const setName = (v: string) => setDraft((d) => ({ ...d, name: v }));
+  const setRole = (v: Role) => setDraft((d) => ({ ...d, role: v }));
+  const setBio = (v: string) => setDraft((d) => ({ ...d, bio: v }));
+  const setPub = (v: boolean) => setDraft((d) => ({ ...d, pub: v }));
+  // The public-mode consent sheet is in the URL (?sheet=public); Back closes it.
+  const url = useUrlDialog();
+  const sheet = url.params.get('sheet') === 'public';
+  const setSheet = (on: boolean) => (on ? url.open({ sheet: 'public' }) : url.close(['sheet']));
   const [error, setError] = useState<string | null>(null);
   const valid = validDisplayName(name) && bio.length <= BIO_MAX;
 
@@ -82,7 +95,10 @@ function Form({ existing }: { existing: SocialProfile | null }) {
         save.mutate(
           { display_name: name, mode: pub ? 'public' : 'anonymous', role, bio: bio.trim() || null },
           {
-            onSuccess: () => toast.show('Profile saved', 'success'),
+            onSuccess: () => {
+              clearDraft();
+              toast.show('Profile saved', 'success');
+            },
             onError: (err) => setError(socialMessage(err.message)),
           },
         );

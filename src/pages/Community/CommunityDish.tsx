@@ -96,8 +96,7 @@ export default function CommunityDish() {
   const { copy } = useCommunityMutations();
   const report = useReportParam(['dish']);
   const reporting = report.target !== null;
-  const setReporting = (on: boolean) =>
-    on ? report.open({ dishId: d.id }) : report.close();
+  const setReporting = (on: boolean) => (on ? report.open({ dishId: d.id }) : report.close());
 
   if (dish.isPending) return <p className="p-4">Loading…</p>;
   if (dish.isError) {
