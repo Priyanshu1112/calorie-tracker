@@ -108,4 +108,5 @@ Migration numbers: T-70a (0023), T-71a (0024), T-72a (0025), T-73a (0026); if th
 ## Rule retrofit: state survives reload (added 2026-12-05)
 | ID | Title | Owner | Depends on | Status |
 |---|---|---|---|---|
-| T-74 | Retrofit ui-ux "State survives reload" to every existing screen: open sheets/dialogs/steps in URL params, form drafts via a shared `useDraft` (sessionStorage), never health data in URLs; reload e2e per screen. Run before T-62a. | AI | url-state (e852b19) | REVIEW |
+| T-74 | Retrofit ui-ux "State survives reload" to every existing screen: open sheets/dialogs/steps in URL params, form drafts via a shared `useDraft` (sessionStorage), never health data in URLs; reload e2e per screen. Run before T-62a. | AI | url-state (e852b19) | DONE (part 1, merge 45e1ef4) |
+| T-74b | State survives reload, rest of T-74: Training pages (WorkoutLogger, ExerciseCard, RestTimer, PickTemplate, Parq, Progress), PlanDay/GroceryList, CheckIn/AdjustmentCard, Settings sub-pages (Reminders, Anime, AvatarEditor, ExportData, DeleteAccount), DisplayNameSheet and ShareRecipeSheet, MealSection quick-add/template panels, confirm sheets (Copy yesterday, Copy to plan), Login email field, picked-food restore in FoodPicker, template-editor nested Back (one Back closes the sheet). Reuse `useDraft`/`useUrlDialog`; reload e2e each. | AI | T-74 | TODO |
