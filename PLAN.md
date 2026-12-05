@@ -82,6 +82,9 @@ Safety (hard rules): if any safety flag is set, Anime mode shows controls only �
 
 Risks: art quality of AI-drawn SVG (mitigate: review screenshots at 360 px, keep style simple/flat); bundle size (lazy-load Anime mode + MediaPipe model only when enabled); battery (cap animation frame work).
 
+### Release v0.4 — Social engagement (after v0.3 Community and the form-check cards T-62a/d/b/c)
+Cards T-70a–T-73b in `docs/tasks/INDEX.md`. Streaks (food logged, workouts; planned rest days and up to 2 freezes/month bridge gaps; never reward eating less), friends leaderboard (opt-in, weekly workouts / days logged / PRs only), progress posts to followers (workout summary, PR, meal name + optional macros; never weight, measurements or photos), challenges (workouts or logged days per week; no weight-loss challenges, enforced in DB). Safety-flagged users see no leaderboards, challenges or meal/kcal posts. Consent bumps v7–v9. Free, no ads, no data selling.
+
 ### Phase 2 (only if ≥30% of beta users still logging at week 4, with ≥20 non-friend beta users)
 Physique-goal custom training emphasis; offline writes with sync; barcode scan (ZXing primary — BarcodeDetector unsupported on iOS); meal plan generator + swaps; grocery list; water/sleep.
 

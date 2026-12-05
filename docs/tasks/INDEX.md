@@ -90,3 +90,17 @@ Migration numbers: T-66a (0019), T-66b use_dish fix (0020), T-67a (0021, social)
 | T-67b | Posted diets DB: publish RPC with hard calorie floor, viewer safety gate, flagged users see nothing (0022) | AI | T-67a, T-61b | DONE (merge 83393a3: publish floor gate + CHECK, viewer gate on stored and live kcal, flagged see nothing) |
 | T-67c | Posted diets UI: publish from plan, feed, diet page, rate/comment/report, copy to my plan | AI | T-67b, T-66b | DONE (merge 160771c; publish floor gate, Following/All feed, diet page with viewer gate, flagged see doctor text only) |
 | T-68 | Role verification (certificates / GST) — placeholder, needs Author decisions | Author | T-67a | TODO (not ready) |
+
+## Release v0.4 (Social engagement)
+Cards written 2026-12-05; queue after the form-check cards T-62a/d/b/c. Open questions for the Author sit at the bottom of each card.
+Migration numbers: T-70a (0023), T-71a (0024), T-72a (0025), T-73a (0026); if the order changes, take the next free number. Consent bumps: T-71a → v7, T-72a → v8, T-73a → v9 (T-70a none). Every new table: supabase-db Grants, RLS, two-user pgTAP, export + delete (EXPORT_TABLES / export RPC).
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-70a | Streaks logic + DB: pure `computeStreak` in `_shared`, rest days, ≤2 freezes/month (Author confirms), local dates, never rewards eating less | AI | T-54, T-12, T-04 | TODO |
+| T-70b | Streaks UI: logging + workout chips, gentle reset copy, no kcal wording | AI | T-70a | TODO |
+| T-71a | Friends leaderboard DB: opt-in, mutual follows (Author confirms), workouts/days logged/PRs only, no ids leaked, flagged excluded, consent v7 | AI | T-70a, T-67a, T-55 | TODO |
+| T-71b | Friends leaderboard UI: opt-in sheet, weekly boards, flagged gate | AI | T-71a, T-70b | TODO |
+| T-72a | Progress posts DB: workout/PR/meal posts to followers, server-built payload, likes/comments/reports/bans/rate limits, flagged no meal posts, consent v8 | AI | T-67a, T-66a, T-55 | TODO |
+| T-72b | Progress posts UI: share sheets with preview, Progress feed, likes, comments, report | AI | T-72a, T-67c | TODO |
+| T-73a | Challenges DB: workouts/log-days goals only, weight-loss blocked in DB, join by link/invite, progress from logs, consent v9 | AI | T-70a, T-71a, T-67a | TODO |
+| T-73b | Challenges UI: create, share link, invite, join, progress board, flagged gate | AI | T-73a, T-71b | TODO |
