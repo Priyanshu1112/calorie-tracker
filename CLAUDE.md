@@ -30,4 +30,5 @@ Source of truth for scope: `PLAN.md`. Do not build features outside the current 
 ## Workflow
 - Before "done": run `npm run lint && npm run typecheck && npm test && npm run build` and read the output.
 - UI changes: check at 360 px width and in the browser before claiming done.
+- Every screen, sheet, dialog and form keeps its state across reload (ui-ux skill "State survives reload"): UI state in the URL, form drafts in sessionStorage, never health data in URLs.
 - Small commits per feature; credit Priyanshu and Claude (see global rules).

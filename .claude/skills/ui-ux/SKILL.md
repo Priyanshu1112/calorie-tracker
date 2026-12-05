@@ -30,6 +30,14 @@ Bottom nav: Today · Foods · Weight · Check-in · Settings.
 - Check-in: weekly card: trend change, avg intake, days complete, suggestion with Accept / Dismiss and plain reason.
 - Settings: profile, targets (override within limits), reminders, export, delete account, legal links.
 
+## State survives reload (MANDATORY rule, every screen)
+Every bit of UI state must survive a reload, the back button and a shared link. Nothing the user did is lost.
+- **In the URL** (search params, defaults omitted, values validated with `src/lib/urlParams.ts`): which tab, filter, sort, search text, step of a multi-step flow, selected item, and **which sheet/dialog/modal is open** (e.g. `?sheet=add-food&tab=search&q=dal`). Closing a dialog removes its params. Back closes the dialog.
+- **Form field values are NOT put in the URL** when they are personal or health data (weight, DOB, kcal, measurements, food amounts, comments, display names). URLs end up in history, logs and shared links. Instead, autosave the draft to sessionStorage keyed by route + form id, restore it on load, and clear it on submit or cancel. Use one shared hook (`useDraft`) for this.
+- Non-sensitive form values (search text, filter choices) may go in the URL.
+- Every new screen, sheet or form must follow this. Reviewers reject work that loses state on reload.
+- Each screen's e2e includes a reload check: open the dialog, type, reload, and assert the dialog is still open with the draft restored.
+
 ## Copy rules
 - Indian English, units metric, food names with common Hindi name in brackets when known: "Dal (arhar)".
 - Errors say what to do: "Couldn't save. Check internet and try again."

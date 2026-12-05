@@ -104,3 +104,8 @@ Migration numbers: T-70a (0023), T-71a (0024), T-72a (0025), T-73a (0026); if th
 | T-72b | Progress posts UI: share sheets with preview, Progress feed, likes, comments, report | AI | T-72a, T-67c | TODO |
 | T-73a | Challenges DB: workouts/log-days goals only, weight-loss blocked in DB, join by link/invite, progress from logs, consent v9 | AI | T-70a, T-71a, T-67a | TODO |
 | T-73b | Challenges UI: create, share link, invite, join, progress board, flagged gate | AI | T-73a, T-71b | TODO |
+
+## Rule retrofit: state survives reload (added 2026-12-05)
+| ID | Title | Owner | Depends on | Status |
+|---|---|---|---|---|
+| T-74 | Retrofit ui-ux "State survives reload" to every existing screen: open sheets/dialogs/steps in URL params, form drafts via a shared `useDraft` (sessionStorage), never health data in URLs; reload e2e per screen. Run before T-62a. | AI | url-state (e852b19) | TODO |
