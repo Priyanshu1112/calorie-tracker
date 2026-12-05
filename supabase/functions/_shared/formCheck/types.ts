@@ -33,17 +33,32 @@ export interface CueSpec {
   source: string;
 }
 
+/**
+ * Ratio drive (T-62d, band_pull_apart): distance between the left and right `num` landmarks
+ * divided by the distance between the left and right `den` landmarks. Needs both sides visible.
+ */
+export interface RatioSpec {
+  kind: 'ratio';
+  num: Joint;
+  den: Joint;
+}
+
+export type DriveSpec = AngleSpec | RatioSpec;
+
 export interface Rule {
   tier: Tier;
   view: View | null;
   mode: 'reps' | 'hold' | null;
   /** Angle whose travel counts reps (reps) or that is held (hold). */
-  drive: AngleSpec | null;
-  /** Hysteresis thresholds in degrees; top > bottom. */
+  drive: DriveSpec | null;
+  /** Hysteresis thresholds (degrees, or a plain number for a ratio drive); top > bottom. */
   top: number | null;
   bottom: number | null;
-  /** Front view uses the mean of both sides. */
-  bilateral: 'one_side' | 'both_mean';
+  /**
+   * one_side: the more visible side. both_mean: front view, mean of both sides.
+   * both_min: smallest drive angle of the visible sides (lunge/step-up "front knee" = the more flexed knee).
+   */
+  bilateral: 'one_side' | 'both_mean' | 'both_min';
   cues: CueSpec[];
   /** "counting threshold, not a form standard" */
   countingNote: string;
