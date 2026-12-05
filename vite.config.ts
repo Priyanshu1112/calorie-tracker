@@ -30,15 +30,26 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         // Lazy Sakuga VFX chunks (the toggle is ~357 kB gzip): only Anime-mode users should download them.
         // Lazy ZXing scanner chunk: only people who tap "Scan barcode" download it.
-        globIgnores: ['**/assets/{button,toggle,tabs,toast,progress}-*.js', '**/assets/zxing-*.js'],
+        // MediaPipe WASM + pose model (T-62a) are large and only fetched when form check opens.
+        globIgnores: [
+          '**/assets/{button,toggle,tabs,toast,progress}-*.js',
+          '**/assets/zxing-*.js',
+          'mediapipe/**',
+          '**/assets/mediapipe-*.js',
+        ],
       },
     }),
   ],
   build: {
     rollupOptions: {
       output: {
-        // Gives the lazy barcode decoder a stable chunk name (excluded from the SW precache above).
-        manualChunks: (id) => (id.includes('node_modules/@zxing/') ? 'zxing' : undefined),
+        // Gives the lazy barcode decoder / pose runtime a stable chunk name (excluded from the SW precache above).
+        manualChunks: (id) =>
+          id.includes('node_modules/@zxing/')
+            ? 'zxing'
+            : id.includes('node_modules/@mediapipe/')
+              ? 'mediapipe'
+              : undefined,
       },
     },
   },

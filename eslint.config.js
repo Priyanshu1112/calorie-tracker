@@ -8,6 +8,7 @@ export default tseslint.config(
       'dist',
       'src/types/db.ts',
       'src/vendor/**',
+      'public/mediapipe/**',
       'legacy',
       '.claude/worktrees',
       'fix_db.js',
