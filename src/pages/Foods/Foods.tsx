@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useSakuga } from '../../anime/AnimeContext';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
@@ -11,6 +11,7 @@ import { useSession } from '../../hooks/useSession';
 import { useTarget } from '../../hooks/useTarget';
 import { useUserFoodMutations, useUserFoods } from '../../hooks/useUserFoods';
 import { localToday } from '../../lib/dates';
+import { parseEnumParam, withParam } from '../../lib/urlParams';
 import type { SakugaTabsElement } from '../../vendor/sakuga-vfx/sakuga.d.ts';
 import { CustomFoodForm } from './CustomFoodForm';
 import { RecipeEditor } from './RecipeEditor';
@@ -80,7 +81,10 @@ function FoodsBody({
   const { remove } = useUserFoodMutations();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
-  const [tab, setTab] = useState<FoodsTab>('foods');
+  const [params, setParams] = useSearchParams();
+  const tab = parseEnumParam(params.get('tab'), TABS, 'foods');
+  const setTab = (t: FoodsTab): void =>
+    setParams((p) => withParam(p, 'tab', t, 'foods'));
   const anime = useSakuga();
   // undefined = recipe list; null = new recipe; a recipe = editing it.
   const [recipe, setRecipe] = useState<Recipe | null | undefined>(undefined);

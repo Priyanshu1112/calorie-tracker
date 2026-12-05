@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { parseEnumParam, withParam } from '../../lib/urlParams';
 import { Button } from '../../components/Button';
 import { Disclaimer } from '../../components/Disclaimer';
 import { EmptyState } from '../../components/EmptyState';
@@ -38,12 +40,18 @@ export default function DietsHome() {
   return <Feed />;
 }
 
+const FEED_TABS = ['following', 'all'] as const;
+type FeedTab = (typeof FEED_TABS)[number];
+
 function Feed() {
   const online = useOnline();
   const { session } = useSession();
   const { data: profile } = useProfile(session?.user.id);
   const hideKcal = useHideKcal();
-  const [tab, setTab] = useState<'following' | 'all'>('all');
+  const [params, setParams] = useSearchParams();
+  const tab = parseEnumParam(params.get('tab'), FEED_TABS, 'all');
+  const setTab = (t: FeedTab): void =>
+    setParams((p) => withParam(p, 'tab', t, 'all'));
   const own = TYPES.find((t) => t === profile?.diet_type) ?? null;
   const [type, setType] = useState<DietType | null | undefined>(undefined);
   const dietType = type === undefined ? own : type;
@@ -59,7 +67,7 @@ function Feed() {
         </p>
       )}
       <div role="tablist" aria-label="Diet feed" className="flex gap-2">
-        {(['following', 'all'] as const).map((t) => (
+        {FEED_TABS.map((t) => (
           <button
             key={t}
             type="button"
