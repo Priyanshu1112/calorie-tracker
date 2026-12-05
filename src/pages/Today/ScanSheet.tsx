@@ -143,6 +143,7 @@ export function ScanSheet({
             fat: p.fat_100g,
             carbs: p.carbs_100g,
           }}
+          formId={`custom-food:fix:${p.barcode}`}
           onDone={onDone}
         />
       );
@@ -173,6 +174,7 @@ export function ScanSheet({
       return (
         <CustomFoodForm
           hint={`Barcode ${done.barcode}`}
+          formId={`custom-food:new:${done.barcode}`}
           initial={
             pre
               ? {

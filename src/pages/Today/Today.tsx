@@ -15,8 +15,11 @@ import { useApplyTemplate, useTemplateMutations } from '../../hooks/useTemplates
 import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
 import { useTarget } from '../../hooks/useTarget';
-import { addDays, localToday } from '../../lib/dates';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
+import { addDays, isValidDateString, localToday } from '../../lib/dates';
 import { dayTotals, MEALS, scaleLog } from '../../lib/foodSearch';
+import { parseOptionalEnumParam } from '../../lib/urlParams';
 import type { FoodCandidate, Meal } from '../../lib/foodSearch';
 import { stepperFor } from './FoodQtyForm';
 import type { QtyChoice } from './FoodQtyForm';
@@ -56,10 +59,18 @@ function TodayBody({
 }) {
   const toast = useToast();
   const today = useMemo(() => localToday(timezone), [timezone]);
-  const [date, setDate] = useState(today);
-  const [addMeal, setAddMeal] = useState<Meal | null>(null);
-  const [editing, setEditing] = useState<FoodLog | null>(null);
-  const [editQty, setEditQty] = useState(1);
+  // UI state lives in the URL (ui-ux "State survives reload"): ?date=, ?add=<meal>, ?edit=<log id>.
+  const dialog = useUrlDialog();
+  const rawDate = dialog.params.get('date');
+  const date = rawDate !== null && isValidDateString(rawDate) && rawDate < today ? rawDate : today;
+  const setDate = (f: (d: string) => string) => {
+    const next = f(date);
+    dialog.set({ date: next === today ? null : next });
+  };
+  const addMeal = parseOptionalEnumParam(dialog.params.get('add'), MEALS);
+  const editId = dialog.params.get('edit');
+  // The edited quantity is a food amount (health data): draft in sessionStorage, never the URL.
+  const [editDraft, setEditDraft, clearEditDraft] = useDraft('edit-qty', { id: '', qty: 1 });
   // Counter: each logged food mounts a fresh "LOGGED!" word (it draws only in Anime mode).
   const [loggedCount, setLoggedCount] = useState(0);
 
@@ -70,6 +81,15 @@ function TodayBody({
   const templates = useTemplateMutations();
 
   const rows = useMemo(() => logs.data ?? [], [logs.data]);
+  const editing = editId === null ? null : (rows.find((l) => l.id === editId) ?? null);
+  const editQty = editing && editDraft.id === editing.id ? editDraft.qty : (editing?.qty ?? 1);
+  const setEditQty = (qty: number) => {
+    if (editing) setEditDraft({ id: editing.id, qty });
+  };
+  const closeEdit = () => {
+    clearEditDraft();
+    dialog.close(['edit']);
+  };
   const totals = useMemo(() => dayTotals(rows), [rows]);
   const t = target.data;
   // A hidden target (or any safety flag) means no calorie number is shown or asked for. While the
@@ -181,8 +201,8 @@ function TodayBody({
   };
 
   const startEdit = (log: FoodLog) => {
-    setEditQty(log.qty);
-    setEditing(log);
+    setEditDraft({ id: log.id, qty: log.qty });
+    dialog.open({ edit: log.id });
   };
 
   const saveEdit = () => {
@@ -192,7 +212,7 @@ function TodayBody({
       { id: editing.id, patch: { qty, grams, kcal, protein_g, fat_g, carbs_g } },
       { onError: () => toast.show(SAVE_ERROR, 'error') },
     );
-    setEditing(null);
+    closeEdit();
   };
 
   const lim = editing ? stepperFor(editing.unit) : stepperFor('g');
@@ -261,7 +281,7 @@ function TodayBody({
           hideKcal={hideKcal}
           onQuickAdd={onQuickAdd}
           onSaveTemplate={onSaveTemplate}
-          onAdd={setAddMeal}
+          onAdd={(m) => dialog.open({ add: m })}
           onEdit={startEdit}
           onDelete={(l) =>
             remove.mutate(l.id, {
@@ -281,14 +301,14 @@ function TodayBody({
         userId={userId}
         hideKcal={hideKcal}
         onApplyTemplate={onApplyTemplate}
-        onClose={() => setAddMeal(null)}
+        onClose={() => dialog.close(['add', 'ftab', 'q', 'scan'])}
         onAdd={onAdd}
         onAddOff={onAddOff}
       />
 
       <BottomSheet
         open={editing !== null}
-        onClose={() => setEditing(null)}
+        onClose={closeEdit}
         title={editing ? `Edit ${editing.name_snapshot}` : 'Edit'}
       >
         {editing && (

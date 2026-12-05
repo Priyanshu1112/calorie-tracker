@@ -6,6 +6,8 @@ import { Input } from '../../components/Input';
 import { NumberStepper } from '../../components/NumberStepper';
 import { useToast } from '../../components/Toast';
 import { useRecipeItems, useRecipeMutations } from '../../hooks/useRecipes';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import type { Recipe } from '../../api/recipes';
 import type { FoodCandidate } from '../../lib/foodSearch';
 import {
@@ -93,16 +95,45 @@ function EditorBody({
 }) {
   const toast = useToast();
   const { save } = useRecipeMutations();
-  const [recipeId] = useState(() => recipe?.id ?? crypto.randomUUID());
-  const [foodId] = useState(() => recipe?.user_food_id ?? crypto.randomUUID());
-  const [name, setName] = useState(recipe?.name ?? '');
-  const [servings, setServings] = useState(recipe?.servings ?? 2);
-  const [items, setItems] = useState<DraftItem[]>(initialItems);
-  const [oilAnswered, setOilAnswered] = useState(recipe?.oil_answered ?? false);
-  const [cookedText, setCookedText] = useState(
-    recipe?.cooked_weight_g != null ? String(recipe.cooked_weight_g) : '',
-  );
-  const [sheet, setSheet] = useState<Sheet>(null);
+  // The whole editor is a draft in sessionStorage (ingredient amounts are health data), so a
+  // reload keeps it; cleared on save or Back. New recipes keep their generated ids in the draft.
+  const [initialIds] = useState(() => ({
+    recipeId: recipe?.id ?? crypto.randomUUID(),
+    foodId: recipe?.user_food_id ?? crypto.randomUUID(),
+  }));
+  const [draft, setDraft, clearDraft] = useDraft(`recipe:${recipe?.id ?? 'new'}`, {
+    ...initialIds,
+    name: recipe?.name ?? '',
+    servings: recipe?.servings ?? 2,
+    items: initialItems,
+    oilAnswered: recipe?.oil_answered ?? false,
+    cookedText: recipe?.cooked_weight_g != null ? String(recipe.cooked_weight_g) : '',
+  });
+  const { recipeId, foodId, name, servings, items, oilAnswered, cookedText } = draft;
+  const setName = (v: string) => setDraft((d) => ({ ...d, name: v }));
+  const setServings = (v: number) => setDraft((d) => ({ ...d, servings: v }));
+  const setItems = (f: (prev: DraftItem[]) => DraftItem[]) =>
+    setDraft((d) => ({ ...d, items: f(d.items) }));
+  const setOilAnswered = (v: boolean) => setDraft((d) => ({ ...d, oilAnswered: v }));
+  const setCookedText = (v: string) => setDraft((d) => ({ ...d, cookedText: v }));
+  const cancel = () => {
+    clearDraft();
+    onClose();
+  };
+
+  // Open sheet in the URL: ?rsheet=ingredient | oil | edit:<item id>.
+  const url = useUrlDialog();
+  const rsheet = url.params.get('rsheet');
+  const sheet: Sheet =
+    rsheet === 'ingredient' || rsheet === 'oil'
+      ? { kind: rsheet }
+      : rsheet?.startsWith('edit:')
+        ? { kind: 'edit', id: rsheet.slice(5) }
+        : null;
+  const setSheet = (next: Sheet) =>
+    next === null
+      ? url.close(['rsheet', 'ftab', 'q'])
+      : url.open({ rsheet: next.kind === 'edit' ? `edit:${next.id}` : next.kind });
 
   const cooked = parseCookedWeight(cookedText);
   const oil = hasOilItem(items);
@@ -155,6 +186,7 @@ function EditorBody({
       {
         onSuccess: () => {
           toast.show('Recipe saved', 'success');
+          clearDraft();
           onClose();
         },
         onError: () => toast.show("Couldn't save. Check internet and try again.", 'error'),
@@ -165,7 +197,7 @@ function EditorBody({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <Button variant="ghost" aria-label="Back to recipes" onClick={onClose}>
+        <Button variant="ghost" aria-label="Back to recipes" onClick={cancel}>
           ←
         </Button>
         <h1 className="text-xl">{recipe ? 'Edit recipe' : 'New recipe'}</h1>
