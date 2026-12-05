@@ -4,7 +4,8 @@ import { useToast } from '../../components/Toast';
 import { postedDietErrorText } from '../../api/postedDiets';
 import { usePostedDietComments, usePostedDietMutations } from '../../hooks/usePostedDiets';
 import { COMMENT_MAX } from '../../lib/community';
-import { ReportSheet } from '../Community/ReportSheet';
+import { useDraft } from '../../hooks/useDraft';
+import { ReportSheet, useReportParam } from '../Community/ReportSheet';
 import type { ReportTarget } from '../Community/ReportSheet';
 
 const PAGE = 20;
@@ -22,10 +23,13 @@ export function DietComments({ dietId, canComment }: { dietId: string; canCommen
   const toast = useToast();
   const comments = usePostedDietComments(dietId, true);
   const { comment, removeComment } = usePostedDietMutations();
-  const [body, setBody] = useState('');
+  // Unsent comment is a session draft so a reload keeps it; cleared once posted.
+  const [body, setBody, clearBody] = useDraft(`diet-comment:${dietId}`, '');
   const [error, setError] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
-  const [reporting, setReporting] = useState<ReportTarget | null>(null);
+  const report = useReportParam(['dietcomment']);
+  const reporting = report.target;
+  const setReporting = (t: ReportTarget | null) => (t ? report.open(t) : report.close());
   const all = comments.data ?? [];
   const rows = all.slice(0, shown);
   const trimmed = body.trim();
@@ -44,7 +48,7 @@ export function DietComments({ dietId, canComment }: { dietId: string; canCommen
               { id: dietId, body: trimmed },
               {
                 onSuccess: () => {
-                  setBody('');
+                  clearBody();
                   toast.show('Comment posted', 'success');
                 },
                 onError: (err) => setError(postedDietErrorText(err)),
