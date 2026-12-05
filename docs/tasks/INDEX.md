@@ -72,7 +72,7 @@ Migration numbers assume merge order T-60 (0017), T-61b (0018) (T-63 dropped); i
 | T-61a | Logic: deterministic meal plan generator, swaps, grocery list (pure, _shared) | AI | T-18, T-31 | DONE (merge 240e38f) |
 | T-61b | Meal plan screen: 7-day plan, swaps, grocery list, log from plan; meal_plans tables; disabled for flagged/hidden targets | AI | T-61a, T-32 | DONE (cb995d2: 7-day meal plan, swaps, grocery list, log from plan; flagged/hidden target disabled; useExercises persist fix) |
 | T-62a | Form check engine: MediaPipe Pose self-hosted (allowlist tasks-vision 1.3.0) + generic data-driven rules engine (tiers A/B/C, reps + hold) | AI | T-54 | DONE 56fc26f (engine + self-hosted Pose; hip strictly below knee) |
-| T-62d | Form check rule table: all 63 exercises (A 7 / B 41 / C 15), data only, completeness tests | AI | T-62a | REVIEW |
+| T-62d | Form check rule table: all 63 exercises (A 7 / B 41 / C 15), data only, completeness tests | AI | T-62a | DONE (664744b) |
 | T-62b | Live camera form check screen (lazy, opt-in, tier-honest links, no frames uploaded, prefill only) | AI | T-62d | TODO |
 | T-62c | Form check from a recorded video, on-device only (object URL, 200 MB / 3 min, 15 fps sampling, network test) | AI | T-62b | TODO |
 | T-63 | Strava sync: activity:read, Vault tokens, 7-day cache + purge, deauth webhook, kcal info only (Author: register app, secrets, capacity request) | AI + Author | T-54, T-22, T-26 | DROPPED — Author decision 2026-12-04 ("leave this") |
