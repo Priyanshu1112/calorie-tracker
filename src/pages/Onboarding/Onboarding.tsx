@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { upsertProfile } from '../../api/profiles';
 import { computeTarget } from '../../api/functions';
@@ -8,7 +8,9 @@ import { upsertWeight } from '../../api/weights';
 import { Button } from '../../components/Button';
 import { Disclaimer } from '../../components/Disclaimer';
 import { useToast } from '../../components/Toast';
+import { useDraft } from '../../hooks/useDraft';
 import { useSession } from '../../hooks/useSession';
+import { withParam } from '../../lib/urlParams';
 import { ageOn, isValidDateString, localToday } from '../../lib/dates';
 import { UNDER_18_MESSAGE, validateOnboarding } from '../../lib/safety';
 import { canonicalTimezone } from '../../lib/timezone';
@@ -128,6 +130,25 @@ function initialForm(): OnboardingForm {
   };
 }
 
+/**
+ * Step from ?step=, validated: never past a step whose inputs are missing or invalid (a reload or
+ * an edited URL can't skip consent or validation). The result step needs the computed target.
+ */
+export function restoredStep(
+  raw: string | null,
+  form: OnboardingForm,
+  consent: ConsentState,
+  today: string,
+  hasTarget: boolean,
+): number {
+  const n = raw !== null && /^[0-5]$/.test(raw) ? Number(raw) : 0;
+  if (n === 5 && hasTarget) return 5;
+  if (n >= 1 && !consent.agreed) return 0;
+  if (n >= 2 && Object.keys(validateBasics(form, today)).length > 0) return 1;
+  if (n >= 3 && Object.keys(validateGoal(form, today)).length > 0) return 2;
+  return Math.min(n, 4);
+}
+
 function isUnder18Error(error: { message?: string } | null): boolean {
   return Boolean(error?.message?.includes('AGE_UNDER_18'));
 }
@@ -137,15 +158,24 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { session } = useSession();
-  const [step, setStep] = useState(0);
-  const [form, setForm] = useState<OnboardingForm>(initialForm);
+  // The form (health data) is a sessionStorage draft; only the step number is in the URL (?step=).
+  const [form, setForm, clearForm] = useDraft<OnboardingForm>('onboarding', initialForm());
+  const [consent, setConsent, clearConsent] = useDraft<ConsentState>('onboarding-consent', {
+    agreed: false,
+    reminders: false,
+  });
+  const [params, setParams] = useSearchParams();
+  const [target, setTarget] = useState<Target | null>(null);
+  const today = validTimezone(form.timezone) ? localToday(form.timezone) : localToday('UTC');
+  const step = restoredStep(params.get('step'), form, consent, today, target !== null);
+  const setStep = (next: number | ((s: number) => number)) => {
+    const n = typeof next === 'function' ? next(step) : next;
+    setParams((p) => withParam(p, 'step', String(n), '0'), { replace: true });
+  };
   const [errors, setErrors] = useState<FormErrors>({});
   const [saving, setSaving] = useState(false);
   const [blocked, setBlocked] = useState(false);
-  const [target, setTarget] = useState<Target | null>(null);
-  const [consent, setConsent] = useState<ConsentState>({ agreed: false, reminders: false });
 
-  const today = validTimezone(form.timezone) ? localToday(form.timezone) : localToday('UTC');
   const update = (patch: Partial<OnboardingForm>) => setForm((f) => ({ ...f, ...patch }));
 
   function back() {
@@ -204,6 +234,8 @@ export default function Onboarding() {
         return;
       }
       setTarget(res.data.target);
+      clearForm();
+      clearConsent();
       setStep(5);
     } finally {
       setSaving(false);
