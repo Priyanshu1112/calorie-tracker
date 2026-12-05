@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { computeTarget } from '../../api/functions';
 import { upsertProfile } from '../../api/profiles';
@@ -71,7 +72,11 @@ function Editor({
 }) {
   const toast = useToast();
   const queryClient = useQueryClient();
-  const [form, setForm] = useState<OnboardingForm>(() => profileToForm(profile, weightKg));
+  // Unsaved edits are a session draft (health data never in the URL); cleared after saving.
+  const [form, setForm, clearForm] = useDraft<OnboardingForm>(
+    'profile-form',
+    profileToForm(profile, weightKg),
+  );
   const [errors, setErrors] = useState<FormErrors>({});
   const [saving, setSaving] = useState(false);
   const update = (patch: Partial<OnboardingForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -114,6 +119,7 @@ function Editor({
       } else {
         toast.show('Saved. Your targets are updated.', 'success');
       }
+      clearForm();
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['profile', userId] }),
         queryClient.invalidateQueries({ queryKey: ['target', userId] }),
