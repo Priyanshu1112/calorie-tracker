@@ -3,6 +3,7 @@ import { Card } from '../../components/Card';
 import { EmptyState } from '../../components/EmptyState';
 import { useProfileCounts, useProfileDishes, useSocialProfile } from '../../hooks/useSocial';
 import { useSession } from '../../hooks/useSession';
+import { DietsSection } from '../Diets/ProfileDiets';
 import { FollowButton } from './FollowButton';
 import { RoleBadge } from './RoleBadge';
 
@@ -57,6 +58,7 @@ export default function Profile() {
       ) : (
         <FollowButton userId={id} name={visible.display_name} />
       )}
+      <DietsSection name={visible.display_name} role={visible.role} />
       <Card className="flex flex-col gap-2" role="region" aria-label="Shared recipes">
         <h2 className="text-xl font-semibold">Shared recipes</h2>
         {dishes.data && dishes.data.length === 0 && (

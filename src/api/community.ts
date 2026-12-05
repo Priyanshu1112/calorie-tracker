@@ -99,8 +99,17 @@ export async function useDish(dishId: string) {
   return supabase.rpc('use_dish', { p_id: dishId });
 }
 
+/**
+ * The caller's own row. Filtered by user id: since T-67a every public profile is readable, so an
+ * unfiltered read returns somebody else's profile (or fails when there are several).
+ */
 export async function getMyPublicProfile() {
-  return supabase.from('public_profiles').select('*').maybeSingle<PublicProfile>();
+  const { data: auth } = await supabase.auth.getSession();
+  return supabase
+    .from('public_profiles')
+    .select('*')
+    .eq('user_id', auth.session?.user.id ?? '')
+    .maybeSingle<PublicProfile>();
 }
 
 export const COMMENTS_PAGE_SIZE = 20;

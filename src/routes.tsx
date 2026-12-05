@@ -10,6 +10,8 @@ import { useSession } from './hooks/useSession';
 import AuthCallback from './pages/AuthCallback';
 import Login from './pages/Login/Login';
 import CommunityDish from './pages/Community/CommunityDish';
+import DietPage from './pages/Diets/DietPage';
+import DietsHome from './pages/Diets/DietsHome';
 import PeopleSearch from './pages/Social/PeopleSearch';
 import Profile from './pages/Social/Profile';
 import ProfileEdit from './pages/Social/ProfileEdit';
@@ -148,6 +150,8 @@ export function AppRoutes() {
             <Route path="/today" element={<Today />} />
             <Route path="/foods" element={<Foods />} />
             <Route path="/community/:id" element={<CommunityDish />} />
+            <Route path="/diets" element={<DietsHome />} />
+            <Route path="/diets/:id" element={<DietPage />} />
             <Route path="/people" element={<PeopleSearch />} />
             <Route path="/u/:id" element={<Profile />} />
             <Route path="/plan" element={<Plan />} />

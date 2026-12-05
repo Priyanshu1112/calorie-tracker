@@ -12,6 +12,7 @@ import type { RowItem } from '../../lib/planBuild';
 import { mealShares, swapOptions } from '../../lib/mealPlan';
 import type { Meal } from '../../lib/mealPlan';
 import { DOCTOR_MESSAGE, HELPLINE_MESSAGE } from '../../lib/safety';
+import { PublishThisPlan } from '../Diets/PublishDietSheet';
 import { PlanDay } from './PlanDay';
 import { SwapSheet } from './SwapSheet';
 
@@ -134,6 +135,12 @@ function ReadyPlan({
             Make this week's plan
           </Button>
         )}
+        <Link
+          to="/diets"
+          className="flex min-h-[44px] items-center justify-center rounded-card border border-muted/40 bg-surface px-4 dark:bg-surface-dark"
+        >
+          Browse posted diets
+        </Link>
       </>
     );
   }
@@ -178,6 +185,13 @@ function ReadyPlan({
       >
         Grocery list
       </Link>
+      <Link
+        to="/diets"
+        className="flex min-h-[44px] items-center justify-center rounded-card border border-muted/40 bg-surface px-4 dark:bg-surface-dark"
+      >
+        Browse posted diets
+      </Link>
+      <PublishThisPlan rows={stored.items} defaultDiet={state.diet} />
       <Button
         variant="secondary"
         needsInternet
