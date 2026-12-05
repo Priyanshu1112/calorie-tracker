@@ -1,39 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
 import type { ChartData } from '../../hooks/useWeights';
 
 const PRIMARY = '#22C55E';
 
-function prefersDark(): boolean {
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  } catch {
-    return false;
-  }
-}
+// The app is dark-only (html.dark), so the chart always uses the dark palette.
+const INK = '#8B98A5';
+const GRID = '#243040';
 
 export function WeightChart({ data }: { data: ChartData }) {
   const box = useRef<HTMLDivElement>(null);
-  const [dark, setDark] = useState(prefersDark);
-
-  useEffect(() => {
-    let mq: MediaQueryList;
-    try {
-      mq = window.matchMedia('(prefers-color-scheme: dark)');
-    } catch {
-      return;
-    }
-    const on = () => setDark(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ink = dark ? '#8B98A5' : '#5B6774';
-    const grid = dark ? '#243040' : '#E3E8ED';
+    const ink = INK;
+    const grid = GRID;
     const plot = new uPlot(
       {
         width: Math.max(el.clientWidth, 200),
@@ -71,7 +53,7 @@ export function WeightChart({ data }: { data: ChartData }) {
       ro.disconnect();
       plot.destroy();
     };
-  }, [data, dark]);
+  }, [data]);
 
   return (
     <div>

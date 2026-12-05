@@ -1,10 +1,11 @@
 import type { Config } from 'tailwindcss';
 
-// Design tokens from the ui-ux skill. Light values are the default; dark values use `dark:` classes
-// (e.g. `bg-bg dark:bg-bg-dark`).
+// Design tokens from the ui-ux skill. The app is dark-only: index.html puts class="dark" on <html>,
+// so `dark:` values (e.g. `bg-bg dark:bg-bg-dark`) always apply whatever the OS/browser theme.
+// ('media' mixed light page canvas with dark controls on some browsers — unreadable labels.)
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'media',
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
