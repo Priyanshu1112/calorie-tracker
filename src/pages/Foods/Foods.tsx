@@ -165,7 +165,7 @@ function FoodsBody({
         />
       )}
 
-      {tab === 'foods' && <TemplatesList onOpen={(id, name) => setEditing({ id, name })} />}
+      {tab === 'foods' && <TemplatesList onOpen={(id) => setEditing({ id })} />}
 
       {tab === 'foods' && (
         <Card aria-label="My foods" role="region" className="flex flex-col gap-2">

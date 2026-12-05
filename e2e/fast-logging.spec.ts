@@ -182,9 +182,12 @@ test('fast logging: template, copy yesterday, recent, favourites, quick add, cus
     await expect(
       page.getByRole('list', { name: 'Favourite foods' }).getByText(new RegExp(`Roti ${tag}`)),
     ).toBeVisible();
+    // T-74: the sheet and its tab stay open across the reload (state lives in the URL).
     await page.reload();
-    await page.getByRole('button', { name: '+ Add to Snacks' }).click();
-    await page.getByRole('tab', { name: 'Favourites' }).click();
+    await expect(page.getByRole('tab', { name: 'Favourites' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     await expect(
       page.getByRole('list', { name: 'Favourite foods' }).getByText(new RegExp(`Roti ${tag}`)),
     ).toBeVisible();

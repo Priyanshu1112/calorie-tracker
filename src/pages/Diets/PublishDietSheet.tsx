@@ -100,8 +100,8 @@ export function PublishDietSheet({
               onSuccess: (id) => {
                 toast.show('Plan published', 'success');
                 clearDraft();
-                onClose();
-                navigate(`/diets/${id}`);
+                // Replace the open-sheet history entry: going back (onClose) would race this push.
+                void navigate(`/diets/${id}`, { replace: true });
               },
               onError: (err) =>
                 setError({

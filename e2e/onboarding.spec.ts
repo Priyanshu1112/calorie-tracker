@@ -20,7 +20,7 @@ async function signUp(page: Page): Promise<string> {
   const { data, error } = await adminClient().auth.admin.createUser({ email, email_confirm: true });
   if (error) throw error;
   await page.goto(await loginLink(email, callbackUrl()));
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/\/onboarding(\?step=\d)?$/);
   return data.user.id;
 }
 
@@ -78,7 +78,7 @@ test.describe('onboarding', () => {
       await expect(page.getByText('This app is for people aged 18 and over.')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0);
       await shot(page, { path: `${SHOT}-under18-360-light.png`, fullPage: true });
-      await expect(page).toHaveURL(/\/onboarding$/);
+      await expect(page).toHaveURL(/\/onboarding(\?step=\d)?$/);
     } finally {
       await adminClient().auth.admin.deleteUser(userId);
     }
