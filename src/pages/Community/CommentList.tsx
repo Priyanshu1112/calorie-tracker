@@ -4,7 +4,8 @@ import { useToast } from '../../components/Toast';
 import { communityErrorCode } from '../../api/community';
 import { useCommunityComments, useCommunityMutations } from '../../hooks/useCommunityDish';
 import { COMMENT_MAX, communityMessage } from '../../lib/community';
-import { ReportSheet } from './ReportSheet';
+import { useDraft } from '../../hooks/useDraft';
+import { ReportSheet, useReportParam } from './ReportSheet';
 import type { ReportTarget } from './ReportSheet';
 
 function formatDate(iso: string): string {
@@ -20,9 +21,12 @@ export function CommentList({ dishId, canComment }: { dishId: string; canComment
   const toast = useToast();
   const comments = useCommunityComments(dishId);
   const { comment, removeComment } = useCommunityMutations();
-  const [body, setBody] = useState('');
+  // Unsent comment is a session draft so a reload keeps it; cleared once posted.
+  const [body, setBody, clearBody] = useDraft(`comment:${dishId}`, '');
   const [error, setError] = useState<string | null>(null);
-  const [reporting, setReporting] = useState<ReportTarget | null>(null);
+  const report = useReportParam(['comment']);
+  const reporting = report.target;
+  const setReporting = (t: ReportTarget | null) => (t ? report.open(t) : report.close());
   const rows = comments.data?.pages.flat() ?? [];
   const trimmed = body.trim();
 
@@ -40,7 +44,7 @@ export function CommentList({ dishId, canComment }: { dishId: string; canComment
               { dishId, body: trimmed },
               {
                 onSuccess: () => {
-                  setBody('');
+                  clearBody();
                   toast.show('Comment posted', 'success');
                 },
                 onError: (err) =>

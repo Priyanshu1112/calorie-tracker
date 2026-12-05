@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDraft } from '../../hooks/useDraft';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { computeTarget } from '../../api/functions';
 import type { Profile } from '../../api/profiles';
@@ -55,7 +56,8 @@ export default function TargetsForm({ profile, userId }: { profile: Profile; use
   const toast = useToast();
   const queryClient = useQueryClient();
   const flagged = profile.safety_flags.length > 0;
-  const [text, setText] = useState('');
+  // Typed kcal override is a session draft (never in the URL); cleared once applied.
+  const [text, setText, clearText] = useDraft('targets-kcal', '');
   const [error, setError] = useState<string | undefined>();
   const [saving, setSaving] = useState(false);
   const [clamp, setClamp] = useState<string | null>(null);
@@ -92,7 +94,7 @@ export default function TargetsForm({ profile, userId }: { profile: Profile; use
       await queryClient.invalidateQueries({ queryKey: ['target', userId] });
       const kcal = res.data.target.kcal;
       if (kcal !== null) setClamp(clampMessage(kcal, res.data.clampedBy));
-      setText('');
+      clearText();
     } finally {
       setSaving(false);
     }

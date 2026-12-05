@@ -22,7 +22,7 @@ import {
 } from '../../lib/community';
 import type { DishNutrition } from '../../lib/community';
 import { CommentList } from './CommentList';
-import { ReportSheet } from './ReportSheet';
+import { ReportSheet, useReportParam } from './ReportSheet';
 
 function NutritionRow({
   title,
@@ -94,7 +94,9 @@ export default function CommunityDish() {
   const dish = useCommunityDish(id);
   const items = useCommunityItems(id);
   const { copy } = useCommunityMutations();
-  const [reporting, setReporting] = useState(false);
+  const report = useReportParam(['dish']);
+  const reporting = report.target !== null;
+  const setReporting = (on: boolean) => (on ? report.open({ dishId: id }) : report.close());
 
   if (dish.isPending) return <p className="p-4">Loading…</p>;
   if (dish.isError) {

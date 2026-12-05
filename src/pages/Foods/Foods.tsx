@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useSakuga } from '../../anime/AnimeContext';
 import { BottomSheet } from '../../components/BottomSheet';
@@ -10,10 +10,13 @@ import { useProfile } from '../../hooks/useProfile';
 import { useSession } from '../../hooks/useSession';
 import { useTarget } from '../../hooks/useTarget';
 import { useUserFoodMutations, useUserFoods } from '../../hooks/useUserFoods';
+import { useRecipes } from '../../hooks/useRecipes';
+import { useTemplates } from '../../hooks/useTemplates';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { localToday } from '../../lib/dates';
 import { parseEnumParam, withParam } from '../../lib/urlParams';
 import type { SakugaTabsElement } from '../../vendor/sakuga-vfx/sakuga.d.ts';
-import { CustomFoodForm } from './CustomFoodForm';
+import { clearCustomFoodDraft, CustomFoodForm } from './CustomFoodForm';
 import { RecipeEditor } from './RecipeEditor';
 import { RecipesList } from './RecipesList';
 import { TemplateEditor } from './TemplateEditor';
@@ -79,15 +82,39 @@ function FoodsBody({
   const hideKcal = flagged || target.data === undefined || target.data?.hidden === true;
   const foods = useUserFoods();
   const { remove } = useUserFoodMutations();
-  const [creating, setCreating] = useState(false);
-  const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
+  // Open sheet (?sheet=custom-food), template (?template=<id>) and recipe (?recipe=new|<id>)
+  // are kept in the URL so a reload reopens them.
+  const dialog = useUrlDialog();
+  const creating = dialog.params.get('sheet') === 'custom-food';
+  const setCreating = (on: boolean) =>
+    on ? dialog.open({ sheet: 'custom-food' }) : dialog.close(['sheet']);
+  const templates = useTemplates();
+  const templateParam = dialog.params.get('template');
+  const editingTemplate = (templates.data ?? []).find((t) => t.id === templateParam);
+  const editing = editingTemplate ? { id: editingTemplate.id, name: editingTemplate.name } : null;
+  const setEditing = (t: { id: string } | null) =>
+    t ? dialog.open({ template: t.id }) : dialog.close(['template', 'tsheet', 'ftab', 'q']);
+  const recipes = useRecipes();
+  const recipeParam = dialog.params.get('recipe');
   const [params, setParams] = useSearchParams();
   const tab = parseEnumParam(params.get('tab'), TABS, 'foods');
-  const setTab = (t: FoodsTab): void =>
-    setParams((p) => withParam(p, 'tab', t, 'foods'));
+  const setTab = (t: FoodsTab): void => setParams((p) => withParam(p, 'tab', t, 'foods'));
   const anime = useSakuga();
   // undefined = recipe list; null = new recipe; a recipe = editing it.
-  const [recipe, setRecipe] = useState<Recipe | null | undefined>(undefined);
+  const recipe: Recipe | null | undefined =
+    recipeParam === 'new'
+      ? null
+      : recipeParam === null
+        ? undefined
+        : (recipes.data ?? []).find((r) => r.id === recipeParam);
+  const setRecipe = (r: Recipe | null | undefined) =>
+    r === undefined
+      ? dialog.close(['recipe', 'rsheet', 'ftab', 'q'])
+      : dialog.open({ recipe: r === null ? 'new' : r.id });
+
+  if (recipeParam !== null && recipeParam !== 'new' && recipe === undefined && recipes.isPending) {
+    return <p aria-live="polite">Loading…</p>;
+  }
 
   if (recipe !== undefined) {
     return (
@@ -138,7 +165,7 @@ function FoodsBody({
         />
       )}
 
-      {tab === 'foods' && <TemplatesList onOpen={(id, name) => setEditing({ id, name })} />}
+      {tab === 'foods' && <TemplatesList onOpen={(id) => setEditing({ id })} />}
 
       {tab === 'foods' && (
         <Card aria-label="My foods" role="region" className="flex flex-col gap-2">
@@ -188,7 +215,14 @@ function FoodsBody({
         </Card>
       )}
 
-      <BottomSheet open={creating} onClose={() => setCreating(false)} title="Add custom food">
+      <BottomSheet
+        open={creating}
+        onClose={() => {
+          clearCustomFoodDraft('/foods');
+          setCreating(false);
+        }}
+        title="Add custom food"
+      >
         <CustomFoodForm onDone={() => setCreating(false)} />
       </BottomSheet>
 

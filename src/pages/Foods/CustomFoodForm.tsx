@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { draftKey, removeDraft, useDraft } from '../../hooks/useDraft';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Select } from '../../components/Select';
@@ -32,13 +33,23 @@ export interface CustomFoodInitial {
   carbs: number;
 }
 
+const CUSTOM_FOOD_FORM = 'custom-food';
+
+/** Drop the custom-food draft of a route (the sheet was cancelled). */
+export function clearCustomFoodDraft(path: string): void {
+  removeDraft(draftKey(path, CUSTOM_FOOD_FORM));
+}
+
 const round1 = (n: number) => String(Math.round(n * 10) / 10);
 
 export function CustomFoodForm({
   onDone,
   initial,
   hint,
+  formId = CUSTOM_FOOD_FORM,
 }: {
+  /** Draft id; a scanned product passes its own so drafts of different barcodes stay apart. */
+  formId?: string;
   onDone: () => void;
   /** Pre-filled values (scanned product the user wants to correct). */
   initial?: CustomFoodInitial;
@@ -47,12 +58,28 @@ export function CustomFoodForm({
 }) {
   const toast = useToast();
   const { add } = useUserFoodMutations();
-  const [name, setName] = useState(initial?.name ?? '');
-  const [kcal, setKcal] = useState(initial ? round1(initial.kcal) : '');
-  const [protein, setProtein] = useState(initial ? round1(initial.protein) : '');
-  const [fat, setFat] = useState(initial ? round1(initial.fat) : '');
-  const [carbs, setCarbs] = useState(initial ? round1(initial.carbs) : '');
-  const [portions, setPortions] = useState<PortionRow[]>([]);
+  // Draft in sessionStorage so a reload keeps what was typed (cleared on save; the caller
+  // clears it on cancel with clearCustomFoodDraft).
+  const [draft, setDraft, clearDraft] = useDraft(formId, {
+    name: initial?.name ?? '',
+    kcal: initial ? round1(initial.kcal) : '',
+    protein: initial ? round1(initial.protein) : '',
+    fat: initial ? round1(initial.fat) : '',
+    carbs: initial ? round1(initial.carbs) : '',
+    portions: [] as PortionRow[],
+  });
+  const { name, kcal, protein, fat, carbs, portions } = draft;
+  const field =
+    <K extends keyof typeof draft>(k: K) =>
+    (v: (typeof draft)[K]) =>
+      setDraft((d) => ({ ...d, [k]: v }));
+  const setName = field('name');
+  const setKcal = field('kcal');
+  const setProtein = field('protein');
+  const setFat = field('fat');
+  const setCarbs = field('carbs');
+  const setPortions = (f: PortionRow[] | ((p: PortionRow[]) => PortionRow[])) =>
+    setDraft((d) => ({ ...d, portions: typeof f === 'function' ? f(d.portions) : f }));
   const [submitted, setSubmitted] = useState(false);
 
   const parsedPortions: Portion[] = [];
@@ -94,6 +121,7 @@ export function CustomFoodForm({
       {
         onSuccess: () => {
           toast.show('Food saved.', 'success');
+          clearDraft();
           onDone();
         },
         onError: (e) =>

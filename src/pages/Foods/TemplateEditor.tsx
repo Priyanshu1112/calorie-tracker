@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import { BottomSheet } from '../../components/BottomSheet';
 import { Button } from '../../components/Button';
 import { useToast } from '../../components/Toast';
 import { useTemplateItems, useTemplateMutations } from '../../hooks/useTemplates';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { FoodPicker } from '../Today/AddFoodSheet';
 
 /** Edit one template: remove items or add foods (search, recent, favourites). */
@@ -24,11 +24,14 @@ export function TemplateEditor({
   const toast = useToast();
   const items = useTemplateItems(templateId);
   const { addItem, removeItem } = useTemplateMutations();
-  const [adding, setAdding] = useState(false);
+  // ?tsheet=add keeps the food picker open across a reload.
+  const url = useUrlDialog();
+  const adding = url.params.get('tsheet') === 'add';
+  const setAdding = (on: boolean) =>
+    on ? url.open({ tsheet: 'add' }) : url.close(['tsheet', 'ftab', 'q']);
   const fail = () => toast.show("Couldn't save. Check internet and try again.", 'error');
 
   const close = () => {
-    setAdding(false);
     onClose();
   };
 

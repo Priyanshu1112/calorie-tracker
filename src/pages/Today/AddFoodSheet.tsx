@@ -9,6 +9,8 @@ import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { useAllTemplateItems, useTemplates } from '../../hooks/useTemplates';
 import { useFavouriteFoods, useFavourites } from '../../hooks/useFavourites';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
+import { parseEnumParam } from '../../lib/urlParams';
 import { useFoodSearch, useDebounced, SEARCH_DEBOUNCE_MS } from '../../hooks/useFoodSearch';
 import { useRecentFoods } from '../../hooks/useRecentFoods';
 import { useCommunityMutations, useCommunitySearch } from '../../hooks/useCommunityDish';
@@ -25,7 +27,8 @@ import { ScanSheet } from './ScanSheet';
 
 const SEARCH_ID = 'add-food-search';
 
-type Tab = 'search' | 'recent' | 'favourites' | 'templates';
+const TABS = ['search', 'recent', 'favourites', 'templates'] as const;
+type Tab = (typeof TABS)[number];
 const TAB_LABEL: Record<Tab, string> = {
   search: 'Search',
   recent: 'Recent',
@@ -54,10 +57,12 @@ export function AddFoodSheet({
   /** Applies a template to this meal (one batch insert). */
   onApplyTemplate: (meal: Meal, templateId: string) => void;
 }) {
-  const [scanning, setScanning] = useState(false);
+  // ?scan=1 keeps the scanner open across a reload (frames still never leave the device).
+  const url = useUrlDialog();
+  const scanning = url.params.get('scan') === '1';
+  const setScanning = (on: boolean) => url.set({ scan: on ? '1' : null });
   // Leaving the sheet always ends scanning (the camera is stopped by ScanSheet's cleanup).
   const close = () => {
-    setScanning(false);
     onClose();
   };
   return (
@@ -195,8 +200,15 @@ export function FoodPicker({
   /** Shows a "Scan barcode" button on the Search tab. */
   onScan?: () => void;
 }) {
-  const [tab, setTab] = useState<Tab>('search');
-  const [text, setText] = useState(initialQuery);
+  // Tab (?ftab=) and search text (?q=, not personal) are kept in the URL so a reload restores them.
+  const url = useUrlDialog();
+  const tab = parseEnumParam(url.params.get('ftab'), TABS, 'search');
+  const setTab = (t: Tab) => url.set({ ftab: t === 'search' ? null : t });
+  const [text, setTextState] = useState(() => url.params.get('q') ?? initialQuery);
+  const setText = (q: string) => {
+    setTextState(q);
+    url.set({ q });
+  };
   const [picked, setPicked] = useState<{
     food: FoodCandidate;
     initial?: { qty: number; unit: string };

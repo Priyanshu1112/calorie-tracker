@@ -6,6 +6,8 @@ import { Disclaimer } from '../../components/Disclaimer';
 import { EmptyState } from '../../components/EmptyState';
 import { Input } from '../../components/Input';
 import { useOnline } from '../../hooks/useOnline';
+import { useDraft } from '../../hooks/useDraft';
+import { useUrlDialog } from '../../hooks/useUrlDialog';
 import { useToast } from '../../components/Toast';
 import type { ChartData } from '../../hooks/useWeights';
 import {
@@ -38,8 +40,11 @@ export default function Weight() {
   }, [profile]);
   const weights = useWeights(today);
   const save = useSaveWeight();
-  const [days, setDays] = useState<30 | 90>(30);
-  const [text, setText] = useState('');
+  // Chart range in the URL (?range=90); the typed weight is a session draft, never in the URL.
+  const url = useUrlDialog();
+  const days: 30 | 90 = url.params.get('range') === '90' ? 90 : 30;
+  const setDays = (d: 30 | 90) => url.set({ range: d === 90 ? '90' : null });
+  const [text, setText, clearText] = useDraft('weight', '');
   const [error, setError] = useState<string>();
 
   const rows = weights.data;
@@ -60,7 +65,7 @@ export default function Weight() {
     save.mutate(
       { date: today, kg },
       {
-        onSuccess: () => setText(''),
+        onSuccess: () => clearText(),
         onError: () => toast.show("Couldn't save. Check internet and try again.", 'error'),
       },
     );

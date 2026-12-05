@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveRecipeInput } from '../../../api/recipes';
 import { ToastProvider } from '../../../components/Toast';
@@ -76,15 +77,17 @@ function renderEditor(hideKcal = false, onClose = vi.fn()) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
-      <ToastProvider>
-        <RecipeEditor
-          recipe={null}
-          dietType="veg"
-          userId="u1"
-          hideKcal={hideKcal}
-          onClose={onClose}
-        />
-      </ToastProvider>
+      <MemoryRouter>
+        <ToastProvider>
+          <RecipeEditor
+            recipe={null}
+            dietType="veg"
+            userId="u1"
+            hideKcal={hideKcal}
+            onClose={onClose}
+          />
+        </ToastProvider>
+      </MemoryRouter>
     </QueryClientProvider>,
   );
   return onClose;
@@ -98,6 +101,7 @@ async function addPotato(user: ReturnType<typeof userEvent.setup>) {
 }
 
 beforeEach(() => {
+  window.sessionStorage.clear();
   api.saveRecipe.mockReset();
   api.saveRecipe.mockResolvedValue({ error: null });
 });

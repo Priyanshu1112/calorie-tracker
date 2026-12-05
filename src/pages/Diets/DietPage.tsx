@@ -26,7 +26,7 @@ import { localToday, weekStartMonday } from '../../lib/dates';
 import { MEALS, MEAL_LABEL } from '../../lib/foodSearch';
 import { OUT_OF_RANGE_REASONS } from '../../api/postedDiets';
 import { POSTED_DIET_NO_TARGETS, POSTED_DIET_OUT_OF_RANGE } from '../../lib/postedDietFit';
-import { ReportSheet } from '../Community/ReportSheet';
+import { ReportSheet, useReportParam } from '../Community/ReportSheet';
 import { RoleBadge } from '../Social/RoleBadge';
 import { DIET_TYPE_LABEL } from './DietCard';
 import { DietComments } from './DietComments';
@@ -137,7 +137,9 @@ function DietBody({ diet }: { diet: PostedDiet }) {
   const weekStart = weekStartMonday(localToday(timezone));
   const stored = useStoredPlan(session?.user.id ?? '', weekStart, Boolean(session));
   const [day, setDay] = useState(0);
-  const [reporting, setReporting] = useState(false);
+  const report = useReportParam(['diet']);
+  const reporting = report.target !== null;
+  const setReporting = (on: boolean) => (on ? report.open({ dietId: diet.id }) : report.close());
   const [confirming, setConfirming] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 

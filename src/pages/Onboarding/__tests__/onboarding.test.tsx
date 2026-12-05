@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import type { Target } from '../../../api/targets';
 import { DOCTOR_MESSAGE, HELPLINE_MESSAGE, UNDER_18_MESSAGE } from '../../../lib/safety';
-import { defaultGoalFor, validateBasics, validateGoal } from '../Onboarding';
+import { defaultGoalFor, restoredStep, validateBasics, validateGoal } from '../Onboarding';
 import type { OnboardingForm } from '../Onboarding';
 import StepResult from '../StepResult';
 
@@ -103,5 +103,25 @@ describe('StepResult', () => {
     expect(screen.getByText(HELPLINE_MESSAGE)).toBeInTheDocument();
     expect(screen.queryByTestId('kcal')).toBeNull();
     expect(container.textContent).not.toMatch(/kcal|protein|carbs|fat/i);
+  });
+});
+
+describe('restoredStep (?step= after a reload)', () => {
+  const agreed = { agreed: true, reminders: false };
+  it('missing or invalid values give the first step', () => {
+    expect(restoredStep(null, base, agreed, TODAY, false)).toBe(0);
+    expect(restoredStep('9', base, agreed, TODAY, false)).toBe(0);
+    expect(restoredStep('x', base, agreed, TODAY, false)).toBe(0);
+  });
+  it('keeps a valid step', () => {
+    expect(restoredStep('3', base, agreed, TODAY, false)).toBe(3);
+  });
+  it('never skips consent or invalid basics', () => {
+    expect(restoredStep('3', base, { agreed: false, reminders: false }, TODAY, false)).toBe(0);
+    expect(restoredStep('3', { ...base, heightCm: '' }, agreed, TODAY, false)).toBe(1);
+  });
+  it('the result step needs the computed target', () => {
+    expect(restoredStep('5', base, agreed, TODAY, false)).toBe(4);
+    expect(restoredStep('5', base, agreed, TODAY, true)).toBe(5);
   });
 });
